@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Code Browsing and Generation · Jai</title>
+<meta name="description" content="This example shows how to use a metaprogram to compile code in another Workspace, browse that code as it is being compiled, then generate new code, based on what it saw, to complete the program. Why…">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a class="active" href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>Code Browsing and Generation</span></nav>
+<p class="kicker">Chapter 460</p>
+<h1 class="page-title">Code Browsing and Generation</h1>
+<p class="page-intro">This example shows how to use a metaprogram to compile code in another Workspace, browse that code as it is being compiled, then generate new code, based on what it saw, to complete the program. Why would you want to do this? We use this in a few ways in the large in-house project we're building with this language, such as: Knowing what types are in the program, and building data structures based on those types. For example, we may have a struct called Entity, with many structs that instantiate Entity in a subclass-like way. We want to know what all those subclasses of Entity are so that we can build data structures. …</p>
+<div class="chips"><span class="chip">first.jai</span><span class="chip">249 lines</span><a class="chip cat" href="../how-to/460_code_browsing_and_generation/first.jai.html">Full source</a></div>
+<h2>Files in this chapter</h2>
+<div class="table-wrap"><table class="file-table"><thead><tr><th>File</th><th>Lines</th><th>Size</th></tr></thead><tbody><tr><td><a href="../how-to/460_code_browsing_and_generation/first.jai.html">first.jai</a></td><td class="num">164</td><td class="num">5.6 KB</td></tr><tr><td><a href="../how-to/460_code_browsing_and_generation/other_entities.jai.html">other_entities.jai</a></td><td class="num">9</td><td class="num">259 B</td></tr><tr><td><a href="../how-to/460_code_browsing_and_generation/target.jai.html">target.jai</a></td><td class="num">76</td><td class="num">1.9 KB</td></tr></tbody></table></div>
+<p class="muted small">The main narrative is <code>first.jai</code>. Other files are loaded or imported by it.</p>
+<div class="literate">
+<div class="lit-prose"><ul><li>Registering commands for the interactive console. If you tag a procedure with @command,</li></ul>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code>  the metaprogram sees <span class="tok-kw">it</span><span class="tok-op">,</span> <span class="tok-kw">then</span> generates a binding that is added to the program<span class="tok-op">.</span>
+  Thus new commands are usable from the command console without you needing to register
+  them manually<span class="tok-op">.</span>
+
+<span class="tok-op">*</span> Modifying procedures to add profiling<span class="tok-op">,</span> logging<span class="tok-op">,</span> or debugging <span class="tok-kw">code</span><span class="tok-op">.</span></code></pre></div>
+<p>We'll do the first of these examples, involving data structures.</p></div>
+<div class="lit-code"><div class="lit-lines">lines 26–87</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-kw">build</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// Create a workspace for the target program.</span>
+    w <span class="tok-op">:=</span> compiler_create_workspace<span class="tok-op">(</span><span class="tok-str">"Target Program"</span><span class="tok-op">);</span>
+    <span class="tok-kw">if</span> <span class="tok-op">!</span>w <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"Workspace creation failed.\n"</span><span class="tok-op">);</span>
+        <span class="tok-kw">return</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// Set the executable name.</span>
+    target_options <span class="tok-op">:=</span> get_build_options<span class="tok-op">(</span>w<span class="tok-op">);</span>
+    target_options<span class="tok-op">.</span>output_executable_name <span class="tok-op">=</span> <span class="tok-str">"target"</span><span class="tok-op">;</span>
+    set_build_options<span class="tok-op">(</span>target_options<span class="tok-op">,</span> w<span class="tok-op">);</span>
+
+    <span class="tok-com">// compiler_begin_intercept causes us to get messages from this workspace.</span>
+    compiler_begin_intercept<span class="tok-op">(</span>w<span class="tok-op">);</span>
+
+    add_build_file<span class="tok-op">(</span>tprint<span class="tok-op">(</span><span class="tok-str">"%/target.jai"</span><span class="tok-op">,</span> <span class="tok-dir">#filepath</span><span class="tok-op">),</span> w<span class="tok-op">);</span>  <span class="tok-com">// @Cleanup: Fix this to not require #filepath.</span>
+
+    message_loop<span class="tok-op">();</span>
+
+    compiler_end_intercept<span class="tok-op">(</span>w<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\nDone!\n\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// This metaprogram should not generate any output executable:</span>
+    set_build_options_dc<span class="tok-op">(.{</span>do_output<span class="tok-op">=</span><span class="tok-kw">false</span><span class="tok-op">});</span>
+<span class="tok-op">}</span>
+
+<span class="tok-dir">#run</span> <span class="tok-kw">build</span><span class="tok-op">();</span>
+
+<span class="tok-def">message_loop</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+
+    <span class="tok-kw">while</span> <span class="tok-kw">true</span> <span class="tok-op">{</span>
+        message <span class="tok-op">:=</span> compiler_wait_for_message<span class="tok-op">();</span>
+        <span class="tok-com">// We ignore most message types. We mainly want to know about code that has been typechecked,</span>
+        <span class="tok-com">// so that we can look for the data structures we care about; or, when all the code is done</span>
+        <span class="tok-com">// being typechecked, we want to generate our new code.</span>
+        <span class="tok-kw">if</span> message<span class="tok-op">.</span>kind <span class="tok-op">==</span> <span class="tok-op">{</span>
+          case <span class="tok-op">.</span>TYPECHECKED<span class="tok-op">;</span>
+            typechecked <span class="tok-op">:=</span> <span class="tok-kw">cast</span><span class="tok-op">(*</span>Message_Typechecked<span class="tok-op">)</span> message<span class="tok-op">;</span>
+            <span class="tok-kw">for</span> typechecked<span class="tok-op">.</span>structs  note_struct<span class="tok-op">(</span><span class="tok-kw">it</span><span class="tok-op">.</span>expression<span class="tok-op">);</span>
+            
+          case <span class="tok-op">.</span>PHASE<span class="tok-op">;</span>
+            phase <span class="tok-op">:=</span> <span class="tok-kw">cast</span><span class="tok-op">(*</span>Message_Phase<span class="tok-op">)</span> message<span class="tok-op">;</span>
+            <span class="tok-kw">if</span> phase<span class="tok-op">.</span>phase <span class="tok-op">==</span> <span class="tok-op">.</span>TYPECHECKED_ALL_WE_CAN <span class="tok-op">{</span>
+                <span class="tok-kw">if</span> <span class="tok-op">!</span>generated_code <span class="tok-op">{</span>
+                    generate_code<span class="tok-op">(</span>message<span class="tok-op">.</span>workspace<span class="tok-op">);</span>
+                    generated_code <span class="tok-op">=</span> <span class="tok-kw">true</span><span class="tok-op">;</span>
+                <span class="tok-op">}</span>
+            <span class="tok-op">}</span>
+            
+          case <span class="tok-op">.</span>COMPLETE<span class="tok-op">;</span>
+            <span class="tok-kw">break</span><span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span>
+
+
+generated_code <span class="tok-op">:=</span> <span class="tok-kw">false</span><span class="tok-op">;</span>
+
+entity_type_names<span class="tok-op">:</span> <span class="tok-op">[..]</span> <span class="tok-kw">string</span><span class="tok-op">;</span></code></pre></div></div>
+<div class="lit-prose"><p>note_struct checks whether this is a struct that we care about with regard to generating code. If so, just put it into the entity_types array, and we'll use it later.</p></div>
+<div class="lit-code"><div class="lit-lines">lines 93–101</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">note_struct</span> <span class="tok-op">::</span> <span class="tok-op">(</span>code_struct<span class="tok-op">:</span> <span class="tok-op">*</span>Code_Struct<span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-kw">if</span> is_subclass_of<span class="tok-op">(</span>code_struct<span class="tok-op">.</span>defined_type<span class="tok-op">,</span> <span class="tok-str">"Entity"</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        name <span class="tok-op">:=</span> code_struct<span class="tok-op">.</span>defined_type<span class="tok-op">.</span>name<span class="tok-op">;</span>
+
+        added <span class="tok-op">:=</span> array_add_if_unique<span class="tok-op">(*</span>entity_type_names<span class="tok-op">,</span> name<span class="tok-op">);</span>
+        <span class="tok-kw">if</span> added print<span class="tok-op">(</span><span class="tok-str">"Detected entity '%'.\n"</span><span class="tok-op">,</span> name<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>INSERTION_STRING represents the code we want to add to the target program. We'll use print to insert useful things where the % markers are.</p></div>
+<div class="lit-code"><div class="lit-lines">lines 104–165</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">INSERTION_STRING</span> <span class="tok-op">::</span> <span class="tok-dir">#string</span> DONE
+<span class="tok-str"></span>
+<span class="tok-str">// NUM_ENTITY_TYPES tells the target program how many entity types there are.</span>
+<span class="tok-str">NUM_ENTITY_TYPES :: %1;</span>
+<span class="tok-str"></span>
+<span class="tok-str">// entity_types is an array containing all the entity types.</span>
+<span class="tok-str">entity_types : [%1] Type : .[ %2 ];</span>
+<span class="tok-str"></span>
+<span class="tok-str">Entity_Storage :: struct {</span>
+<span class="tok-str">%3</span>
+<span class="tok-str">}</span>
+<span class="tok-str">DONE</span>
+
+
+<span class="tok-def">generate_code</span> <span class="tok-op">::</span> <span class="tok-op">(</span>w<span class="tok-op">:</span> Workspace<span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-com">// Let's sort the entity_type_names alphabetically, which is nice, but also</span>
+    <span class="tok-com">// gives us a reproducible build order, since our metaprogram may see these</span>
+    <span class="tok-com">// entities in any order:</span>
+
+    quick_sort<span class="tok-op">(</span>entity_type_names<span class="tok-op">,</span> compare_strings<span class="tok-op">);</span>
+    
+    <span class="tok-com">// A piece of the code we want to generate is a comma-separated string of entity type</span>
+    <span class="tok-com">// names, so, let's make that using join():</span>
+    type_names <span class="tok-op">:=</span> join<span class="tok-op">(..</span>entity_type_names<span class="tok-op">,</span> <span class="tok-str">", "</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// We will also want to generate entity_storage_string, which contains a bunch of Bucket_Arrays</span>
+    <span class="tok-com">// for allocating each entity type. We might be able to do this with join() again, but</span>
+    <span class="tok-com">// we'll use String_Builder here, since that is a good example of how to do arbitrarily complex things:</span>
+
+    entity_storage_string<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">;</span>
+    <span class="tok-op">{</span>
+        builder<span class="tok-op">:</span> String_Builder<span class="tok-op">;</span>
+
+        <span class="tok-kw">for</span> entity_type_names <span class="tok-op">{</span>
+            <span class="tok-com">// Let's say it's always 20 items per bucket,</span>
+            <span class="tok-com">// unless it's Player, in which case we want 64:</span>
+
+            items_per_bucket <span class="tok-op">:=</span> <span class="tok-num">20</span><span class="tok-op">;</span>
+            <span class="tok-kw">if</span> <span class="tok-kw">it</span> <span class="tok-op">==</span> <span class="tok-str">"Player"</span>  items_per_bucket <span class="tok-op">=</span> <span class="tok-num">64</span><span class="tok-op">;</span>
+           
+            print_to_builder<span class="tok-op">(*</span>builder<span class="tok-op">,</span> <span class="tok-str">"    _%1: Bucket_Array(%1, %2, true);\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">,</span> items_per_bucket<span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+        
+        entity_storage_string <span class="tok-op">=</span> builder_to_string<span class="tok-op">(*</span>builder<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+    
+    
+    <span class="tok-com">// We fill out INSERTION_STRING to create the code we want to insert:</span>
+    build_string <span class="tok-op">:=</span> sprint<span class="tok-op">(</span>INSERTION_STRING<span class="tok-op">,</span> entity_type_names<span class="tok-op">.</span>count<span class="tok-op">,</span> type_names<span class="tok-op">,</span> entity_storage_string<span class="tok-op">);</span>
+    
+    <span class="tok-com">// Add this string to the target program:</span>
+    add_build_string<span class="tok-op">(</span>build_string<span class="tok-op">,</span> w<span class="tok-op">);</span>
+    
+    <span class="tok-com">// We'll print out the added code just to show at compile-time what we are doing:</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Adding build string:\n%\n"</span><span class="tok-op">,</span> build_string<span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span>
+<span class="tok-dir">#import</span> <span class="tok-str">"Compiler"</span><span class="tok-op">;</span>
+<span class="tok-dir">#import</span> <span class="tok-str">"String"</span><span class="tok-op">;</span>
+<span class="tok-dir">#import</span> <span class="tok-str">"Sort"</span><span class="tok-op">;</span></code></pre></div></div>
+</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/460_code_browsing_and_generation/first.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/450_basic_metaprogram.html"><span class="pn-label">Previous</span>← Basic Metaprogram</a></div><div><a class="next" href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="pn-label">Next</span>Running Hooks in the Target Workspace →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

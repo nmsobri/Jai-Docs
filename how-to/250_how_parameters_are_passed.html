@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>How Parameters Are Passed · Jai</title>
+<meta name="description" content="The way arguments are passed to procedures in this language utilizes a convention that we somewhat sarcastically call &quot;Maybe By Reference&quot;. First we&#x27;ll explain the rules, then we&#x27;ll explain why the…">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a class="active" href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>How Parameters Are Passed</span></nav>
+<p class="kicker">Chapter 250</p>
+<h1 class="page-title">How Parameters Are Passed</h1>
+<p class="page-intro">The way arguments are passed to procedures in this language utilizes a convention that we somewhat sarcastically call "Maybe By Reference". First we'll explain the rules, then we'll explain why the rules are what they are. You don't need to care about this until you are very comfortable programming in this language and want to know about the nuances. This calling convention is designed so that newcomers don't have to care about what is going on. Arguments to procedures fall into two basic categories: ("small") Basic types that are 8 bytes, including Any and string, or, any struct at all regardless of size. …</p>
+<div class="chips"><span class="chip">250_how_parameters_are_passed.jai</span><span class="chip">306 lines</span><a class="chip cat" href="../how-to/250_how_parameters_are_passed/250_how_parameters_are_passed.jai.html">Full source</a></div>
+<div class="literate">
+<div class="lit-prose"><p>The "small" arguments are always passed by value into a procedure. They fit into simple machine registers on a 64-bit machine, so it would be less efficient to pass them by reference than by value. So they are always passed by value. These arguments behave the same as they do in C.</p>
+<p>The "big" arguments are passed Maybe By Reference. The compiler probably generates code that passes a pointer to the argument, instead of copying the full argument as would happen in C. But this doesn't act as a pointer to the user; in terms of language semantics, it looks like you have a copy of the struct by value. That is, it behaves like a (const &amp;) parameter would behave in C++.</p>
+<p>In a language like C++, a const &amp; might be faster than copying the parameter, because the CPU doesn't have to make a copy. But it might be slower because of aliasing. (Aliasing is a complex topic that you can look up for background information, but basically, it's about whether the compiler is sure it can perform various optimizations, or whether it is unsure because it doesn't know whether a pointer points to the value being optimized or not).</p>
+<p>So what we say here is, maybe it's not a reference, maybe it's actually a copy, like in C. (If it's a copy, there can't be aliasing to the data). You don't know which it is, and your program is not allowed to assume which it is, and any code you write that behaves differently, depending on whether it's a reference or a copy, is incorrect.</p>
+<p>This is fine, because there is almost no practical case in which there would be a difference, and the cases that would behave differently can be checked via instrumentation in a Debug build. The cases when a (const &amp;) would behave differently from a copy occur when some portion of the struct, prior to the procedure call, is being pointed at by some other global or data structure, and that pointer is used to modify that data. We can ensure that this doesn't happen via a runtime Debug check -- make a copy of the parameter on the stack on procedure entry, and, on exit, assert that none of the data has changed.</p>
+<p>So, large parameters behave like (const &amp; restrict) references in C++, but, you don't have to write (const &amp; restrict) on every single parameter. It seems like a good, convenient default.</p>
+<p>Of course, if you want to ensure you get a pointer for some reason, or you want to modify the contents of the struct, you can explicitly pass a pointer.</p>
+<p>Why don't we just have reference types like C++? In part because it's annoying to type so much every time, but also, the introduction of references into C++ is the place where the type system exploded in complexity for very little comparable benefit. We are always looking for ways to keep the type system simple, but still achieve benefits greater than those given by C++.</p></div>
+<div class="lit-code"><div class="lit-lines">lines 60–116</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">small_arguments</span> <span class="tok-op">::</span> <span class="tok-op">(</span>a<span class="tok-op">:</span> <span class="tok-kw">s8</span><span class="tok-op">,</span> b<span class="tok-op">:</span> <span class="tok-kw">float64</span><span class="tok-op">,</span> c<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">,</span> d<span class="tok-op">:</span> <span class="tok-kw">Type</span><span class="tok-op">,</span> e<span class="tok-op">:</span> <span class="tok-op">*[]</span> <span class="tok-kw">string</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-com">// All of a, b, c, d, and e are small arguments.</span>
+
+
+    print<span class="tok-op">(</span><span class="tok-str">"Small Arguments:\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"a %, b %, c %, d %, e %\n"</span><span class="tok-op">,</span> a<span class="tok-op">,</span> b<span class="tok-op">,</span> c<span class="tok-op">,</span> d<span class="tok-op">,</span> e<span class="tok-op">);</span>
+    
+    <span class="tok-com">// Currently, procedures are small arguments, but we may</span>
+    <span class="tok-com">// change this in the future in order to bundle them with data pointers.</span>
+    <span class="tok-com">// So we didn't include a procedure in this example.</span>
+<span class="tok-op">}</span>
+
+<span class="tok-typedef">Thing</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+    x<span class="tok-op">,</span> y<span class="tok-op">,</span> z<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-typedef">OneByteStruct</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+    <span class="tok-kw">byte</span><span class="tok-op">:</span> <span class="tok-kw">u8</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">big_arguments</span> <span class="tok-op">::</span> <span class="tok-op">(</span>a<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">,</span> b<span class="tok-op">:</span> <span class="tok-kw">Any</span><span class="tok-op">,</span> c<span class="tok-op">:</span> Thing<span class="tok-op">,</span> d<span class="tok-op">:</span> OneByteStruct<span class="tok-op">,</span> e<span class="tok-op">:</span> <span class="tok-op">[]</span> <span class="tok-kw">string</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-com">// All of a, b, c, d, and e are big arguments.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"Big Arguments:\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"a %, b %, c %, d %, e %\n"</span><span class="tok-op">,</span> a<span class="tok-op">,</span> b<span class="tok-op">,</span> c<span class="tok-op">,</span> d<span class="tok-op">,</span> e<span class="tok-op">);</span>
+
+    <span class="tok-com">// Because big arguments are Maybe By Reference, they can't be modified.</span>
+    <span class="tok-com">// If you uncomment any of the following lines, they'll generate errors:</span>
+    
+    <span class="tok-com">// a.count = 5;</span>
+    <span class="tok-com">// b.value_pointer = null;</span>
+    <span class="tok-com">// c.x = 7;</span>
+
+    <span class="tok-com">// If you want to modify these input values locally, you can copy the arguments:</span>
+
+    a_copy <span class="tok-op">:=</span> a<span class="tok-op">;</span>
+    a_copy<span class="tok-op">.</span>count <span class="tok-op">=</span> <span class="tok-num">3</span><span class="tok-op">;</span>  <span class="tok-com">// This is fine.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"a_copy is: %\n"</span><span class="tok-op">,</span> a_copy<span class="tok-op">);</span>
+
+
+    <span class="tok-com">// This might be considered a bit inconvenient. We could silently copy the arguments</span>
+    <span class="tok-com">// if you modify them, but maybe this is error-prone, so we don't do this right now.</span>
+    <span class="tok-com">// We're still thinking about the way to handle these situations that is</span>
+    <span class="tok-com">// maximally convenient but also does not encourage errors.</span>
+
+    <span class="tok-com">// Right now, though, if you take the address of one of these variables, we</span>
+    <span class="tok-com">// do let you do it, and we don't make a copy, so it's the actual reference</span>
+    <span class="tok-com">// passed in by the caller. This is bad and we will probably disallow it since</span>
+    <span class="tok-com">// it creates aliasing problems *for the caller*. But right now you can do this:</span>
+    
+    s <span class="tok-op">:=</span> <span class="tok-op">*</span>a<span class="tok-op">;</span>
+    s<span class="tok-op">.</span>count <span class="tok-op">=</span> <span class="tok-num">3</span><span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"&lt;&lt;s is %\n"</span><span class="tok-op">,</span> <span class="tok-op">&lt;&lt;</span>s<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"a is %\n"</span><span class="tok-op">,</span> a<span class="tok-op">);</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>Let's talk about how values are returned.</p>
+<p>Right now it's very simple. Space for all arguments is provided by the caller. The addresses of these arguments are passed into the called function as invisible parameters. That function uses those pointers to fill in the return values. This is identical to the way "out parameters" can be used to return more than one value in C, except, here the pointers are implicit and can never be null.</p>
+<p>Because the space for the value is provided by the caller, in memory that is known to be good after the procedure has returned, there is no excess copying of big return values the way there is in C.</p>
+<p>The compiler is free to optimize the caller to minimize copies on the calling side; for example, if a local variable is assigned to one of the return values of a function, the compiler can just pass the address of that local variable, rather than making stack space for the return value. If a return value is passed upward through multiple procedures, then the same pointer can be used all the way down, meaning we don't actually need to do anything to return this value through the non-leaf procedures (because, once the leaf procedure filled in the pointer, it's valid all the way up).</p></div>
+<div class="lit-code"><div class="lit-lines">lines 139–153</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">return_values</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">-&gt;</span> <span class="tok-op">(</span><span class="tok-kw">int</span><span class="tok-op">,</span> Thing<span class="tok-op">,</span> <span class="tok-op">[]</span> <span class="tok-kw">float</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-com">// There's not really anything that I can think of to demonstrate here,</span>
+    <span class="tok-com">// in terms of language semantics? Let's just return values to illustrate</span>
+    <span class="tok-com">// what we are talking about.</span>
+
+    <span class="tok-kw">return</span> <span class="tok-num">111</span><span class="tok-op">,</span> <span class="tok-op">.{</span><span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">4</span><span class="tok-op">,</span> <span class="tok-num">9</span><span class="tok-op">},</span> <span class="tok-op">.[</span><span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">2</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">];</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">get_return_values</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    a<span class="tok-op">,</span> b<span class="tok-op">,</span> c <span class="tok-op">:=</span> return_values<span class="tok-op">();</span>  <span class="tok-com">// The callee puts these values into a, b, and c.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"get_return_values:\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"a = %, b = %, c = %\n"</span><span class="tok-op">,</span> a<span class="tok-op">,</span> b<span class="tok-op">,</span> c<span class="tok-op">);</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>Let's talk about optional parameters.</p>
+<p>In this language, if you provide optional parameters to a procedure, the entry point is always the same. The compiler doesn't generate different procedures for different sets of optional parameters, or jump you into the middle or anything. The specs for C and C++ leave this possibility open, but it's pretty much not a good idea ever, so, we just come right out and say it's the same procedure always.</p>
+<p>We can verify this in the example below...!</p></div>
+<div class="lit-code"><div class="lit-lines">lines 167–216</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">very_optional</span> <span class="tok-op">::</span> <span class="tok-op">(</span>s<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">,</span> a <span class="tok-op">:=</span> <span class="tok-num">0</span><span class="tok-op">,</span> b <span class="tok-op">:=</span> <span class="tok-num">0</span><span class="tok-op">,</span> c <span class="tok-op">:=</span> <span class="tok-op">-</span><span class="tok-num">1</span><span class="tok-op">,</span> t <span class="tok-op">:=</span> <span class="tok-kw">void</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-op">*</span><span class="tok-kw">void</span> <span class="tok-op">{</span>  <span class="tok-com">// t is of type Type.</span>
+    print<span class="tok-op">(</span><span class="tok-str">"very_optional[%]: a = %, b = %, c = %, t = %\n"</span><span class="tok-op">,</span> s<span class="tok-op">,</span> a<span class="tok-op">,</span> b<span class="tok-op">,</span> c<span class="tok-op">,</span> t<span class="tok-op">);</span>
+
+    <span class="tok-kw">return</span> get_caller_address<span class="tok-op">();</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">get_caller_address</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">-&gt;</span> <span class="tok-op">*</span><span class="tok-kw">void</span> <span class="tok-op">{</span>
+    <span class="tok-kw">return</span> <span class="tok-kw">context</span><span class="tok-op">.</span>stack_trace<span class="tok-op">.</span>info<span class="tok-op">.</span>procedure_address<span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">use_optional_arguments</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// We have two ways of verifying that the procedures we call are the same,</span>
+    <span class="tok-com">// regardless of the number of optional arguments.</span>
+
+    <span class="tok-com">// First, we could use #procedure_of_call to tell us what we *would* call</span>
+    <span class="tok-com">// given particular arguments, and verify the return values are equal.</span>
+    <span class="tok-com">// (This does require Stack_Trace_Nodes to be enabled, which is the default):</span>
+
+    p1 <span class="tok-op">:=</span> <span class="tok-dir">#procedure_of_call</span> very_optional<span class="tok-op">(</span><span class="tok-str">"Hello?"</span><span class="tok-op">,</span>  <span class="tok-num">1</span><span class="tok-op">);</span>
+    p2 <span class="tok-op">:=</span> <span class="tok-dir">#procedure_of_call</span> very_optional<span class="tok-op">(</span><span class="tok-str">"Sailor?"</span><span class="tok-op">,</span> <span class="tok-num">2</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-num">4</span><span class="tok-op">,</span> <span class="tok-op">**</span><span class="tok-kw">float</span><span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"p1 is %.\n"</span><span class="tok-op">,</span>    p1<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"p2 is %.\n"</span><span class="tok-op">,</span>    p2<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"p1 == p2: %\n"</span><span class="tok-op">,</span> p1 <span class="tok-op">==</span> p2<span class="tok-op">);</span>
+    
+    <span class="tok-kw">assert</span><span class="tok-op">(</span>p1 <span class="tok-op">==</span> p2<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// Second, we can actually call the procedures, and they can return</span>
+    <span class="tok-com">// the addresses in their own Stack_Trace_Nodes, and we can verify</span>
+    <span class="tok-com">// that these are equal (and also equal to what #procedure_of_call told us!)</span>
+
+    p3 <span class="tok-op">:=</span> very_optional<span class="tok-op">(</span><span class="tok-str">"Hello!"</span><span class="tok-op">,</span>  <span class="tok-num">1</span><span class="tok-op">);</span>
+    p4 <span class="tok-op">:=</span> very_optional<span class="tok-op">(</span><span class="tok-str">"Sailor!"</span><span class="tok-op">,</span> <span class="tok-num">2</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-num">4</span><span class="tok-op">,</span> <span class="tok-op">**</span><span class="tok-kw">float</span><span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"p3 is %.\n"</span><span class="tok-op">,</span>    p3<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"p4 is %.\n"</span><span class="tok-op">,</span>    p4<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"p3 == p4: %\n"</span><span class="tok-op">,</span> p3 <span class="tok-op">==</span> p4<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"p1 == p3: %\n"</span><span class="tok-op">,</span> p1 <span class="tok-op">==</span> p3<span class="tok-op">);</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>This guaranteed caller-side treatment of default arguments also makes procedure types simpler. Two procedure types match if they have the same argument and return types (all other things being equal, such as calling convention).</p>
+<p>Here we'll define two procedures, one without defaults, and one with, and show that the types are the same:</p></div>
+<div class="lit-code"><div class="lit-lines">lines 228–276</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">no_defaults</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">,</span> y<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    print<span class="tok-op">(</span><span class="tok-str">"no_defaults:  x = %, y = %\n"</span><span class="tok-op">,</span> x<span class="tok-op">,</span> y<span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">yes_defaults</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-kw">int</span> <span class="tok-op">=</span> <span class="tok-num">42</span><span class="tok-op">,</span> y <span class="tok-op">:=</span> <span class="tok-op">-</span><span class="tok-num">9</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    print<span class="tok-op">(</span><span class="tok-str">"yes_defaults: x = %, y = %\n"</span><span class="tok-op">,</span> x<span class="tok-op">,</span> y<span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">check_procedure_types</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    t1 <span class="tok-op">:=</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>no_defaults<span class="tok-op">);</span>
+    t2 <span class="tok-op">:=</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>yes_defaults<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"t1 (type of  no_defaults) is: %\n"</span><span class="tok-op">,</span> t1<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"t2 (type of yes_defaults) is: %\n"</span><span class="tok-op">,</span> t2<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"t1 == t2: %\n"</span><span class="tok-op">,</span> t1 <span class="tok-op">==</span> t2<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// We can declare a variable with one type, assign it to one procedure,</span>
+    <span class="tok-com">// then call it, then assign it to the other procedure, and call that one,</span>
+    <span class="tok-com">// and prove that both work:</span>
+
+    proc<span class="tok-op">:</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>no_defaults<span class="tok-op">);</span>  <span class="tok-com">// This declares a procedure whose type is whatever the type of no_defaults is.</span>
+
+    proc <span class="tok-op">=</span> no_defaults<span class="tok-op">;</span>
+
+    proc<span class="tok-op">(</span><span class="tok-num">5</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">);</span>
+
+    proc <span class="tok-op">=</span> yes_defaults<span class="tok-op">;</span>
+
+    proc<span class="tok-op">(</span><span class="tok-num">9</span><span class="tok-op">,</span> <span class="tok-num">10</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// But even though the definition of yes_defaults has default arguments,</span>
+    <span class="tok-com">// the type of 'proc' does not, so, you can't do this, it's an error:</span>
+    <span class="tok-com">// proc();</span>
+
+
+    <span class="tok-com">// Except, the reason there were no defaults on the type of 'proc' above</span>
+    <span class="tok-com">// is because we got the type from no_defaults. The default values actually</span>
+    <span class="tok-com">// live on the caller's annotation of the type, so you can actually do the</span>
+    <span class="tok-com">// following weird thing currently. We will probably disallow this eventually, since</span>
+    <span class="tok-com">// it is strange and inconsistent (the types match yet somehow one has defaults</span>
+    <span class="tok-com">// and the other doesn't). But here's how it works today:</span>
+    
+    other_proc<span class="tok-op">:</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>yes_defaults<span class="tok-op">);</span>
+    other_proc <span class="tok-op">=</span> no_defaults<span class="tok-op">;</span>
+    other_proc<span class="tok-op">();</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>Here's the main program that calls all this stuff. Thanks for your time!</p></div>
+<div class="lit-code"><div class="lit-lines">lines 281–307</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">main</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-def">constant_strings</span> <span class="tok-op">::</span> <span class="tok-kw">string</span><span class="tok-op">.[</span> <span class="tok-str">"Elephant"</span><span class="tok-op">,</span> <span class="tok-str">"Rhinoceros"</span><span class="tok-op">,</span> <span class="tok-str">"Platypus"</span> <span class="tok-op">];</span>
+
+    strings<span class="tok-op">:</span> <span class="tok-op">[]</span> <span class="tok-kw">string</span> <span class="tok-op">=</span> constant_strings<span class="tok-op">;</span>  <span class="tok-com">// Drop this, from a constant array of fixed length, to a dynamic array of unknown length.</span>
+    
+    string_array_pointer <span class="tok-op">:=</span> <span class="tok-op">*</span>strings<span class="tok-op">;</span>
+    small_arguments<span class="tok-op">(</span><span class="tok-num">100</span><span class="tok-op">,</span> <span class="tok-num">100</span><span class="tok-op">,</span> <span class="tok-num">1000</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>small_arguments<span class="tok-op">),</span> string_array_pointer<span class="tok-op">);</span>
+
+    thing<span class="tok-op">:</span> Thing<span class="tok-op">;</span>
+    one_byte_struct<span class="tok-op">:</span> OneByteStruct<span class="tok-op">;</span>
+    big_arguments<span class="tok-op">(</span><span class="tok-str">"Hello"</span><span class="tok-op">,</span> small_arguments<span class="tok-op">,</span> thing<span class="tok-op">,</span> one_byte_struct<span class="tok-op">,</span> <span class="tok-op">&lt;&lt;</span>string_array_pointer<span class="tok-op">);</span>  <span class="tok-com">// 'small_arguments' is implictly casted to Any, here.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    get_return_values<span class="tok-op">();</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+
+    use_optional_arguments<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    check_procedure_types<span class="tok-op">();</span>
+<span class="tok-op">}</span>
+
+<span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span></code></pre></div></div>
+</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/250_how_parameters_are_passed/250_how_parameters_are_passed.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/225_comma_comma.html"><span class="pn-label">Previous</span>← The ,, Operator</a></div><div><a class="next" href="../how-to/350_logging.html"><span class="pn-label">Next</span>Logging →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

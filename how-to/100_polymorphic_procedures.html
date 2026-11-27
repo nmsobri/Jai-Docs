@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Polymorphic Procedures · Jai</title>
+<meta name="description" content="Here we will discuss procedures whose types change depending on how they are called, which is useful when you want to write a small amount of code that can flexibly deal with a variety of data types.…">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a class="active" href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>Polymorphic Procedures</span></nav>
+<p class="kicker">Chapter 100</p>
+<h1 class="page-title">Polymorphic Procedures</h1>
+<p class="page-intro">Here we will discuss procedures whose types change depending on how they are called, which is useful when you want to write a small amount of code that can flexibly deal with a variety of data types. This ability is called different things in different programming languages, and you may be familiar with some of the terminology, like "polymorphism" or "generics" or "templates", or what have you. Since much of our audience comes from the C++ world, we wanted to avoid the term "templates", since templates are widely understood to be a terrible mess in C++, and besides, this is not very descriptive of the way things work in this language. …</p>
+<div class="chips"><span class="chip">100_polymorphic_procedures.jai</span><span class="chip">895 lines</span><a class="chip cat" href="../how-to/100_polymorphic_procedures/100_polymorphic_procedures.jai.html">Full source</a></div>
+<div class="literate">
+<div class="lit-prose"><p>The chief drawbacks are, (a), "polymorphic" is a lot of syllables and may seem</p>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code>intimidating to people not familiar with the word<span class="tok-op">;</span> <span class="tok-op">(</span>b<span class="tok-op">)</span> <span class="tok-str">"polymorphic"</span> may be misleading
+to people who come from the <span class="tok-str">"object-oriented"</span> style of languages<span class="tok-op">,</span> since in those 
+languages the term colloquially came to mean a very limited kind of type adaptation<span class="tok-op">,</span>
+not nearly as powerful as what is offered here<span class="tok-op">.</span> But the origins of the word
+<span class="tok-str">"polymorphic"</span> go pretty far back in time<span class="tok-op">,</span> before the <span class="tok-str">"OO"</span> people messed <span class="tok-kw">it</span> up<span class="tok-op">,</span>
+and back <span class="tok-kw">then</span> <span class="tok-kw">it</span> referred to a very powerful and general capability<span class="tok-op">.</span>
+
+Let's just start with an example<span class="tok-op">.</span></code></pre></div></div>
+<div class="lit-code"><div class="lit-lines">lines 32–896</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">squaring</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-op">{</span>
+        <span class="tok-com">// Suppose we want to square some numbers. We could write a function to do that:</span>
+
+        <span class="tok-def">square</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">int</span> <span class="tok-op">{</span>
+            <span class="tok-kw">return</span> x<span class="tok-op">*</span>x<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+
+        a <span class="tok-op">:=</span> <span class="tok-num">5</span><span class="tok-op">;</span>
+        b <span class="tok-op">:=</span> square<span class="tok-op">(</span>a<span class="tok-op">);</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"square(a) is %\n"</span><span class="tok-op">,</span> b<span class="tok-op">);</span>
+
+        <span class="tok-com">// But, that version of square runs on 'int'. What if we want to use it on other types?</span>
+        <span class="tok-com">// Some types will work automatically due to implicit casting as discussed already;</span>
+        <span class="tok-com">// for example, if we pass a u8 to square, it'll work, but, because square returns int,</span>
+        <span class="tok-com">// we'll get back an int, and if we want to put that into a u8, we have to implicitly</span>
+        <span class="tok-com">// cast it back, which might be annoying (or then again, it might be good, because</span>
+        <span class="tok-com">// this causes us to think about whether it overflowed):</span>
+
+        c<span class="tok-op">:</span> <span class="tok-kw">u8</span> <span class="tok-op">=</span> <span class="tok-num">15</span><span class="tok-op">;</span>
+        d <span class="tok-op">:=</span> square<span class="tok-op">(</span>c<span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"input is % (type %); output is % (type %).\n"</span><span class="tok-op">,</span> c<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>c<span class="tok-op">),</span> d<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>d<span class="tok-op">));</span> <span class="tok-com">// Input is u8, but output is int!</span>
+
+        <span class="tok-com">// To get the same type back that you put in, you can explicitly cast:</span>
+        e <span class="tok-op">:=</span> <span class="tok-kw">cast</span><span class="tok-op">(</span><span class="tok-kw">u8</span><span class="tok-op">)</span> square<span class="tok-op">(</span>c<span class="tok-op">);</span>  
+
+        <span class="tok-com">// But what if we want to be flexible, and allow the type of 'c' to change, without a bunch</span>
+        <span class="tok-com">// of annoying fixed-type casts that we have to update any time we change c? We could</span>
+        <span class="tok-com">// do something like this:</span>
+        
+        f <span class="tok-op">:=</span> <span class="tok-kw">cast</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>c<span class="tok-op">))</span> square<span class="tok-op">(</span>c<span class="tok-op">);</span>
+
+        <span class="tok-com">// But this is really starting to get cluttered.</span>
+
+        <span class="tok-com">// And in the meantime, we have other perfectly good numbers that we can't pass to square,</span>
+        <span class="tok-com">// for example, floating-point numbers:</span>
+
+        <span class="tok-com">// g := square(69.105);    // This will not compile. Uncomment it and try!</span>
+
+        <span class="tok-com">// For all these reasons, it is handy to have procedures whose types adapt when they are called.</span>
+    <span class="tok-op">}</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"polymorphic version:\n"</span><span class="tok-op">);</span>
+    
+    <span class="tok-op">{</span>
+        <span class="tok-com">// That's what polymorphics are in this language. Instead of defining the parameter to square</span>
+        <span class="tok-com">// as a concrete type 'int', we can instead say it's of some type, where the type itself is</span>
+        <span class="tok-com">// a variable, that we will call T:</span>
+        
+        <span class="tok-def">square</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-typevar">$T</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> T <span class="tok-op">{</span>
+            <span class="tok-kw">return</span> x<span class="tok-op">*</span>x<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+
+        <span class="tok-com">// The $ before the T indicates that this is a compile-time type variable, that changes when</span>
+        <span class="tok-com">// 'square' is called.</span>
+
+        <span class="tok-com">// 'square' here is also returning a value of type T, so whatever we give it is what we get back.</span>
+
+        <span class="tok-com">// For values of type int or s64, the result is the same as in our first example:</span>
+        
+        a <span class="tok-op">:=</span> <span class="tok-num">5</span><span class="tok-op">;</span>
+        b <span class="tok-op">:=</span> square<span class="tok-op">(</span>a<span class="tok-op">);</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"square(a) is %, of type %\n"</span><span class="tok-op">,</span> b<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>b<span class="tok-op">));</span>
+
+        <span class="tok-com">// But now if we pass a u8 argument, we will get back a u8 result:</span>
+        
+        c<span class="tok-op">:</span> <span class="tok-kw">u8</span> <span class="tok-op">=</span> <span class="tok-num">15</span><span class="tok-op">;</span>
+        d <span class="tok-op">:=</span> square<span class="tok-op">(</span>c<span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"input is % (type %); output is % (type %).\n"</span><span class="tok-op">,</span> c<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>c<span class="tok-op">),</span> d<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>d<span class="tok-op">));</span> <span class="tok-com">// Input and output are of type u8.</span>
+
+        <span class="tok-com">// So there is no need for the cluttered casting we did in the original case.</span>
+
+        <span class="tok-com">// Furthermore, this version of 'square' works fine with floating-point numbers:</span>
+        e <span class="tok-op">:=</span> <span class="tok-num">69.125</span><span class="tok-op">;</span>
+        f <span class="tok-op">:=</span> square<span class="tok-op">(</span>e<span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"input is % (type %); output is % (type %).\n"</span><span class="tok-op">,</span> e<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>e<span class="tok-op">),</span> f<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>f<span class="tok-op">));</span> <span class="tok-com">// Input and output are of type float32.</span>
+
+
+        <span class="tok-com">// And, polymorphic functions will work correctly as long as the code inside them compiles for the input types.</span>
+        <span class="tok-com">// So, if we define an operator * for a struct, we can call square on that struct:</span>
+
+        <span class="tok-typedef">Vector3</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span> x<span class="tok-op">,</span> y<span class="tok-op">,</span> z<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span> <span class="tok-op">}</span>
+
+        <span class="tok-kw">operator</span> <span class="tok-op">*</span> <span class="tok-op">::</span> <span class="tok-op">(</span>a<span class="tok-op">:</span> Vector3<span class="tok-op">,</span> b<span class="tok-op">:</span> Vector3<span class="tok-op">)</span> <span class="tok-op">-&gt;</span> Vector3 <span class="tok-op">{</span>
+            r<span class="tok-op">:</span> Vector3 <span class="tok-op">=</span> <span class="tok-op">---;</span>
+            r<span class="tok-op">.</span>x <span class="tok-op">=</span> a<span class="tok-op">.</span>x <span class="tok-op">*</span> b<span class="tok-op">.</span>x<span class="tok-op">;</span>
+            r<span class="tok-op">.</span>y <span class="tok-op">=</span> a<span class="tok-op">.</span>y <span class="tok-op">*</span> b<span class="tok-op">.</span>y<span class="tok-op">;</span>
+            r<span class="tok-op">.</span>z <span class="tok-op">=</span> a<span class="tok-op">.</span>z <span class="tok-op">*</span> b<span class="tok-op">.</span>z<span class="tok-op">;</span>
+
+            <span class="tok-kw">return</span> r<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+
+        
+        v <span class="tok-op">:=</span> Vector3<span class="tok-op">.{-</span><span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">2</span><span class="tok-op">,</span> <span class="tok-op">-</span><span class="tok-num">3</span><span class="tok-op">};</span>
+        w <span class="tok-op">:=</span> square<span class="tok-op">(</span>v<span class="tok-op">);</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"w is %, of type %.\n"</span><span class="tok-op">,</span> w<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>w<span class="tok-op">));</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// For the C++ people in the crowd, the function declaration</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">//     square :: (x: $T) -&gt; T</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// is the equivalent of the C++ code</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">//     template &lt;typename T&gt; T square(T x)</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// but the way we do it has some advantages (besides brevity), as we will cover next.</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">array_example</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// Let's look at another relatively simple polymorphism example.</span>
+    <span class="tok-com">// This is copied from the array_add in modules/Basic/Array.jai, which you can go look at</span>
+    <span class="tok-com">// any time you want:</span>
+    
+    <span class="tok-def">array_add</span> <span class="tok-op">::</span> <span class="tok-op">(</span>array<span class="tok-op">:</span> <span class="tok-op">*[..]</span> <span class="tok-typevar">$T</span><span class="tok-op">,</span> item<span class="tok-op">:</span> T<span class="tok-op">)</span> <span class="tok-op">{</span>
+        Basic<span class="tok-op">.</span>maybe_grow<span class="tok-op">(</span>xx array<span class="tok-op">,</span> <span class="tok-kw">size_of</span><span class="tok-op">(</span>T<span class="tok-op">));</span>  <span class="tok-com">// Make sure we have enough room to add at least one more item.</span>
+        array<span class="tok-op">.</span>data<span class="tok-op">[</span>array<span class="tok-op">.</span>count<span class="tok-op">]</span> <span class="tok-op">=</span> item<span class="tok-op">;</span>   <span class="tok-com">// Put the item into memory.</span>
+        array<span class="tok-op">.</span>count <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span>                 <span class="tok-com">// Increase the count of the number of items held by this array.</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// Let's use it:</span>
+
+    numbers<span class="tok-op">:</span> <span class="tok-op">[..]</span> <span class="tok-kw">int</span><span class="tok-op">;</span>
+
+    array_add<span class="tok-op">(*</span>numbers<span class="tok-op">,</span> <span class="tok-num">22</span><span class="tok-op">);</span>
+    array_add<span class="tok-op">(*</span>numbers<span class="tok-op">,</span> <span class="tok-num">105</span><span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"numbers: %\n"</span><span class="tok-op">,</span> numbers<span class="tok-op">);</span>
+
+    <span class="tok-com">// array_add works on any kind of data:</span>
+
+    fruits<span class="tok-op">:</span> <span class="tok-op">[..]</span> <span class="tok-kw">string</span><span class="tok-op">;</span>
+    array_add<span class="tok-op">(*</span>fruits<span class="tok-op">,</span> <span class="tok-str">"Cranapple"</span><span class="tok-op">);</span>
+    array_add<span class="tok-op">(*</span>fruits<span class="tok-op">,</span> <span class="tok-str">"Cranpeach"</span><span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"fruits:  %\n"</span><span class="tok-op">,</span> fruits<span class="tok-op">);</span>
+
+    <span class="tok-com">/*</span>
+<span class="tok-com">       Looking at the signature, though, notice that the variable T occurs twice,</span>
+<span class="tok-com">       but there's only a $ in front of one of them. Why?</span>
+<span class="tok-com"></span>
+<span class="tok-com">       Recall from 090_how_typechecking_works.jai that the compiler invokes a routine called Match</span>
+<span class="tok-com">       every time we call a procedure. Match is called between the type of every parameter declaration,</span>
+<span class="tok-com">       and the type of every argument you supplied at the calling site, to ensure that the procedure</span>
+<span class="tok-com">       call is valid.</span>
+<span class="tok-com"></span>
+<span class="tok-com">       The $T says, when Match is invoked here, just accept the Match, and define T to be whatever</span>
+<span class="tok-com">       type you supplied.</span>
+<span class="tok-com"></span>
+<span class="tok-com">       The T without the $ says, here we are using T, not defining T. T can only be defined once;</span>
+<span class="tok-com">       if you try it twice, that's an error. Uncomment the following declaration to see:</span>
+<span class="tok-com">    */</span>
+
+    <span class="tok-com">/*</span>
+<span class="tok-com">    erroneous :: (a: $T, b: $T) {</span>
+<span class="tok-com">        print("a is %, b is %\n", a, b);</span>
+<span class="tok-com">    }</span>
+<span class="tok-com">    */</span>
+
+    <span class="tok-com">/*</span>
+<span class="tok-com">       This may seem picky, but it actually is important. First of all, because T can only be</span>
+<span class="tok-com">       declared in one place, you'll get consistent results for T without worrying about the order</span>
+<span class="tok-com">       in which Match is called on your procedure arguments.</span>
+<span class="tok-com"></span>
+<span class="tok-com">       Secondly, though, this allows you as a user of these procedures to get nicer error messages,</span>
+<span class="tok-com">       and, as the author of a procedure, it helps you make error messages nicer for your users.</span>
+<span class="tok-com"></span>
+<span class="tok-com">       The reason is, in most functions, there are arguments that are more important, that define</span>
+<span class="tok-com">       what is going on at a basic level; and there are arguments that are secondary.</span>
+<span class="tok-com">       When adding elements to the array, usually the array is an important thing -- it may be</span>
+<span class="tok-com">       stored on a well-known global data structure, for example -- and the item we are adding,</span>
+<span class="tok-com">       we are just adding from this one site, and maybe we are adding items to the array from</span>
+<span class="tok-com">       100 different places in our program.</span>
+<span class="tok-com"></span>
+<span class="tok-com">       Because the $ is on the array type, it says, the array that you pass to array_add determines</span>
+<span class="tok-com">       the correct type of T. So if you add an element whose type does not Match T, then it is</span>
+<span class="tok-com">       the element type that is wrong, not the array type. When we report an error, we will say</span>
+<span class="tok-com">       that the element type is incorrect.  Uncomment the following to see this:</span>
+<span class="tok-com"></span>
+<span class="tok-com">     */</span>
+
+       <span class="tok-com">// array_add(*numbers, "Cranana");</span>
+
+    <span class="tok-com">/*</span>
+<span class="tok-com">       When you try this, you'll see:</span>
+<span class="tok-com"></span>
+<span class="tok-com">           demo.jai:215,25: Error: Type mismatch. Type wanted: int; type given: string.</span>
+<span class="tok-com"></span>
+<span class="tok-com">           array_add(*numbers, "Cranana");</span>
+<span class="tok-com"></span>
+<span class="tok-com">           demo.jai:215,25: ... in checking argument 2 of call to array_add.    </span>
+<span class="tok-com"></span>
+<span class="tok-com">       with "Cranana" highlighted, if your display terminal supports error highlighting.</span>
+<span class="tok-com"></span>
+<span class="tok-com"></span>
+<span class="tok-com">       This is a much more informative, concrete and helpful kind of error message than the kind</span>
+<span class="tok-com">       given by many systems languages that support generics, which tend to say something like</span>
+<span class="tok-com">       this example from gcc 10.2:</span>
+<span class="tok-com"></span>
+<span class="tok-com">           demo.cpp:9:32: error: no matching function for call to 'array_add(Array&lt;int&gt;*, const char [8])'</span>
+<span class="tok-com">               array_add(&amp;array, "Cranana");</span>
+<span class="tok-com">                                        </span>
+<span class="tok-com">           demo.cpp:5:28: note: candidate: 'template&lt;class T&gt; void array_add(Array&lt;T&gt;*, T)'</span>
+<span class="tok-com">               template &lt;typename T&gt; void array_add(Array&lt;T&gt; *array, T element) {}</span>
+<span class="tok-com"></span>
+<span class="tok-com">           demo.cpp:5:28: note:   template argument deduction/substitution failed:</span>
+<span class="tok-com">           demo.cpp:9:32: note:   deduced conflicting types for parameter 'T' ('int' and 'const char*')</span>
+<span class="tok-com">               array_add(&amp;array, "Cranana");</span>
+<span class="tok-com"></span>
+<span class="tok-com">       Clang 12.0.1 does a bit better:</span>
+<span class="tok-com"></span>
+<span class="tok-com">           demo.cpp:9:5: error: no matching function for call to 'array_add'</span>
+<span class="tok-com">               array_add(&amp;array, "Cranana");</span>
+<span class="tok-com"></span>
+<span class="tok-com">           demo.cpp:5:28: note: candidate template ignored: deduced conflicting types for parameter 'T' ('int' vs. 'const char *')</span>
+<span class="tok-com">               template &lt;typename T&gt; void array_add(Array&lt;T&gt; *array, T element) {}</span>
+<span class="tok-com"></span>
+<span class="tok-com">       but this is still confusing because I have to stop and think about what is going wrong,</span>
+<span class="tok-com">       in which argument.      </span>
+<span class="tok-com">       And, this is the simplest possible case of one parameter type, which itself is a primitive</span>
+<span class="tok-com">       that does not have type parameters. Later on we'll show what things can look like </span>
+<span class="tok-com">       when the types get more complicated.</span>
+<span class="tok-com"></span>
+<span class="tok-com">    */</span>
+
+    <span class="tok-com">/*</span>
+<span class="tok-com">       To show what the error looks like with the $ on each argument, let's make two versions of array_add,</span>
+<span class="tok-com">       one with the $ in each place:</span>
+<span class="tok-com"></span>
+<span class="tok-com">     */</span>
+
+    <span class="tok-def">array_add1</span> <span class="tok-op">::</span> <span class="tok-op">(</span>array<span class="tok-op">:</span> <span class="tok-op">*[..]</span> <span class="tok-typevar">$T</span><span class="tok-op">,</span> item<span class="tok-op">:</span>  T<span class="tok-op">)</span> <span class="tok-op">{</span> <span class="tok-op">}</span>
+    <span class="tok-def">array_add2</span> <span class="tok-op">::</span> <span class="tok-op">(</span>array<span class="tok-op">:</span> <span class="tok-op">*[..]</span>  T<span class="tok-op">,</span> item<span class="tok-op">:</span> <span class="tok-typevar">$T</span><span class="tok-op">)</span> <span class="tok-op">{</span> <span class="tok-op">}</span>
+
+    <span class="tok-com">// Uncomment these calls to see the errors:</span>
+
+    <span class="tok-com">// array_add1(*numbers, "Cranana");  </span>
+    <span class="tok-com">// array_add2(*numbers, "Cranana");</span>
+
+    <span class="tok-com">// The first call gives (abbreviated to a single-line report that shows the essence):</span>
+    <span class="tok-com">//     Type mismatch. Wanted: int; given: string. In argument 2.</span>
+
+    <span class="tok-com">// The second gives:</span>
+    <span class="tok-com">//     Type mismatch. Wanted: *[..] string; given: *[..] int. In argument 1.</span>
+
+    <span class="tok-com">// which is what you would want to know if for some reason 'item' were the important data structure</span>
+    <span class="tok-com">// and 'array' were secondary (which isn't how things usually are!)</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">multiple_argument_types</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// We can define multiple polymorphic types in one procedure:</span>
+
+    <span class="tok-def">do_things</span> <span class="tok-op">::</span> <span class="tok-op">(</span>array_a<span class="tok-op">:</span> <span class="tok-op">[]</span> <span class="tok-typevar">$A</span><span class="tok-op">,</span> element_a<span class="tok-op">:</span> A<span class="tok-op">,</span> array_b<span class="tok-op">:</span> <span class="tok-op">[]</span> <span class="tok-typevar">$B</span><span class="tok-op">,</span> element_b<span class="tok-op">:</span> B<span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-kw">for</span> array_a  <span class="tok-kw">if</span> <span class="tok-kw">it</span> <span class="tok-op">==</span> element_a print<span class="tok-op">(</span><span class="tok-str">"A: Index % matches!\n"</span><span class="tok-op">,</span> <span class="tok-kw">it_index</span><span class="tok-op">);</span>
+
+        <span class="tok-kw">for</span> array_b  <span class="tok-kw">if</span> <span class="tok-kw">it</span> <span class="tok-op">!=</span> element_b print<span class="tok-op">(</span><span class="tok-str">"B: Index % does NOT match!\n"</span><span class="tok-op">,</span> <span class="tok-kw">it_index</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    values <span class="tok-op">:=</span> <span class="tok-kw">s32</span><span class="tok-op">.[</span><span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">2</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-num">4</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">];</span>
+    fruits <span class="tok-op">:=</span> <span class="tok-kw">string</span><span class="tok-op">.[</span><span class="tok-str">"Crandurian"</span><span class="tok-op">,</span> <span class="tok-str">"Cranelderberry"</span><span class="tok-op">,</span> <span class="tok-str">"Cranfig"</span><span class="tok-op">];</span>
+
+    do_things<span class="tok-op">(</span>values<span class="tok-op">,</span> <span class="tok-num">4</span><span class="tok-op">,</span> fruits<span class="tok-op">,</span> <span class="tok-str">"Cranfig"</span><span class="tok-op">);</span>
+
+    
+    <span class="tok-com">// The names of your polymorph variables don't have to be short!</span>
+    <span class="tok-com">// We've just been using short names so far because that's programmer convention,</span>
+    <span class="tok-com">// but if you think it helps to use longer names, go ahead:</span>
+
+    <span class="tok-def">important</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-typevar">$ItIsVeryImportantToTakeThisSeriously</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"type_of(x) is %, a.k.a. %\n"</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>x<span class="tok-op">),</span> ItIsVeryImportantToTakeThisSeriously<span class="tok-op">);</span> <span class="tok-com">// These two things are the same!</span>
+
+        <span class="tok-kw">assert</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>x<span class="tok-op">)</span> <span class="tok-op">==</span> ItIsVeryImportantToTakeThisSeriously<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    important<span class="tok-op">(</span>fruits<span class="tok-op">);</span>
+    important<span class="tok-op">(</span>array_example<span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">how_it_works</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// How are these polymorphic functions implemented? One might be tempted to think that</span>
+    <span class="tok-com">// because the type changes based on the calling site, the resulting function is slow</span>
+    <span class="tok-com">// because it does dynamic type checking. But in this language that is not the case;</span>
+    <span class="tok-com">// the function produced by a polymorphic call is just as low-level as a non-polymorphic</span>
+    <span class="tok-com">// one. The resulting code will be exactly the same, because after polymorph resolution,</span>
+    <span class="tok-com">// when we solve for $T and whatever else, the next step is just to bake out a full copy</span>
+    <span class="tok-com">// of the procedure with those types fully known.</span>
+
+    <span class="tok-com">// This is guaranteed in all cases; it does not depend on an optimizer solving anything</span>
+    <span class="tok-com">// tricky.</span>
+
+    <span class="tok-com">// We can show this by using the #dump compiler directive to dump out the bytecode</span>
+    <span class="tok-com">// for these various procedures (at compile-time) and seeing they are the same:</span>
+
+    <span class="tok-def">square_int</span>   <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span>   <span class="tok-op">-&gt;</span> <span class="tok-kw">int</span>   <span class="tok-dir">#dump</span> <span class="tok-op">{</span> <span class="tok-kw">return</span> x<span class="tok-op">*</span>x<span class="tok-op">;</span> <span class="tok-op">}</span>
+    <span class="tok-def">square_float</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">float</span> <span class="tok-dir">#dump</span> <span class="tok-op">{</span> <span class="tok-kw">return</span> x<span class="tok-op">*</span>x<span class="tok-op">;</span> <span class="tok-op">}</span>
+
+    <span class="tok-def">square_poly</span>  <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-typevar">$T</span><span class="tok-op">)</span>    <span class="tok-op">-&gt;</span> T     <span class="tok-dir">#dump</span> <span class="tok-op">{</span> <span class="tok-kw">return</span> x<span class="tok-op">*</span>x<span class="tok-op">;</span> <span class="tok-op">}</span>
+
+    square_int<span class="tok-op">(</span><span class="tok-num">5</span><span class="tok-op">);</span>
+    square_float<span class="tok-op">(</span><span class="tok-num">5.0</span><span class="tok-op">);</span>
+
+    square_poly<span class="tok-op">(</span><span class="tok-num">5</span><span class="tok-op">);</span>
+    square_poly<span class="tok-op">(</span><span class="tok-num">5.0</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// At compile-time you should see 4 dumps; one for square_int, one for square_float,</span>
+    <span class="tok-com">// and two for square_poly, as it is compiled for two different choices of T.</span>
+
+
+    <span class="tok-com">// Another way to verify, that the result of calling square_poly is a fully concrete procedure,</span>
+    <span class="tok-com">// is to use the advanced directive #procedure_of_call (that will be documented elsewhere).</span>
+    <span class="tok-com">// This directive lets you say, hey compiler, I do not *actually* want to call this procedure,</span>
+    <span class="tok-com">// but *if I did*, what procedure would you be calling? This is a way to extract particular</span>
+    <span class="tok-com">// procedures from overloads, and inspect the results of polymorphic calls.</span>
+
+    <span class="tok-def">proc</span> <span class="tok-op">::</span> <span class="tok-dir">#procedure_of_call</span> square_poly<span class="tok-op">(</span><span class="tok-num">5.0</span><span class="tok-op">);</span>  <span class="tok-com">// What procedure would be called in this case?</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"type_of(proc)         is %\n"</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>proc<span class="tok-op">));</span>
+
+    <span class="tok-com">// Let's see that it matches type_of(square_float):</span>
+    print<span class="tok-op">(</span><span class="tok-str">"type_of(square_float) is %\n"</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>square_float<span class="tok-op">));</span>
+
+    result <span class="tok-op">:=</span> proc<span class="tok-op">(</span><span class="tok-num">1.1</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"result of proc(1.1) is %, of type %\n"</span><span class="tok-op">,</span> result<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>result<span class="tok-op">));</span>
+
+
+    <span class="tok-op">{</span>
+        <span class="tok-com">// Above, we declared 'proc' as a constant, but, because a polymorphed procedure</span>
+        <span class="tok-com">// is just like any other procedure, we could also use it as a nonconstant value:</span>
+
+        <span class="tok-com">// First let's boringly assign f to a non-polymorphic procedure:</span>
+        f <span class="tok-op">:=</span> square_float<span class="tok-op">;</span>
+        print<span class="tok-op">(</span><span class="tok-str">"type_of(f) is %\n"</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>f<span class="tok-op">));</span>
+
+        <span class="tok-com">// Then let's polymorph square_poly to the same type as f;</span>
+        <span class="tok-com">// this assignment is fine, because square_poly has been made concrete</span>
+        <span class="tok-com">// by supplying its arguments, which lets the compiler solve for T.</span>
+        f <span class="tok-op">=</span> <span class="tok-dir">#procedure_of_call</span> square_poly<span class="tok-op">(</span><span class="tok-num">5.0</span><span class="tok-op">);</span>  <span class="tok-com">// This assignment will work, as the types are the same.</span>
+
+        <span class="tok-com">// However, a polymorphic procedure, that has not yet been polymorphed, does not</span>
+        <span class="tok-com">// have a runtime value, because it has no meaning in runtime code.</span>
+        <span class="tok-com">// You can assign it to a constant, but anyone using that constant to do runtime things</span>
+        <span class="tok-com">// will end up polymorphing the procedure through the constant. You can't</span>
+        <span class="tok-com">// assign a polymorphic procedure to a non-constant, because then you are</span>
+        <span class="tok-com">// trying to point at code that doesn't exist.</span>
+
+        <span class="tok-def">g</span> <span class="tok-op">::</span> square_poly<span class="tok-op">;</span>           <span class="tok-com">// This is fine.</span>
+        value <span class="tok-op">:=</span> g<span class="tok-op">(</span><span class="tok-kw">cast</span><span class="tok-op">(</span><span class="tok-kw">u16</span><span class="tok-op">)</span><span class="tok-num">111</span><span class="tok-op">);</span>   <span class="tok-com">// This is fine.</span>
+        print<span class="tok-op">(</span><span class="tok-str">"value is %, of type %.\n"</span><span class="tok-op">,</span> value<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>value<span class="tok-op">));</span>
+
+        <span class="tok-com">// The following is not fine, though:</span>
+
+        <span class="tok-com">// h := square_poly;  // Uncomment this to see the error: This declaration has a polymorphic type...</span>
+    <span class="tok-op">}</span>
+
+    
+
+    <span class="tok-com">// If the compiler re-compiles a polymorphic procedure each time it's called, that might</span>
+    <span class="tok-com">// be very expensive, both in terms of compile time and size of the resulting executable.</span>
+    <span class="tok-com">// However, the language guarantees that it will only compile a particular procedure</span>
+    <span class="tok-com">// once, for any given combination of type variables. If you call a procedure with</span>
+    <span class="tok-com">// the same types many times, you'll get the same procedure over again.</span>
+
+    <span class="tok-com">// For example, this is guaranteed:</span>
+
+    a<span class="tok-op">:</span> <span class="tok-kw">u8</span> <span class="tok-op">=</span> <span class="tok-num">5</span><span class="tok-op">;</span>
+    b<span class="tok-op">:</span> <span class="tok-kw">u8</span> <span class="tok-op">=</span> <span class="tok-num">11</span><span class="tok-op">;</span>
+    
+    <span class="tok-def">p1</span> <span class="tok-op">::</span> <span class="tok-dir">#procedure_of_call</span> square_poly<span class="tok-op">(</span>a<span class="tok-op">);</span>
+    <span class="tok-def">p2</span> <span class="tok-op">::</span> <span class="tok-dir">#procedure_of_call</span> square_poly<span class="tok-op">(</span>b<span class="tok-op">);</span>
+    <span class="tok-def">p3</span> <span class="tok-op">::</span> <span class="tok-dir">#procedure_of_call</span> square_poly<span class="tok-op">(</span>a <span class="tok-op">*</span> <span class="tok-num">3</span> <span class="tok-op">+</span> b<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"p1 is %\n"</span><span class="tok-op">,</span> p1<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"p2 is %\n"</span><span class="tok-op">,</span> p2<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"p3 is %\n"</span><span class="tok-op">,</span> p3<span class="tok-op">);</span>
+
+    <span class="tok-dir">#assert</span> p1 <span class="tok-op">==</span> p2<span class="tok-op">;</span>
+    <span class="tok-dir">#assert</span> p1 <span class="tok-op">==</span> p3<span class="tok-op">;</span>
+
+    <span class="tok-com">// Before any arguments are supplied to a polymorphic function, we can't really</span>
+    <span class="tok-com">// compile it, because we wouldn't know the first thing about what to do, because</span>
+    <span class="tok-com">// types are the way the compiler knows what code should be generated.</span>
+
+    <span class="tok-com">// So, when you declare a polymorphic procedure, any #run, #import, or other directives</span>
+    <span class="tok-com">// contained inside that procedure will not occur simply due to the act of it being declared,</span>
+    <span class="tok-com">// because no code is generated for a polymorphic procedure unless it is called.</span>
+    
+    <span class="tok-com">// When the procedure is called, and thus compiled for a given set of type parameters,</span>
+    <span class="tok-com">// so that the body "becomes live", all statements inside it will become live, and</span>
+    <span class="tok-com">// #run directives will run. We'll go over this in detail in a later how_to, but for now,</span>
+    <span class="tok-com">// it's good to understand the basic idea.</span>
+
+    <span class="tok-com">// Let's make a procedure containing a #run. We'll note that the #run only runs one time</span>
+    <span class="tok-com">// for each individual type we pass.</span>
+
+    <span class="tok-def">logan</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-typevar">$T</span><span class="tok-op">)</span> <span class="tok-op">{</span>  <span class="tok-com">// Millennials will think that this is an X-Men reference.</span>
+        <span class="tok-dir">#run</span> print<span class="tok-op">(</span><span class="tok-str">"Compiling 'logan' for T == %.\n"</span><span class="tok-op">,</span> T<span class="tok-op">);</span>  <span class="tok-com">// At compile-time, this will happen.</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"The value of x is %, of type %.\n"</span><span class="tok-op">,</span> x<span class="tok-op">,</span> T<span class="tok-op">);</span>         <span class="tok-com">// At runtime, this will happen.</span>
+    <span class="tok-op">}</span>
+
+
+    <span class="tok-com">// These three calls will produce just one #run at compile-time, for T == u8.</span>
+    <span class="tok-com">// At runtime, of course, we do call the procedure 3 times. We just only needed to build it once.</span>
+    logan<span class="tok-op">(</span>a<span class="tok-op">);</span>
+    logan<span class="tok-op">(</span>b<span class="tok-op">);</span>
+    logan<span class="tok-op">(</span>a <span class="tok-op">*</span> <span class="tok-num">3</span> <span class="tok-op">+</span> b<span class="tok-op">);</span>
+
+    <span class="tok-com">// If we call 'logan' with a float, you'll see a #run for that happening at compile-time as well:</span>
+
+    logan<span class="tok-op">(</span><span class="tok-num">1.1</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// But not a second one, for this:</span>
+
+    logan<span class="tok-op">(</span><span class="tok-num">3.33</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// But you will see one for this:</span>
+
+    logan<span class="tok-op">(</span><span class="tok-str">"Hello, Sailor!"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// Note that you may not see the #runs happening in the same order as the calls here</span>
+    <span class="tok-com">// in the program text. Compilation is nonlinear, and schedules work to be done</span>
+    <span class="tok-com">// in arbitrary order, which means these #runs are not ordered with respect to each other.</span>
+
+    <span class="tok-com">// If we call logan again with a u8 argument, we still won't recompile the procedure.</span>
+    <span class="tok-com">// The memory that we generated logan(u8) persists throughout the entire compilation;</span>
+    <span class="tok-com">// it's not a short-lived cache.</span>
+
+    logan<span class="tok-op">(</span>b <span class="tok-op">-</span> a<span class="tok-op">);</span>  <span class="tok-com">// This call will not cause another #run for u8, even though we did other Logans in the meantime.</span>
+                   <span class="tok-com">// We already built a u8 version of logan and do not need to do it again.</span>
+    <span class="tok-com">// This will still be true if we do logan() from other procedures, or in other modules.</span>
+
+
+    <span class="tok-com">// Note that this deduplication behavior is very different from what you get from a language like C++</span>
+    <span class="tok-com">// (at least classic C++, prior to modules) -- in C++, template instantiations will be compiled</span>
+    <span class="tok-com">// separately if called from separate .cpp files, leading to potentially large amounts of code bloat</span>
+    <span class="tok-com">// and then more-expensive deduplication to happen during the link phase.</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-def">where_polymorph_variables_live</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// In the previous examples, we used our polymorph variables, like T, in code.</span>
+    <span class="tok-com">// Let's get more specific about how that works and what you can do with it,</span>
+    <span class="tok-com">// starting with this example:</span>
+
+    <span class="tok-op">{</span>
+        <span class="tok-def">repeat</span> <span class="tok-op">::</span> <span class="tok-op">(</span>element<span class="tok-op">:</span> <span class="tok-typevar">$T</span><span class="tok-op">,</span> count<span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-op">(</span>output<span class="tok-op">:</span> <span class="tok-op">[]</span> T<span class="tok-op">)</span> <span class="tok-op">{</span>
+            result<span class="tok-op">:</span> <span class="tok-op">[..]</span> T<span class="tok-op">;</span>
+            <span class="tok-kw">for</span> <span class="tok-num">1</span><span class="tok-op">..</span>count Basic<span class="tok-op">.</span>array_add<span class="tok-op">(*</span>result<span class="tok-op">,</span> element<span class="tok-op">);</span>
+
+            <span class="tok-op">{</span>
+                items <span class="tok-op">:=</span> result<span class="tok-op">.</span>count<span class="tok-op">;</span>
+                print<span class="tok-op">(</span><span class="tok-str">"items is %\n"</span><span class="tok-op">,</span> items<span class="tok-op">);</span>
+            <span class="tok-op">}</span>
+            
+            <span class="tok-kw">return</span> result<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+
+        a <span class="tok-op">:=</span> repeat<span class="tok-op">(</span><span class="tok-num">69105</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">);</span>
+        b <span class="tok-op">:=</span> repeat<span class="tok-op">(</span><span class="tok-str">"Hello, Sailor!"</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">);</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"a is %\n"</span><span class="tok-op">,</span> a<span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"b is %\n"</span><span class="tok-op">,</span> b<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+    
+    <span class="tok-com">/*</span>
+<span class="tok-com"></span>
+<span class="tok-com">       Note, first, that repeat takes a mixture of arguments with polymorphic types, and</span>
+<span class="tok-com">       arguments with non-polymorphic types, which is beside the point, but something we</span>
+<span class="tok-com">       had not yet demonstrated.</span>
+<span class="tok-com"></span>
+<span class="tok-com">       As covered in a previous how_to, which has probably not actually been written yet,</span>
+<span class="tok-com">       the scopes of 'repeat' above will be arranged in a particular nested structure;</span>
+<span class="tok-com">       when you refer to variable names from various points in the procedure, this</span>
+<span class="tok-com">       scope hierarchy determines which values you get. Polymorphic procedures have</span>
+<span class="tok-com">       an extra scope, sitting on top, that other procedures don't have. This scope</span>
+<span class="tok-com">       is called the "constants block"; the overall structure looks like this:</span>
+<span class="tok-com"></span>
+<span class="tok-com"></span>
+<span class="tok-com">                                        Constants</span>
+<span class="tok-com">                                          /    \</span>
+<span class="tok-com">                                  Arguments    Returns</span>
+<span class="tok-com">                                     |</span>
+<span class="tok-com">                                    Body</span>
+<span class="tok-com">                                     |</span>
+<span class="tok-com">                                  Subscope</span>
+<span class="tok-com"></span>
+<span class="tok-com">       When a variable, such as T, is resolved, its declaration goes into the constants block,</span>
+<span class="tok-com">       which means it can be seen from all other scopes in the procedure (which is why we are</span>
+<span class="tok-com">       able to return a value of type [] T: the returns block can see the constants block.)</span>
+<span class="tok-com">    </span>
+<span class="tok-com">       For the invocation of 'repeat' where the argument was "Hello, Sailor!", we produce</span>
+<span class="tok-com">       a function whose scopes look like this (a bigger diagram since we are now putting in</span>
+<span class="tok-com">       declarations of all the variables):</span>
+<span class="tok-com"></span>
+<span class="tok-com"></span>
+<span class="tok-com">                                          Constants</span>
+<span class="tok-com">                                      ----------------</span>
+<span class="tok-com">                                      | T :: string; |  // Because we invoked repeat with "Hello, Sailor!"</span>
+<span class="tok-com">                                      ----------------</span>
+<span class="tok-com">                                          /    \</span>
+<span class="tok-com">                                  Arguments     Returns</span>
+<span class="tok-com">                             -----------------  -----------------</span>
+<span class="tok-com">                             | element: T;   |  | output: [] T; |</span>
+<span class="tok-com">                             | count:   s64; |  -----------------</span>
+<span class="tok-com">                             -----------------</span>
+<span class="tok-com">                                     |</span>
+<span class="tok-com">                                    Body</span>
+<span class="tok-com">                             -------------------</span>
+<span class="tok-com">                             | result: [..] T; |</span>
+<span class="tok-com">                             -------------------</span>
+<span class="tok-com">                                     |</span>
+<span class="tok-com">                                  Subscope</span>
+<span class="tok-com">                             -------------------</span>
+<span class="tok-com">                             | items: s64;     |</span>
+<span class="tok-com">                             -------------------</span>
+<span class="tok-com"></span>
+<span class="tok-com"></span>
+<span class="tok-com">       (We actually skipped some stuff for brevity: 'for' loops have two scopes </span>
+<span class="tok-com">       of their own, but since we didn't use any of the iterator variables of the 'for' statement,</span>
+<span class="tok-com">       we are ignoring these.)</span>
+<span class="tok-com">     </span>
+<span class="tok-com">       Notice that the declaration of T in the constants block is defined with ::.</span>
+<span class="tok-com">       That is, it's a constant. That's why declarations in the body, like result: [..] T, can work:</span>
+<span class="tok-com">       T is known at compile-time. This means T can be used in other ways that compile-time constants</span>
+<span class="tok-com">       can be used, for example, inside a nested procedure:</span>
+<span class="tok-com"></span>
+<span class="tok-com">    */</span>
+    <span class="tok-op">{</span>
+        <span class="tok-def">repeat</span> <span class="tok-op">::</span> <span class="tok-op">(</span>element<span class="tok-op">:</span> <span class="tok-typevar">$T</span><span class="tok-op">,</span> count<span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-op">(</span>output<span class="tok-op">:</span> <span class="tok-op">[]</span> T<span class="tok-op">)</span> <span class="tok-op">{</span>
+            result<span class="tok-op">:</span> <span class="tok-op">[..]</span> T<span class="tok-op">;</span>
+            <span class="tok-kw">for</span> <span class="tok-num">1</span><span class="tok-op">..</span>count Basic<span class="tok-op">.</span>array_add<span class="tok-op">(*</span>result<span class="tok-op">,</span> element<span class="tok-op">);</span>
+
+            <span class="tok-def">insider</span> <span class="tok-op">::</span> <span class="tok-op">(</span>n<span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+                print<span class="tok-op">(</span><span class="tok-str">"insider took argument %, but it can also see T, which is %.\n"</span><span class="tok-op">,</span> n<span class="tok-op">,</span> T<span class="tok-op">);</span>
+            <span class="tok-op">}</span>
+
+            insider<span class="tok-op">(</span>count<span class="tok-op">*</span>count<span class="tok-op">);</span>
+            
+            <span class="tok-kw">return</span> result<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+
+        a <span class="tok-op">:=</span> repeat<span class="tok-op">(</span><span class="tok-num">69105</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">);</span>
+        b <span class="tok-op">:=</span> repeat<span class="tok-op">(</span><span class="tok-str">"Hello, Sailor!"</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">);</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"a is %\n"</span><span class="tok-op">,</span> a<span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"b is %\n"</span><span class="tok-op">,</span> b<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">/*</span>
+<span class="tok-com"></span>
+<span class="tok-com">      That you can see constant variables from subscopes, even from inside other procedures, </span>
+<span class="tok-com">      is why we were able to do the #run way back up in the declaration of 'logan'.</span>
+<span class="tok-com">      #run creates its own procedure, so that it can execute at compile-time, before</span>
+<span class="tok-com">      the procedure it's contained within is ever compiled. But we were able to print T</span>
+<span class="tok-com">      from that #run, because the #run is nested within a scope holding T as a constant.</span>
+<span class="tok-com"></span>
+<span class="tok-com">      You can use this to do many other useful things, for example, with #if:</span>
+<span class="tok-com"></span>
+<span class="tok-com">     */</span>
+
+    <span class="tok-op">{</span>
+        <span class="tok-def">repeat</span> <span class="tok-op">::</span> <span class="tok-op">(</span>element<span class="tok-op">:</span> <span class="tok-typevar">$T</span><span class="tok-op">,</span> count<span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-op">(</span>output<span class="tok-op">:</span> <span class="tok-op">[]</span> T<span class="tok-op">)</span> <span class="tok-op">{</span>
+            <span class="tok-dir">#if</span> T <span class="tok-op">==</span> <span class="tok-kw">string</span>  modified <span class="tok-op">:=</span> to_upper<span class="tok-op">(</span>element<span class="tok-op">);</span>
+            <span class="tok-kw">else</span>             modified <span class="tok-op">:=</span> element<span class="tok-op">*</span>element<span class="tok-op">;</span>
+                
+            result<span class="tok-op">:</span> <span class="tok-op">[..]</span> T<span class="tok-op">;</span>
+            <span class="tok-kw">for</span> <span class="tok-num">1</span><span class="tok-op">..</span>count Basic<span class="tok-op">.</span>array_add<span class="tok-op">(*</span>result<span class="tok-op">,</span> modified<span class="tok-op">);</span>
+            
+            <span class="tok-kw">return</span> result<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+
+        <span class="tok-def">to_upper</span> <span class="tok-op">::</span> <span class="tok-op">(</span>s<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>
+            copy <span class="tok-op">:=</span> Basic<span class="tok-op">.</span>copy_string<span class="tok-op">(</span>s<span class="tok-op">);</span>
+            String<span class="tok-op">.</span>to_upper_in_place<span class="tok-op">(</span>copy<span class="tok-op">);</span>  <span class="tok-com">// This is a destructive in-place routine.</span>
+            <span class="tok-kw">return</span> copy<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+        
+        a <span class="tok-op">:=</span> repeat<span class="tok-op">(</span><span class="tok-num">69105</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">);</span>
+        b <span class="tok-op">:=</span> repeat<span class="tok-op">(</span><span class="tok-str">"Hello, Sailor!"</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">);</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"a is %\n"</span><span class="tok-op">,</span> a<span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"b is %\n"</span><span class="tok-op">,</span> b<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">/* </span>
+<span class="tok-com"></span>
+<span class="tok-com">       Here, we used #if to do different things depending on the value of T.</span>
+<span class="tok-com"></span>
+<span class="tok-com">    */</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-def">return_types_are_not_matched</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// Some programming languages let you infer a procedure's return type</span>
+    <span class="tok-com">// from the body of the procedure, and that return type could then affect</span>
+    <span class="tok-com">// the argument types that you'd need to pass in order to correctly call</span>
+    <span class="tok-com">// the procedure.</span>
+
+    <span class="tok-com">// As discussed in 090_how_typechecking_works, that is the opposite direction</span>
+    <span class="tok-com">// of how type inference works in this language, and we like to keep things</span>
+    <span class="tok-com">// as understandable for the programmer as possible.</span>
+
+    <span class="tok-com">// Polymorph variables get determined by invoking Match on all the arguments.</span>
+    <span class="tok-com">// That means, if you have a $ in the return type, Match will not assign</span>
+    <span class="tok-com">// a result to that argument, and the result will be an error.</span>
+
+    <span class="tok-def">proc</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">-&gt;</span> <span class="tok-typevar">$T</span> <span class="tok-op">{</span>
+        <span class="tok-kw">return</span> <span class="tok-num">5</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// Uncomment this call to see the error:</span>
+    
+    <span class="tok-com">// proc();</span>
+
+    <span class="tok-com">// The error is:</span>
+    <span class="tok-com">// Error: Compile-time variable 'T' is needed but was not specified.</span>
+
+    <span class="tok-com">// Defining 'proc', as we have here, is not by itself an error,</span>
+    <span class="tok-com">// because there are ways you can supply T to complete the declaration of proc.</span>
+    <span class="tok-com">// We'll discuss those features in future instalments. But calling proc(),</span>
+    <span class="tok-com">// as we do here, is an error.</span>
+
+    <span class="tok-com">// This might seem like a disadvantage, but in reality, automatically inferring</span>
+    <span class="tok-com">// return types from the body of a procedure is not usually useful, and</span>
+    <span class="tok-com">// the amount of confusion introduced, by having a typechecker that is</span>
+    <span class="tok-com">// less clearly directional, is not worthwhile.</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">type_variable_hygiene</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// In the previous examples, we matched types as $T, but we had a fair degree of choice</span>
+    <span class="tok-com">// sometimes about where to do this. When you have a compound type, like</span>
+    <span class="tok-com">// [3] int, or *[..] *[3] Vector3, you have various choices about where to put the $ variable.</span>
+
+    <span class="tok-com">// To be maximally helpful to the user, it's good practice to be as specific about the type</span>
+    <span class="tok-com">// as you can. This provides more implicit documentation for how the procedure is to be used,</span>
+    <span class="tok-com">// and gives better error messages when people use it wrong. For example, here's a procedure</span>
+    <span class="tok-com">// where you pass a pointer to a number, and it gets incremented:</span>
+
+    a <span class="tok-op">:=</span> <span class="tok-num">5</span><span class="tok-op">;</span>
+    b <span class="tok-op">:=</span> <span class="tok-num">1.1</span><span class="tok-op">;</span>
+        
+    <span class="tok-op">{</span>
+        <span class="tok-def">increment</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-op">*</span><span class="tok-typevar">$T</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+            <span class="tok-op">(&lt;&lt;</span>x<span class="tok-op">)</span> <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+
+            print<span class="tok-op">(</span><span class="tok-str">"incremented x is %, of type %.\n"</span><span class="tok-op">,</span> <span class="tok-op">&lt;&lt;</span>x<span class="tok-op">,</span> T<span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+
+        increment<span class="tok-op">(*</span>a<span class="tok-op">);</span>
+        increment<span class="tok-op">(*</span>b<span class="tok-op">);</span>
+
+        <span class="tok-com">// Uncomment this to see an error:</span>
+
+        <span class="tok-com">// increment("Hello, Sailor!");</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// In that example, when we incorrectly call increment with a string, we get the error:</span>
+
+    <span class="tok-com">//    Error: Mismatching levels of indirection. Type wanted: *$; type given: string.</span>
+
+    <span class="tok-com">// Which is very helpful because it tells the user what's wrong. But suppose we declare</span>
+    <span class="tok-com">// increment differently, with the $T as x's entire type:</span>
+
+    <span class="tok-op">{</span>
+        <span class="tok-def">increment</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-typevar">$T</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+            <span class="tok-op">(&lt;&lt;</span>x<span class="tok-op">)</span> <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+
+            print<span class="tok-op">(</span><span class="tok-str">"incremented x is %, of type %.\n"</span><span class="tok-op">,</span> <span class="tok-op">&lt;&lt;</span>x<span class="tok-op">,</span> T<span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+
+        increment<span class="tok-op">(*</span>a<span class="tok-op">);</span>
+        increment<span class="tok-op">(*</span>b<span class="tok-op">);</span>
+
+        <span class="tok-com">// Uncomment this to see an error:</span>
+
+        <span class="tok-com">// increment("Hello, Sailor!");</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// It's just a 1-character change, but it results in a much worse user experience,</span>
+    <span class="tok-com">// akin to old-style C++ template errors (before C++ introduced "concepts", which</span>
+    <span class="tok-com">// are very ugly in their own right).</span>
+
+    <span class="tok-com">// When the type of x is $T, then T :: string, so that the header of 'increment'</span>
+    <span class="tok-com">// compiles correctly. But then the body produces a type mismatch error:</span>
+
+    <span class="tok-com">//     Error: Attempt to dereference type 'string', but this type is not a pointer.</span>
+    <span class="tok-com">//     (&lt;&lt;x) += 1;</span>
+    <span class="tok-com">//      ^^^</span>
+
+    <span class="tok-com">// and the poor programmer has to trace this back to figure out that it has to do</span>
+    <span class="tok-com">// with x being the wrong type (which may not be too hard in this case, but in real code,</span>
+    <span class="tok-com">// the procedures can become large and convoluted and much more time-consuming to reason about).</span>
+
+    <span class="tok-com">// It's good practice to declare your type variables so that they are as specific as possible.</span>
+    <span class="tok-com">// That's why our array_add, above, looked like:</span>
+
+    <span class="tok-def">array_add1</span> <span class="tok-op">::</span> <span class="tok-op">(</span>array<span class="tok-op">:</span> <span class="tok-op">*[..]</span> <span class="tok-typevar">$T</span><span class="tok-op">,</span> item<span class="tok-op">:</span> T<span class="tok-op">)</span> <span class="tok-op">{</span> <span class="tok-com">/* body elided for brevity */</span> <span class="tok-op">}</span>
+
+    <span class="tok-com">// We could have instead declared it as:</span>
+
+    <span class="tok-def">array_add2</span> <span class="tok-op">::</span> <span class="tok-op">(</span>array<span class="tok-op">:</span> <span class="tok-typevar">$T</span><span class="tok-op">,</span> item<span class="tok-op">:</span> <span class="tok-typevar">$S</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        Basic<span class="tok-op">.</span>maybe_grow<span class="tok-op">(</span>array<span class="tok-op">);</span>          <span class="tok-com">// Make sure we have enough room to add at least one more item.</span>
+        array<span class="tok-op">.</span>data<span class="tok-op">[</span>array<span class="tok-op">.</span>count<span class="tok-op">]</span> <span class="tok-op">=</span> item<span class="tok-op">;</span>   <span class="tok-com">// Put the item into memory.</span>
+        array<span class="tok-op">.</span>count <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span>                 <span class="tok-com">// Increase the count of the number of items held by this array.</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// But if we call this incorrectly, we become much sadder than with the original version.</span>
+
+
+    fruits<span class="tok-op">:</span> <span class="tok-op">[..]</span> <span class="tok-kw">string</span><span class="tok-op">;</span>
+
+    <span class="tok-com">// Uncomment this call to see the error:</span>
+
+    <span class="tok-com">// array_add2(*fruits, 42);</span>
+
+    <span class="tok-com">/*</span>
+<span class="tok-com">           Error: Type mismatch. Type wanted: string; type given: s64.</span>
+<span class="tok-com">      </span>
+<span class="tok-com">               array.data[array.count] = item;   // Put the item into memory.</span>
+<span class="tok-com">                     ^^^^^^^^^^^^^^^^^^^^^^^^</span>
+<span class="tok-com">    </span>
+<span class="tok-com">           ... in binary operator = (left type: string; right type: s64).</span>
+<span class="tok-com">           Info: While generating a polymorph of this procedure.</span>
+<span class="tok-com">               array_add2 :: (array: $T, item: $S) {</span>
+<span class="tok-com"></span>
+<span class="tok-com">           ... The polymorph was triggered here:</span>
+<span class="tok-com">               array_add2(*fruits, 42);</span>
+<span class="tok-com">    */</span>
+
+    <span class="tok-com">// As a programmer, I certainly *can* decipher this, but I would much rather</span>
+    <span class="tok-com">// see the type mismatch at the calling site, with the indicator of which argument</span>
+    <span class="tok-com">// is wrong.</span>
+
+    <span class="tok-com">// It's good to let the compiler do as much typechecking in the header as possible!</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">polymorphic_procedures_are_not_runtime_values</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// Because this is a statically-typed programming language, the only code</span>
+    <span class="tok-com">// that executes at runtime is code that is absolutely sure about what all</span>
+    <span class="tok-com">// the data structures are.</span>
+
+    <span class="tok-com">// Polymorphic procedures, therefore, do not represent runtime code. They are values</span>
+    <span class="tok-com">// that you can bind to constants, and use in some set of compile-time directives,</span>
+    <span class="tok-com">// but you can't, for example, assign them to a variable that exists at runtime.</span>
+
+    <span class="tok-com">// Examples:</span>
+
+    <span class="tok-def">concrete</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">int</span> <span class="tok-op">{</span> <span class="tok-kw">return</span> x<span class="tok-op">*</span>x<span class="tok-op">;</span> <span class="tok-op">}</span>
+    <span class="tok-def">poly</span>     <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-typevar">$T</span><span class="tok-op">)</span>  <span class="tok-op">-&gt;</span> T   <span class="tok-op">{</span> <span class="tok-kw">return</span> x<span class="tok-op">*</span>x<span class="tok-op">;</span> <span class="tok-op">}</span>  <span class="tok-com">// Polymorphic procedure.</span>
+
+    <span class="tok-com">// Both concrete and poly can be bound to other constants, and even called that way:</span>
+
+    <span class="tok-def">f</span> <span class="tok-op">::</span> concrete<span class="tok-op">;</span>
+    <span class="tok-def">g</span> <span class="tok-op">::</span> poly<span class="tok-op">;</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"f(5) is %\n"</span><span class="tok-op">,</span> f<span class="tok-op">(</span><span class="tok-num">5</span><span class="tok-op">));</span>
+    print<span class="tok-op">(</span><span class="tok-str">"g(5) is %\n"</span><span class="tok-op">,</span> g<span class="tok-op">(</span><span class="tok-num">5</span><span class="tok-op">));</span>
+
+
+    <span class="tok-com">// But, whereas 'concrete' can be assigned to a runtime value, 'poly' cannot...</span>
+
+    a <span class="tok-op">:=</span> concrete<span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"a is %\n"</span><span class="tok-op">,</span> a<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"a(7) is %\n"</span><span class="tok-op">,</span> a<span class="tok-op">(</span><span class="tok-num">7</span><span class="tok-op">));</span>
+
+    <span class="tok-com">// It's an error to do the same to 'poly'! Uncomment to see:</span>
+
+    <span class="tok-com">/*</span>
+<span class="tok-com">    b := poly;</span>
+<span class="tok-com">    print("b is %\n", b);</span>
+<span class="tok-com">    print("b(7) is %\n", b(7));</span>
+<span class="tok-com">    */</span>
+
+    <span class="tok-com">// Similarly with type_of: You can use type of a concrete procedure at runtime, but</span>
+    <span class="tok-com">// not a polymorphic one.</span>
+
+    type <span class="tok-op">:=</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>concrete<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"type is %\n"</span><span class="tok-op">,</span> type<span class="tok-op">);</span>
+
+    <span class="tok-com">// This would be an error; uncomment it to see: </span>
+<span class="tok-com">/*      </span>
+<span class="tok-com">    type = type_of(poly);  // Reassignment of a runtime value to a polymorphic type.</span>
+<span class="tok-com">    print("type is %\n", type);</span>
+<span class="tok-com">*/</span>
+
+    <span class="tok-com">// However, you *can* use polymorphic types in code that runs at compile-time;</span>
+    <span class="tok-com">// you can't instantiate them (because that would still involve treating it as a</span>
+    <span class="tok-com">// runtime value, uhh, except, at compile-time), but you can inspect the types,</span>
+    <span class="tok-com">// compare them, and so forth:</span>
+    
+    <span class="tok-dir">#run</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"Compile-time use of type_of(poly):\n"</span><span class="tok-op">);</span>
+        
+        type <span class="tok-op">:=</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>poly<span class="tok-op">);</span>  <span class="tok-com">// Reassignment of a runtime value to a polymorphic type.</span>
+        print<span class="tok-op">(</span><span class="tok-str">"type is %\n"</span><span class="tok-op">,</span> type<span class="tok-op">);</span>
+
+        other_type <span class="tok-op">:=</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>concrete<span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"type == other_type: %\n"</span><span class="tok-op">,</span> type <span class="tok-op">==</span> other_type<span class="tok-op">);</span>  <span class="tok-com">// This will be false!</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+    
+    info1 <span class="tok-op">:=</span> <span class="tok-kw">type_info</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>concrete<span class="tok-op">));</span>
+    print<span class="tok-op">(</span><span class="tok-str">"info1 is %\n"</span><span class="tok-op">,</span> <span class="tok-op">&lt;&lt;</span>info1<span class="tok-op">);</span>
+
+    <span class="tok-com">// Similarly with type_info(): If you use type_info of a polymorphic type at runtime,</span>
+    <span class="tok-com">// we presume it's an error, but it's okay to use it in compile-time procedures,</span>
+    <span class="tok-com">// such as #run, #modify, and so forth:</span>
+
+    <span class="tok-dir">#run</span> <span class="tok-op">{</span>
+        <span class="tok-def">poly2</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-typevar">$T</span><span class="tok-op">)</span>  <span class="tok-op">-&gt;</span> T   <span class="tok-op">{</span> <span class="tok-kw">return</span> x<span class="tok-op">*</span>x<span class="tok-op">;</span> <span class="tok-op">}</span>  <span class="tok-com">// Polymorphic procedure.</span>
+        info2 <span class="tok-op">:=</span> <span class="tok-kw">type_info</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>poly2<span class="tok-op">));</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"Compile-time inspection of type_info(type_of(poly2)):\n"</span><span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"info2 is %\n"</span><span class="tok-op">,</span> <span class="tok-op">&lt;&lt;</span>info2<span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">main</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Squaring:\n"</span><span class="tok-op">);</span>
+    squaring<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Array example:\n"</span><span class="tok-op">);</span>
+    array_example<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Multiple argument types:\n"</span><span class="tok-op">);</span>
+    multiple_argument_types<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"How it works:\n"</span><span class="tok-op">);</span>
+    how_it_works<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Scopes:\n"</span><span class="tok-op">);</span>
+    where_polymorph_variables_live<span class="tok-op">();</span>
+
+    <span class="tok-com">// There's nothing printed inside this call, so we don't print before it:</span>
+    return_types_are_not_matched<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Type variable hygiene:\n"</span><span class="tok-op">);</span>
+    type_variable_hygiene<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Polymorphic procedures are not runtime values:\n"</span><span class="tok-op">);</span>
+    polymorphic_procedures_are_not_runtime_values<span class="tok-op">();</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-def">Basic</span>  <span class="tok-op">::</span> <span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span>
+<span class="tok-def">print</span>  <span class="tok-op">::</span> Basic<span class="tok-op">.</span>print<span class="tok-op">;</span>
+<span class="tok-kw">assert</span> <span class="tok-op">::</span> Basic<span class="tok-op">.</span><span class="tok-kw">assert</span><span class="tok-op">;</span>
+
+<span class="tok-def">String</span> <span class="tok-op">::</span> <span class="tok-dir">#import</span> <span class="tok-str">"String"</span><span class="tok-op">;</span></code></pre></div></div>
+</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/100_polymorphic_procedures/100_polymorphic_procedures.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/095_static_if.html"><span class="pn-label">Previous</span>← Static If</a></div><div><a class="next" href="../how-to/110_polymorphic_arguments.html"><span class="pn-label">Next</span>Polymorphic Arguments →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

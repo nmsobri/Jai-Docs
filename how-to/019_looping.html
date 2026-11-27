@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Looping · Jai</title>
+<meta name="description" content="We have already seen some examples of looping, but here we&#x27;ll explain them a little more thoroughly. There are two basic kinds of loops, &#x27;while&#x27; loops and &#x27;for&#x27; loops. We&#x27;ll cover &#x27;while&#x27; first, then…">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a class="active" href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>Looping</span></nav>
+<p class="kicker">Chapter 019</p>
+<h1 class="page-title">Looping</h1>
+<p class="page-intro">We have already seen some examples of looping, but here we'll explain them a little more thoroughly. There are two basic kinds of loops, 'while' loops and 'for' loops. We'll cover 'while' first, then 'for'.</p>
+<div class="chips"><span class="chip">019_looping.jai</span><span class="chip">712 lines</span><a class="chip cat" href="../how-to/019_looping/019_looping.jai.html">Full source</a></div>
+<div class="literate">
+<div class="lit-code"><div class="lit-lines">lines 11–207</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">basic_while_loop</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// A 'while' loop should be familiar to those who have seen other</span>
+    <span class="tok-com">// programming languages, as most of them have some version of this.</span>
+    <span class="tok-com">// You use the keyword 'while', and then some condition, and then</span>
+    <span class="tok-com">// a body of code; as long as the condition is true, we keep</span>
+    <span class="tok-com">// iterating through the loop. Once the condition becomes false,</span>
+    <span class="tok-com">// we stop. The condition is tested at the start of the loop</span>
+    <span class="tok-com">// before we execute any of the body.</span>
+
+    x <span class="tok-op">:=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+
+    <span class="tok-kw">while</span> x <span class="tok-op">&lt;</span> <span class="tok-num">10</span> <span class="tok-op">{</span>
+        <span class="tok-com">// This body will only execute so long as (x &lt; 10) == true.</span>
+        print<span class="tok-op">(</span><span class="tok-str">"x is %\n"</span><span class="tok-op">,</span> x<span class="tok-op">);</span>
+
+        x <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// Generally when looping there is some notion of a counter or some way</span>
+    <span class="tok-com">// to measure the progress you're making -- that's how you know the loop</span>
+    <span class="tok-com">// will eventually finish. In the above case this was the value of x,</span>
+    <span class="tok-com">// and as long as x keeps increasing by 1, we will eventually reach</span>
+    <span class="tok-com">// (x &lt; 10) == false.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// Like C and many other languages, we have a keyword 'break' that</span>
+    <span class="tok-com">// lets you stop looping early. When you use 'break', you just jump</span>
+    <span class="tok-com">// to the code after the loop, and looping is done:</span>
+    
+    x <span class="tok-op">=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+    <span class="tok-kw">while</span> x <span class="tok-op">&lt;</span> <span class="tok-num">10</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"x is %\n"</span><span class="tok-op">,</span> x<span class="tok-op">);</span>
+
+        <span class="tok-kw">if</span> x <span class="tok-op">*</span> x <span class="tok-op">==</span> <span class="tok-num">25</span>  <span class="tok-kw">break</span><span class="tok-op">;</span>  <span class="tok-com">// We will never get to 10, because we will break at 5.</span>
+        x <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// There's also a 'continue' keyword. When you use it,</span>
+    <span class="tok-com">// execution jumps to the top of the loop (including testing the condition),</span>
+    <span class="tok-com">// as if you had hit the bottom of the loop:</span>
+
+    x <span class="tok-op">=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+    <span class="tok-kw">while</span> x <span class="tok-op">&lt;</span> <span class="tok-num">10</span> <span class="tok-op">{</span>
+        <span class="tok-kw">if</span> x <span class="tok-op">&amp;</span> <span class="tok-num">1</span> <span class="tok-op">{</span>
+            x <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+            <span class="tok-kw">continue</span><span class="tok-op">;</span>  <span class="tok-com">// We will not print if x is odd.</span>
+        <span class="tok-op">}</span>
+        
+        print<span class="tok-op">(</span><span class="tok-str">"x is %\n"</span><span class="tok-op">,</span> x<span class="tok-op">);</span>
+
+        x <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+    <span class="tok-com">// We have been manually incrementing x at the end of the loop, because that is how</span>
+    <span class="tok-com">// 'while' loops naturally go. But this can be error prone, once we start using</span>
+    <span class="tok-com">// features like 'continue', since these can accidentally skip the increment at the</span>
+    <span class="tok-com">// end, causing us to infinite-loop, which is bad. In the above example, we had</span>
+    <span class="tok-com">// to put x += 1 before the continue, as well as at the bottom of the loop.</span>
+    <span class="tok-com">// That's bad in case we forget one, and it's also bad because we are duplicating</span>
+    <span class="tok-com">// code, and if we want to change it, we might not change both correctly.</span>
+
+    <span class="tok-com">// Many languages use a construct called while/do, where you put the increment</span>
+    <span class="tok-com">// clause after the body of the loop; but in this language, 'defer' already gives</span>
+    <span class="tok-com">// us all the functionality we need. A better way to write the previous example</span>
+    <span class="tok-com">// would be:</span>
+    
+    x <span class="tok-op">=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+    <span class="tok-kw">while</span> x <span class="tok-op">&lt;</span> <span class="tok-num">10</span> <span class="tok-op">{</span>
+        <span class="tok-kw">defer</span> x <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+        
+        <span class="tok-kw">if</span> x <span class="tok-op">&amp;</span> <span class="tok-num">1</span>  <span class="tok-kw">continue</span><span class="tok-op">;</span>  <span class="tok-com">// We will not print if x is odd.</span>
+        
+        print<span class="tok-op">(</span><span class="tok-str">"x is %\n"</span><span class="tok-op">,</span> x<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+    <span class="tok-com">// An important nuance is that 'defer' will fire its code any time we leave the</span>
+    <span class="tok-com">// body of the loop, even if we 'break'. In that respect it's different from a</span>
+    <span class="tok-com">// classic while/do scenario. This usually won't matter, but might be important</span>
+    <span class="tok-com">// if you want to break at a certain point so that code after the loop knows</span>
+    <span class="tok-com">// where you broke:</span>
+
+    x <span class="tok-op">=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+    <span class="tok-kw">while</span> x <span class="tok-op">&lt;</span> <span class="tok-num">10</span> <span class="tok-op">{</span>
+        <span class="tok-kw">defer</span> x <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+        <span class="tok-kw">if</span> x <span class="tok-op">==</span> <span class="tok-num">5</span> <span class="tok-kw">break</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// This will print that x is 6, because x was 5, then we did a break, then the defer fired</span>
+    <span class="tok-com">// as we exited the loop, and it incremented x.</span>
+    print<span class="tok-op">(</span><span class="tok-str">"After the 1st defer+break loop, x is %.\n"</span><span class="tok-op">,</span> x<span class="tok-op">);</span>
+
+    <span class="tok-com">// As is usual for 'defer', it matters where you put it. If we break from the loop before</span>
+    <span class="tok-com">// the 'defer', it won't fire:</span>
+    x <span class="tok-op">=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+    <span class="tok-kw">while</span> x <span class="tok-op">&lt;</span> <span class="tok-num">10</span> <span class="tok-op">{</span>
+        <span class="tok-kw">if</span> x <span class="tok-op">==</span> <span class="tok-num">5</span> <span class="tok-kw">break</span><span class="tok-op">;</span>
+        <span class="tok-kw">defer</span> x <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"After the 2nd defer+break loop, x is %.\n"</span><span class="tok-op">,</span> x<span class="tok-op">);</span>
+
+    <span class="tok-com">// But keep in mind this is also true for 'continue', and that can get you into trouble</span>
+    <span class="tok-com">// with accidental infinite looping.</span>
+
+    <span class="tok-com">// In general, 'while' loops are good when you have very simple looping conditions.</span>
+    <span class="tok-com">// We actually don't use them as much in this language as we use 'for' loops. If you</span>
+    <span class="tok-com">// are trying to do something with a 'while' loop and it seems messy and error-prone,</span>
+    <span class="tok-com">// consider using 'for' instead. We'll cover 'for' later, but we still have a bunch</span>
+    <span class="tok-com">// to say about 'while' loops.</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">nested_while_loops</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>    
+    <span class="tok-com">// It's common to put loops inside loops. Most experienced programmers have done this many times:</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"i, j\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"----\n"</span><span class="tok-op">);</span>
+    
+    j<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">;</span>
+    <span class="tok-kw">while</span> j <span class="tok-op">&lt;</span> <span class="tok-num">4</span> <span class="tok-op">{</span>
+        <span class="tok-kw">defer</span> j <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+
+        i<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">;</span>
+        <span class="tok-kw">while</span> i <span class="tok-op">&lt;</span> <span class="tok-num">4</span> <span class="tok-op">{</span>
+            <span class="tok-kw">defer</span> i <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+
+            <span class="tok-kw">if</span> i <span class="tok-op">==</span> <span class="tok-num">2</span>  <span class="tok-kw">continue</span><span class="tok-op">;</span>
+            
+            print<span class="tok-op">(</span><span class="tok-str">"%, %\n"</span><span class="tok-op">,</span> i<span class="tok-op">,</span> j<span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// When there are multiple loops, 'continue' or 'break' automatically refer to</span>
+    <span class="tok-com">// the innermost loop. But what if we want to break or continue from the 'j' loop</span>
+    <span class="tok-com">// instead of the 'i' loop? We can do this by naming the loops and using those</span>
+    <span class="tok-com">// names in the break/continue statements. You name the loop by assigning a variable</span>
+    <span class="tok-com">// to the while's condition, and that variable becomes the name of the loop:</span>
+
+    j <span class="tok-op">=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+    <span class="tok-kw">while</span> j_loop <span class="tok-op">:=</span> j <span class="tok-op">&lt;</span> <span class="tok-num">4</span> <span class="tok-op">{</span>
+        <span class="tok-kw">defer</span> j <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+
+        i<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">;</span>
+        <span class="tok-kw">while</span> i_loop <span class="tok-op">:=</span> i <span class="tok-op">&lt;</span> <span class="tok-num">4</span> <span class="tok-op">{</span>
+            <span class="tok-kw">defer</span> i <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+
+            print<span class="tok-op">(</span><span class="tok-str">"%, %\n"</span><span class="tok-op">,</span> i<span class="tok-op">,</span> j<span class="tok-op">);</span>
+
+            <span class="tok-kw">if</span> <span class="tok-op">(</span>i <span class="tok-op">==</span> <span class="tok-num">2</span><span class="tok-op">)</span> <span class="tok-op">&amp;&amp;</span> <span class="tok-op">(</span>j <span class="tok-op">==</span> <span class="tok-num">2</span><span class="tok-op">)</span>  <span class="tok-kw">break</span> j_loop<span class="tok-op">;</span> <span class="tok-com">// Here we break from the outer loop, stopping everything when (i == 2) &amp;&amp; (j == 2).</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+    
+    <span class="tok-com">// Why do we bother making names like j_loop and i_loop instead of just using</span>
+    <span class="tok-com">// j and i? Because j and i do not belong to any actual loops, multiple loops could</span>
+    <span class="tok-com">// use those variables at the same time, and then we'd have an ambiguous situation.</span>
+    <span class="tok-com">// That said, maybe we should change the way this works so that you can just use i</span>
+    <span class="tok-com">// or j in these cases, and it goes to the innermost loop. (But you'd still need</span>
+    <span class="tok-com">// a way to name loops in complex cases where the condition is not a simple comparison</span>
+    <span class="tok-com">// with a variable name).</span>
+
+
+    <span class="tok-com">// These looping variables are just regular variables that you can use for whatever.</span>
+    <span class="tok-com">// In this case, they are kind of useless since inside the bodies of the loops,</span>
+    <span class="tok-com">// j_loop and i_loop will always be 'true'; otherwise, you wouldn't be in there.</span>
+    <span class="tok-com">// But the condition of 'while' does not have to be a boolean; it can be any value,</span>
+    <span class="tok-com">// we then check the truthiness of that value in order to decide whether to keep</span>
+    <span class="tok-com">// looping (this truthiness is the same true or false you would get when casting</span>
+    <span class="tok-com">// this value to a boolean).</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// When you name one of these non-boolean values, you might put that name to use</span>
+    <span class="tok-com">// inside the loop:</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+    the_global_string <span class="tok-op">=</span> <span class="tok-str">"Hello, Sailor!"</span><span class="tok-op">;</span>
+    <span class="tok-kw">while</span> s <span class="tok-op">:=</span> shorten_the_global_string<span class="tok-op">()</span> <span class="tok-op">{</span>
+        <span class="tok-kw">if</span> s<span class="tok-op">.</span>count <span class="tok-op">==</span> <span class="tok-num">4</span>  <span class="tok-op">{</span>
+            print<span class="tok-op">(</span><span class="tok-str">"~~~ (skipped!!!) ~~~\n"</span><span class="tok-op">);</span>
+            <span class="tok-kw">continue</span> s<span class="tok-op">;</span>  <span class="tok-com">// Avoid saying bad words! We don't need to name the loop here, but will for demo purposes.</span>
+        <span class="tok-op">}</span>
+        
+        print<span class="tok-op">(</span><span class="tok-str">"::: %\n"</span><span class="tok-op">,</span> s<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// This way of naming 'while' loops is new, and it's quite possible we will change it.</span>
+    <span class="tok-com">// But for now, this gives you a very clear way of breaking and continuing from arbitrarily</span>
+    <span class="tok-com">// nested loops.</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>Here's some stuff we used in nested_while_loops() above.</p></div>
+<div class="lit-code"><div class="lit-lines">lines 209–217</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code>the_global_string<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">;</span>
+<span class="tok-def">shorten_the_global_string</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>
+    old_value <span class="tok-op">:=</span> the_global_string<span class="tok-op">;</span>
+    the_global_string<span class="tok-op">.</span>count <span class="tok-op">-=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+
+    <span class="tok-kw">return</span> old_value<span class="tok-op">;</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>'for' loops are one of the primary workhorses of this language. I should have just started this file with a discussion of 'for' loops because 'while' is kind of lame in comparison. But here we are.</p>
+<p>So let's talk about them. There are two basic kinds of 'for' loops, one that iterates over ranges of numbers, and one that iterates over arrays. We'll do the ranges of numbers first:</p></div>
+<div class="lit-code"><div class="lit-lines">lines 225–471</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">number_range_for_loops</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// You can iterate over a range of integers:</span>
+    <span class="tok-kw">for</span> <span class="tok-num">1</span><span class="tok-op">..</span><span class="tok-num">7</span> <span class="tok-op">{</span>
+        square <span class="tok-op">:=</span> <span class="tok-kw">it</span><span class="tok-op">*</span><span class="tok-kw">it</span><span class="tok-op">;</span>
+        print<span class="tok-op">(</span><span class="tok-str">"it is %; square is %\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">,</span> square<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// The 'for' loop created a variable called 'it' to represent the value of the iteration.</span>
+    <span class="tok-com">// This is a tool for small and concise programs. If you want to name the iterator variable,</span>
+    <span class="tok-com">// you can do it like so:</span>
+
+    <span class="tok-kw">for</span> number<span class="tok-op">:</span> <span class="tok-num">1</span><span class="tok-op">..</span><span class="tok-num">7</span> <span class="tok-op">{</span>
+        cube <span class="tok-op">:=</span> number<span class="tok-op">*</span>number<span class="tok-op">*</span>number<span class="tok-op">;</span>
+        print<span class="tok-op">(</span><span class="tok-str">"number is %; cube is %\n"</span><span class="tok-op">,</span> number<span class="tok-op">,</span> cube<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// You can see already that 'for' gives us a more hygienic self-encapsulated way of</span>
+    <span class="tok-com">// iterating than 'while'. Really this is by design; 'while' loops are for cases when</span>
+    <span class="tok-com">// you want to overlap a little more with the logic and data outside the loop; 'for'</span>
+    <span class="tok-com">// loops are for clean and tightly-encapsulated scenarios.</span>
+
+    <span class="tok-com">// @Refactor: This is another reason I should have explained 'for' loops first!</span>
+
+
+    <span class="tok-com">// These iterator variables are just normal variables, and follow normal shadowing rules.</span>
+    <span class="tok-com">// So if you nest two 'for' loops, with the same iterator name, the inner one will shadow</span>
+    <span class="tok-com">// the outer one:</span>
+
+    <span class="tok-kw">for</span> <span class="tok-num">1</span><span class="tok-op">..</span><span class="tok-num">4</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"outer 'it' is %\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+        <span class="tok-kw">for</span> <span class="tok-num">10</span><span class="tok-op">..</span><span class="tok-num">12</span> <span class="tok-op">{</span>
+            print<span class="tok-op">(</span><span class="tok-str">"    inner 'it' is %\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// This can get confusing for larger amounts of code, so it is good style in those cases</span>
+    <span class="tok-com">// to name the separate iterator variables. The automatic 'it' name is best for short loops.</span>
+
+    <span class="tok-com">// Once you name your iterators, you can use them to break or continue in the expected way:</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"i, j\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"----\n"</span><span class="tok-op">);</span>
+    <span class="tok-kw">for</span> j<span class="tok-op">:</span> <span class="tok-num">1</span><span class="tok-op">..</span><span class="tok-num">4</span> <span class="tok-op">{</span>
+        <span class="tok-kw">if</span> j <span class="tok-op">==</span> <span class="tok-num">2</span>  <span class="tok-kw">continue</span><span class="tok-op">;</span>
+        
+        <span class="tok-kw">for</span> i<span class="tok-op">:</span> <span class="tok-num">11</span><span class="tok-op">..</span><span class="tok-num">14</span> <span class="tok-op">{</span>
+            print<span class="tok-op">(</span><span class="tok-str">"%, %\n"</span><span class="tok-op">,</span> i<span class="tok-op">,</span> j<span class="tok-op">);</span>
+            
+            <span class="tok-com">// Stop on unlucky number 13.</span>
+            <span class="tok-kw">if</span> <span class="tok-op">(</span>j <span class="tok-op">==</span> <span class="tok-num">3</span><span class="tok-op">)</span> <span class="tok-op">&amp;&amp;</span> <span class="tok-op">(</span>i <span class="tok-op">==</span> <span class="tok-num">13</span><span class="tok-op">)</span>  <span class="tok-kw">break</span> j<span class="tok-op">;</span>  <span class="tok-com">// Break from the outer loop, so we are done, last printing 13, 3.</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+
+    <span class="tok-com">// So far the endpoints of our 'for' loop have been written out as constants,</span>
+    <span class="tok-com">// but they can be variables just fine:</span>
+
+    a <span class="tok-op">:=</span> <span class="tok-op">-</span><span class="tok-num">2</span><span class="tok-op">;</span>
+
+    b <span class="tok-op">:=</span> a<span class="tok-op">*</span>a<span class="tok-op">;</span>
+
+    <span class="tok-kw">for</span> a<span class="tok-op">..</span>b print<span class="tok-op">(</span><span class="tok-str">"value! %\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+    <span class="tok-com">// The endpoints can be arbitrary expressions, including procedure calls or whatever.</span>
+    <span class="tok-com">// These expressions are only evaluated once, just before the loop begins:</span>
+
+    <span class="tok-def">factorial</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">int</span> <span class="tok-op">{</span>
+        <span class="tok-com">// iterative factorial, not functional-language lamofactorial.</span>
+
+        <span class="tok-com">// Print something out so that we can tell we are only calling factorial() once</span>
+        <span class="tok-com">// in the 'for' loop:</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"Evaluating factorial(%).\n"</span><span class="tok-op">,</span> x<span class="tok-op">);</span>
+        
+        result <span class="tok-op">:=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+        <span class="tok-kw">for</span> <span class="tok-num">2</span><span class="tok-op">..</span>x  result <span class="tok-op">*=</span> <span class="tok-kw">it</span><span class="tok-op">;</span>
+
+        <span class="tok-kw">return</span> result<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// You'll see by the print call in 'factorial' that we only call 'factorial' once:</span>
+    <span class="tok-kw">for</span> <span class="tok-num">1</span><span class="tok-op">..</span>factorial<span class="tok-op">(</span><span class="tok-num">3</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"some number: %\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">/*</span>
+<span class="tok-com"></span>
+<span class="tok-com">    We need to fix this inconsistent behavior of 'for' loops: the code below actually does</span>
+<span class="tok-com">    stop as b decrements. Leaving it here for now as a warning. Long-term we will probably</span>
+<span class="tok-com">    provide a modifier on 'for' where you can specify re-evaluation or not (but it will</span>
+<span class="tok-com">    default to not).</span>
+<span class="tok-com"></span>
+<span class="tok-com">    // Because of this evaluate-at-the-beginning behavior, you don't want to try to use</span>
+<span class="tok-com">    // 'for' loops to model moving endpoints. Use 'while' loops for that. You could think</span>
+<span class="tok-com">    // of this as a limitation, but it's a very useful limitation since you don't have to</span>
+<span class="tok-com">    // worry about getting confused by weird loop behavior.</span>
+<span class="tok-com"></span>
+<span class="tok-com">    // We still have a and b, above.</span>
+<span class="tok-com"></span>
+<span class="tok-com">    a = 5;</span>
+<span class="tok-com">    b = 10;</span>
+<span class="tok-com"></span>
+<span class="tok-com">    for a..b {</span>
+<span class="tok-com">        b -= 1;  // This will not affect the endpoint of the loop.</span>
+<span class="tok-com"></span>
+<span class="tok-com">        print("% is between a and b.\n", it);</span>
+<span class="tok-com">    }</span>
+<span class="tok-com">    */</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// Iteration always goes up by 1 each time. There's no 'step' as</span>
+    <span class="tok-com">// exists in languages like Pascal. If the startpoint is greater than</span>
+    <span class="tok-com">// the endpoint, the body of the iteration will never run:</span>
+
+    a <span class="tok-op">=</span> <span class="tok-num">15</span><span class="tok-op">;</span>
+    b <span class="tok-op">=</span> <span class="tok-num">10</span><span class="tok-op">;</span>
+
+    <span class="tok-kw">for</span> a<span class="tok-op">..</span>b <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"THIS NEVER HAPPENS!!!\n"</span><span class="tok-op">);</span>
+        <span class="tok-kw">assert</span><span class="tok-op">(</span><span class="tok-kw">false</span><span class="tok-op">);</span>  <span class="tok-com">// Crash in case this ever happens.</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// You can reverse the order of iteration by putting a &lt; in front,</span>
+    <span class="tok-com">// which means we visit all the numbers we would have visited in the normal</span>
+    <span class="tok-com">// order, but in reverse. So, a still must be less than b:</span>
+
+    <span class="tok-com">// (The #v2 in the below code is temporary and will be removed in a future version of the compiler):</span>
+    
+    <span class="tok-kw">for</span> <span class="tok-dir">#v2</span> <span class="tok-op">&lt;</span> b<span class="tok-op">..</span>a <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"Iterating with &lt; from % to %; the current index is %\n"</span><span class="tok-op">,</span> a<span class="tok-op">,</span> b<span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+    
+    <span class="tok-kw">for</span> <span class="tok-dir">#v2</span> <span class="tok-op">&lt;</span> a<span class="tok-op">..</span>b <span class="tok-op">{</span>
+        <span class="tok-com">// This never happens because we are iterating over the range from a..b in reverse,</span>
+        <span class="tok-com">// but if a &gt; b, that range is empty.</span>
+        
+        print<span class="tok-op">(</span><span class="tok-str">"THIS NEVER HAPPENS!!!\n"</span><span class="tok-op">);</span>
+        <span class="tok-kw">assert</span><span class="tok-op">(</span><span class="tok-kw">false</span><span class="tok-op">);</span>  <span class="tok-com">// Crash in case this ever happens.</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// There is a way in which this reversal mechanism is a little weird.</span>
+    <span class="tok-com">// You could desire this feature to work in two different ways,</span>
+    <span class="tok-com">// to specify 'downward' or 'backward'. Here it specifies 'downward',</span>
+    <span class="tok-com">// which means &lt; 15..10 is a valid range. But if it were 'backward',</span>
+    <span class="tok-com">// then 10..15 would be the correct order in which to write the range</span>
+    <span class="tok-com">// each time, and &lt; would just change the visit order. In retrospect</span>
+    <span class="tok-com">// this is probably better, and would also bring us more in line with</span>
+    <span class="tok-com">// the way array iteration works. So we might change it at some point.</span>
+    <span class="tok-com">// Comments welcome.</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+
+    <span class="tok-com">// For maximum simplicity when it comes to reading the code, these 'for' loops</span>
+    <span class="tok-com">// are inclusive of both endpoints. For example, when we do a for 1..3,</span>
+    <span class="tok-com">// we go to 1, 2, and 3.</span>
+
+    <span class="tok-com">// When you're iterating over an array, which is a common use of 'for' loops,</span>
+    <span class="tok-com">// the way you know the size of an array is to use its 'count', but you don't</span>
+    <span class="tok-com">// actually want to visit that member, so, there is a common pattern that you</span>
+    <span class="tok-com">// iterate from 0..count-1:</span>
+
+    array <span class="tok-op">:=</span> <span class="tok-kw">string</span><span class="tok-op">.[</span><span class="tok-str">"Hello"</span><span class="tok-op">,</span> <span class="tok-str">"there"</span><span class="tok-op">,</span> <span class="tok-str">"my"</span><span class="tok-op">,</span> <span class="tok-str">"dude?"</span><span class="tok-op">];</span>
+
+    <span class="tok-kw">for</span> <span class="tok-num">0</span><span class="tok-op">..</span>array<span class="tok-op">.</span>count<span class="tok-op">-</span><span class="tok-num">1</span> <span class="tok-op">{</span>
+        s <span class="tok-op">:=</span> array<span class="tok-op">[</span><span class="tok-kw">it</span><span class="tok-op">];</span>
+        print<span class="tok-op">(</span><span class="tok-str">"array[%] = \"%\"\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">,</span> s<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// This is all fine, but maybe looks a bit unseemly, and might be a little</span>
+    <span class="tok-com">// error-prone if you forget the -1. Some other languages are non-inclusive</span>
+    <span class="tok-com">// of the right-hand side, just in order to avoid this kind of -1 issue.</span>
+    <span class="tok-com">// In those languages, 1..3 would just go 1, 2. It seems possible that we may</span>
+    <span class="tok-com">// add some syntax for being non-inclusive of the right endpoint, but it doesn't</span>
+    <span class="tok-com">// feel simple or right to write 1..3 and not actually go to 3, or to treat</span>
+    <span class="tok-com">// the endpoints in such an asymmetric way (why are we going to 1 but not 3?).</span>
+
+    <span class="tok-com">// If the example above seems like not that great a way to iterate over an array,</span>
+    <span class="tok-com">// that is totally fine, because we have simpler ways of doing it, that don't</span>
+    <span class="tok-com">// involve manually subscripting the array, that we'll talk about below.</span>
+    <span class="tok-com">// But we just wanted to cover this here because sometimes in complex scenarios</span>
+    <span class="tok-com">// you end up subscripting one or more arrays manually anyway, so it's good</span>
+    <span class="tok-com">// to know about this pattern, as well as THE FOLLOWING GOTCHA PROBLEM:</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+    <span class="tok-com">// This convention of manually subtracting 1 can get you into trouble if the</span>
+    <span class="tok-com">// iteration variable is unsigned, because if the endpoint is 0 your -1 will</span>
+    <span class="tok-com">// underflow and you may end up iterating a very large number of times, going</span>
+    <span class="tok-com">// out of bounds, and all kinds of bad stuff happening. If our endpoints are</span>
+    <span class="tok-com">// u32, for example:</span>
+
+    c<span class="tok-op">:</span> <span class="tok-kw">u32</span> <span class="tok-op">=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+    d<span class="tok-op">:</span> <span class="tok-kw">u32</span> <span class="tok-op">=</span> <span class="tok-num">4</span><span class="tok-op">;</span>
+
+    <span class="tok-kw">for</span> c<span class="tok-op">..</span>d<span class="tok-op">-</span><span class="tok-num">1</span> print<span class="tok-op">(</span><span class="tok-str">"it is % of type %\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span><span class="tok-kw">it</span><span class="tok-op">));</span>
+
+    <span class="tok-com">// (It's worth mentioning that 'it' is also u32).</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// But what if d is 0?</span>
+
+    d <span class="tok-op">=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+    
+    <span class="tok-com">// We may end up looping a very large number of times and doing a bunch of</span>
+    <span class="tok-com">// out-of-control damage. Here we will write what would be such a loop, but</span>
+    <span class="tok-com">// add an additional failsafe so that it actually stops when we run it.</span>
+
+    <span class="tok-com">// Here is what the loop would look like without a failsafe:</span>
+
+    <span class="tok-com">/*</span>
+<span class="tok-com">    for c..d-1 {</span>
+<span class="tok-com">        print("it is % of type %\n", it, type_of(it));</span>
+<span class="tok-com">    }</span>
+<span class="tok-com">    */</span>
+
+    <span class="tok-com">// Here it is with our added failsafe so we can actually run:</span>
+    
+    failsafe <span class="tok-op">:=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+    <span class="tok-kw">for</span> c<span class="tok-op">..</span>d<span class="tok-op">-</span><span class="tok-num">1</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"it is % of type %\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span><span class="tok-kw">it</span><span class="tok-op">));</span>
+
+        failsafe <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+        <span class="tok-kw">if</span> failsafe <span class="tok-op">&gt;=</span> <span class="tok-num">10</span>  <span class="tok-op">{</span>
+            print<span class="tok-op">(</span><span class="tok-str">"BREAKING FROM EXCESSIVE LOOPING!\n"</span><span class="tok-op">);</span>
+            <span class="tok-kw">break</span><span class="tok-op">;</span>  <span class="tok-com">// Prevent near-infinite looping.</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// For this reason, right now it is bad style to use unsigned variables with -1</span>
+    <span class="tok-com">// in a 'for' loop. Longer-term, we might add some modifier that indicates that the</span>
+    <span class="tok-com">// user wishes to loop non-inclusively.</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>Thanks for reading through 500 lines of file so far! Now we get to the actual good part, which is using 'for' directly on arrays. Probably we should do this first in this file, to explain what is cool, then get into the weeds with the other stuff later. Oops!</p></div>
+<div class="lit-code"><div class="lit-lines">lines 475–713</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">array_target_for_loops</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// It's actually very simple to iterate over an array in this language:</span>
+    
+    array <span class="tok-op">:=</span> <span class="tok-kw">string</span><span class="tok-op">.[</span><span class="tok-str">"Hello"</span><span class="tok-op">,</span> <span class="tok-str">"there"</span><span class="tok-op">,</span> <span class="tok-str">"my"</span><span class="tok-op">,</span> <span class="tok-str">"dude!"</span><span class="tok-op">];</span>
+
+    <span class="tok-kw">for</span> array print<span class="tok-op">(</span><span class="tok-str">"%\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+
+    <span class="tok-com">// The goal is to let you make code that is very concise and simple</span>
+    <span class="tok-com">// and understandable when processing arrays, which is a powerful thing to do,</span>
+    <span class="tok-com">// that can solve many problems in many programs.</span>
+
+    <span class="tok-com">// This is not a new observation -- LISP in the 1950s was designed around the idea</span>
+    <span class="tok-com">// of "list processing", that iterating over lists of data, performing some action</span>
+    <span class="tok-com">// on each item, is a powerful thing to do.</span>
+
+    <span class="tok-com">// Unfortunately for LISP and the languages descended from it, the paradigm of</span>
+    <span class="tok-com">// storing data as linked lists or trees is pathologically bad for performance on</span>
+    <span class="tok-com">// modern CPUs; your program can easily be hundreds of times slower than it should be,</span>
+    <span class="tok-com">// because when attempting to follow the links between nodes, your program has to</span>
+    <span class="tok-com">// consistently wait on random-access reads to main memory.</span>
+
+    <span class="tok-com">// In this language we just retool this observation that iteration is powerful,</span>
+    <span class="tok-com">// but we leverage it on arrays of flat data stored contiguously, which enables</span>
+    <span class="tok-com">// your computer to perform with excellent speed.</span>
+
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+    <span class="tok-com">// Some examples of doing simple, idiomatic array things:</span>
+
+    numbers<span class="tok-op">:</span> <span class="tok-op">[..]</span> <span class="tok-kw">int</span><span class="tok-op">;</span>  <span class="tok-com">// An empty array that can automatically expand.</span>
+
+    <span class="tok-kw">for</span> <span class="tok-num">1</span><span class="tok-op">..</span><span class="tok-num">5</span> array_add<span class="tok-op">(*</span>numbers<span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">*</span><span class="tok-kw">it</span><span class="tok-op">);</span>  <span class="tok-com">// Add squares to the array.</span>
+
+    <span class="tok-kw">for</span> numbers print<span class="tok-op">(</span><span class="tok-str">"numbers[%] = %\n"</span><span class="tok-op">,</span> <span class="tok-kw">it_index</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>  <span class="tok-com">// What's it_index, here?</span>
+
+    <span class="tok-com">// When we iterate over arrays, we actually get two variables to use in the loop body.</span>
+    <span class="tok-com">// 'it_index' is the index of the current element, and 'it' is the element value.</span>
+
+
+    <span class="tok-com">// Because our print function is good, we can actually just print the array without</span>
+    <span class="tok-com">// iterating:</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"numbers = %\n"</span><span class="tok-op">,</span> numbers<span class="tok-op">);</span>
+
+    <span class="tok-com">// But this is an iteration explanation, so we'll keep iterating.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// We can iterate backwards by writing &lt; just after the 'for':</span>
+
+    <span class="tok-kw">for</span> <span class="tok-op">&lt;</span> numbers          print<span class="tok-op">(</span><span class="tok-str">"anonymous backwards: %\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+
+    <span class="tok-kw">for</span> <span class="tok-op">&lt;</span> number<span class="tok-op">:</span> numbers  print<span class="tok-op">(</span><span class="tok-str">"'number'  backwards: %\n"</span><span class="tok-op">,</span> number<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+    <span class="tok-com">// We can name the iterator variables:</span>
+
+    <span class="tok-kw">for</span> value<span class="tok-op">,</span> i<span class="tok-op">:</span> numbers <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"value is %, in the array at index %.\n"</span><span class="tok-op">,</span> value<span class="tok-op">,</span> i<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// We can do multi-dimensional loops and break/continue appropriately:</span>
+
+    <span class="tok-kw">for</span> outer<span class="tok-op">:</span> numbers <span class="tok-op">{</span>
+        <span class="tok-kw">for</span> inner<span class="tok-op">:</span> numbers <span class="tok-op">{</span>
+            <span class="tok-kw">if</span> inner <span class="tok-op">==</span> <span class="tok-num">16</span>  <span class="tok-kw">continue</span><span class="tok-op">;</span>  <span class="tok-com">// We don't like 16.</span>
+            
+            print<span class="tok-op">(</span><span class="tok-str">"% + % = %\n"</span><span class="tok-op">,</span> outer<span class="tok-op">,</span> inner<span class="tok-op">,</span> outer<span class="tok-op">+</span>inner<span class="tok-op">);</span>
+
+            <span class="tok-kw">if</span> <span class="tok-op">(</span>inner <span class="tok-op">&gt;=</span> <span class="tok-num">9</span><span class="tok-op">)</span> <span class="tok-op">&amp;&amp;</span> <span class="tok-op">(</span>outer <span class="tok-op">&gt;=</span> <span class="tok-num">9</span><span class="tok-op">)</span> <span class="tok-kw">break</span> outer<span class="tok-op">;</span>  <span class="tok-com">// Let's not print a zillion numbers!</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+    <span class="tok-com">// In addition to 'break' and 'continue', when dealing directly with arrays,</span>
+    <span class="tok-com">// we also have the keyword 'remove'. This performs a fast unordered remove on</span>
+    <span class="tok-com">// the array: it copies the element at the end of the array into the current slot,</span>
+    <span class="tok-com">// decreases the length of the array, and re-uses the same iterator the next time</span>
+    <span class="tok-com">// through the loop, so that you will next visit the element that *was* at the end,</span>
+    <span class="tok-com">// in the slot of the thing you removed.</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// This is very convenient when filtering arrays when you don't care about</span>
+    <span class="tok-com">// the order of the items, which is pretty often:</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"Before filtering, 'numbers' is: %\n"</span><span class="tok-op">,</span> numbers<span class="tok-op">);</span>
+
+    <span class="tok-kw">for</span> numbers  <span class="tok-kw">if</span> <span class="tok-op">(</span><span class="tok-kw">it</span> <span class="tok-op">&amp;</span> <span class="tok-num">1</span><span class="tok-op">)</span> <span class="tok-op">==</span> <span class="tok-num">0</span>  <span class="tok-kw">remove</span> <span class="tok-kw">it</span><span class="tok-op">;</span>  <span class="tok-com">// Get rid of all the even numbers.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"After  filtering, 'numbers' is: %\n"</span><span class="tok-op">,</span> numbers<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+    <span class="tok-def">THE_TEAS</span> <span class="tok-op">::</span> <span class="tok-kw">string</span><span class="tok-op">.[</span><span class="tok-str">"Earl Gray"</span><span class="tok-op">,</span> <span class="tok-str">"Golden Monkey"</span><span class="tok-op">,</span> <span class="tok-str">"Hot Cinnamon Spice"</span><span class="tok-op">,</span> <span class="tok-str">"Snickerdoodle Rooibos"</span><span class="tok-op">,</span> <span class="tok-str">"Bai Mu Dan"</span><span class="tok-op">];</span>
+
+    <span class="tok-def">get_some_teas</span> <span class="tok-op">::</span> <span class="tok-op">(</span>site<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-op">[]</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"Getting some teas at %!\n"</span><span class="tok-op">,</span> site<span class="tok-op">);</span>  <span class="tok-com">// This will tell us that we are only calling once.</span>
+
+        <span class="tok-com">// We could just return an array literal here, but we are manually</span>
+        <span class="tok-com">// adding elements one at a time into a mutable array, for Reasons that</span>
+        <span class="tok-com">// will become clear soon.</span>
+        
+        result<span class="tok-op">:</span> <span class="tok-op">[..]</span> <span class="tok-kw">string</span><span class="tok-op">;</span>
+        array_add<span class="tok-op">(*</span>result<span class="tok-op">,</span> <span class="tok-op">..</span> THE_TEAS<span class="tok-op">);</span>
+
+        <span class="tok-kw">return</span> result<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    
+    <span class="tok-com">// The array expression in the 'for' loop only gets evaluated once.</span>
+    <span class="tok-com">// So, in the following when we call get_some_tea(), you'll only see</span>
+    <span class="tok-com">// the print of "Getting some teas at Site 1!" happening once:</span>
+
+    <span class="tok-kw">for</span> get_some_teas<span class="tok-op">(</span><span class="tok-str">"Site 1"</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"This is a tea: %\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+    
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    teas <span class="tok-op">:=</span> get_some_teas<span class="tok-op">(</span><span class="tok-str">"Site 2"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// What happens if we try to modify an array element while iterating?</span>
+    <span class="tok-kw">for</span> teas <span class="tok-op">{</span>
+        <span class="tok-com">// Uncomment this to see!</span>
+        <span class="tok-com">// if it.count &lt; 11  it.count = 5;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// In the iterations we have showed so far, our values are taken from each successive</span>
+    <span class="tok-com">// element of the array, but in order to help the CPU do this efficiently, we don't</span>
+    <span class="tok-com">// want to copy stuff all the time. So we use constant references -- if you don't</span>
+    <span class="tok-com">// know what that means, it's fine, it just means that the values are immutable</span>
+    <span class="tok-com">// kind of like literals. This is also a safeguard against accidental modification</span>
+    <span class="tok-com">// of the array, which could happen pretty easily if you are iterating over some</span>
+    <span class="tok-com">// structs like 3D vectors or whatever.</span>
+
+    <span class="tok-com">// (In a previous version of iteration, you wouldn't get a constant reference,</span>
+    <span class="tok-com">// but rather a regular mutable variable by value. But this led to failures when</span>
+    <span class="tok-com">// people were trying to modify the array but the modifications just silently</span>
+    <span class="tok-com">// didn't happen, because they'd get thrown away when the value went out of scope.)</span>
+    
+    <span class="tok-com">// If you want to modify individual elements of the array, you can iterate by taking</span>
+    <span class="tok-com">// the pointer to each element, which you do by putting a * just after the 'for':</span>
+
+    <span class="tok-kw">for</span> <span class="tok-op">*</span> teas <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"it is %; type_of(it) is %\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span><span class="tok-kw">it</span><span class="tok-op">));</span>  <span class="tok-com">// This will be a pointer value and a *string!</span>
+
+        <span class="tok-com">// Replace each tea by the first word.</span>
+
+        words <span class="tok-op">:=</span> split<span class="tok-op">(&lt;&lt;</span><span class="tok-kw">it</span><span class="tok-op">,</span> <span class="tok-str">" "</span><span class="tok-op">);</span>
+        <span class="tok-op">&lt;&lt;</span><span class="tok-kw">it</span> <span class="tok-op">=</span> words<span class="tok-op">[</span><span class="tok-num">0</span><span class="tok-op">];</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// To show that we actually modified the source array, we print it:</span>
+    print<span class="tok-op">(</span><span class="tok-str">"After our cut-down iteration by *, teas is: %\n"</span><span class="tok-op">,</span> teas<span class="tok-op">);</span>
+
+
+    <span class="tok-com">// One nice thing the compiler does, to avoid inadvertent modification, is to</span>
+    <span class="tok-com">// store literals into read-only memory so that mistaken modifications will</span>
+    <span class="tok-com">// kill the program. (This sounds bad, but it's great when you are debugging.</span>
+    <span class="tok-com">// The alternative is to have everyone who uses your literal accidentally use</span>
+    <span class="tok-com">// the updated values, which can make you crazy trying to find the bug.</span>
+    <span class="tok-com">// C compilers used to behave like this...!)</span>
+    <span class="tok-com">// [Depending on constraints of the operating system, we can't always put array</span>
+    <span class="tok-com">// literals into read-only memory, but we try whenever possible.]</span>
+
+    <span class="tok-com">// One thing that tends to be error-prone for newcomers to this kind of language,</span>
+    <span class="tok-com">// who come from languages where stuff gets copied all the time (thus making</span>
+    <span class="tok-com">// programs slow), is that they expect to be able to write to array literals, but</span>
+    <span class="tok-com">// here that is a bad idea.</span>
+
+    <span class="tok-com">// For example, this would crash us, but the compiler prevents it; uncomment to see:</span>
+    <span class="tok-com">// THE_TEAS[0] = "Tea, Earl Gray, Cold like Revenge in Space\n";</span>
+
+    <span class="tok-com">// Here we make an alias to the read-only data; its 'count' and 'data' fields are</span>
+    <span class="tok-com">// modifiable, but 'data' still points at read-only memory:</span>
+
+    alias<span class="tok-op">:</span> <span class="tok-op">[]</span> <span class="tok-kw">string</span> <span class="tok-op">=</span> THE_TEAS<span class="tok-op">;</span>
+
+    <span class="tok-com">// If we try to modify the data, we will crash; uncomment to see:</span>
+    <span class="tok-com">// alias[0] = "The line must be drawn here!\n";</span>
+
+    <span class="tok-com">// But here we're talking about iteration, and the point is that 'remove' will try</span>
+    <span class="tok-com">// to modify your array data, which is a bad idea on read-only memory.</span>
+
+    <span class="tok-kw">for</span> alias <span class="tok-op">{</span>
+        <span class="tok-com">// Uncomment this line to crash, because 'remove' modifies the array.</span>
+        <span class="tok-com">// if begins_with(it, "Hot") remove it;  // Avoid hot tea!</span>
+    <span class="tok-op">}</span>
+    
+    write_string<span class="tok-op">(</span><span class="tok-str">"We didn't crash!\n"</span><span class="tok-op">);</span>  <span class="tok-com">// If you don't see this, we *did* crash.</span>
+
+    <span class="tok-com">// But get_some_teas(), above, allocated new memory to hold its strings. So even though</span>
+    <span class="tok-com">// the individual strings are read-only, the data elements are writable:</span>
+
+    teas<span class="tok-op">[</span><span class="tok-num">0</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-str">"Mister T"</span><span class="tok-op">;</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"Teas is now: %\n"</span><span class="tok-op">,</span> teas<span class="tok-op">);</span>
+
+
+    <span class="tok-com">// In general our point here is, if you want to modify the array, make sure you know</span>
+    <span class="tok-com">// it's writable! Most of the time, you just want to iterate, so this isn't usually</span>
+    <span class="tok-com">// a concern.</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-def">main</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"============ basic_while_loop() ============\n\n"</span><span class="tok-op">);</span>
+
+    basic_while_loop<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"============ nested_while_loops() ============\n\n"</span><span class="tok-op">);</span>
+
+    nested_while_loops<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"============ number_range_for_loops() ============\n\n"</span><span class="tok-op">);</span>
+
+    number_range_for_loops<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"============ array_target_for_loops() ============\n\n"</span><span class="tok-op">);</span>
+    
+    array_target_for_loops<span class="tok-op">();</span>
+
+    write_string<span class="tok-op">(</span><span class="tok-str">"\n\nDone!\n\n"</span><span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span>
+<span class="tok-dir">#import</span> <span class="tok-str">"String"</span><span class="tok-op">;</span></code></pre></div></div>
+</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/019_looping/019_looping.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/018_print_functions.html"><span class="pn-label">Previous</span>← Print Functions</a></div><div><a class="next" href="../how-to/020_type_info.html"><span class="pn-label">Next</span>Type Info →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

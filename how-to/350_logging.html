@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Logging · Jai</title>
+<meta name="description" content="As discussed in 011_context.jai, the Context_Base structure in modules/Preload helps programs and modules to coordinate, by establishing conventions they can use to perform various tasks. One of…">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a class="active" href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>Logging</span></nav>
+<p class="kicker">Chapter 350</p>
+<h1 class="page-title">Logging</h1>
+<p class="page-intro">As discussed in 011_context.jai, the Context_Base structure in modules/Preload helps programs and modules to coordinate, by establishing conventions they can use to perform various tasks. One of those tasks is logging. Preload defines the following procedure type: Logger :: #type (message: string, data: *void, info: Log_Info); And, if you make a Logger, you can set context.logger to be that new routine, and any modules that want to record log messages (or any of your own code!) will now call this routine, just as with memory allocation. The members of Context_Base that you can set are: logger := default_logger; logger_data : *void; …</p>
+<div class="chips"><span class="chip">350_logging.jai</span><span class="chip">258 lines</span><a class="chip cat" href="../how-to/350_logging/350_logging.jai.html">Full source</a></div>
+<div class="literate">
+<div class="lit-prose"><p>The first, 'logger', is of type Logger, and you can make and use it as seen below.</p></div>
+<div class="lit-code"><div class="lit-lines">lines 27–84</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-typedef">My_Logger_Data</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+    prefix <span class="tok-op">:=</span> <span class="tok-str">"[my_logger]"</span><span class="tok-op">;</span>
+    number_of_spaces <span class="tok-op">:=</span> <span class="tok-num">3</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">my_logger</span> <span class="tok-op">::</span> <span class="tok-op">(</span>message<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">,</span> data<span class="tok-op">:</span> <span class="tok-op">*</span><span class="tok-kw">void</span><span class="tok-op">,</span> info<span class="tok-op">:</span> Log_Info<span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-com">// Let's just do something goofy to show that this is our logger, not the general one:</span>
+
+    <span class="tok-com">// Your logger can take an arbitrary data pointer. This can be a pointer to an entire</span>
+    <span class="tok-com">// data structure that holds state and whatnot. Here we just use a dummy in order</span>
+    <span class="tok-com">// to show that you can do it.</span>
+
+    my_logger_data <span class="tok-op">:=</span> <span class="tok-kw">cast</span><span class="tok-op">(*</span>My_Logger_Data<span class="tok-op">)</span> data<span class="tok-op">;</span>
+    write_string<span class="tok-op">(</span>my_logger_data<span class="tok-op">.</span>prefix<span class="tok-op">);</span>
+    <span class="tok-kw">for</span> <span class="tok-num">1</span><span class="tok-op">..</span>my_logger_data<span class="tok-op">.</span>number_of_spaces write_string<span class="tok-op">(</span><span class="tok-str">" "</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// Enough silliness; now, write the actual message. Well, let's be silly with the message too:</span>
+    s <span class="tok-op">:=</span> copy_string<span class="tok-op">(</span>message<span class="tok-op">);</span>  <span class="tok-com">// So we can mess around with it.</span>
+    <span class="tok-kw">defer</span> free<span class="tok-op">(</span>s<span class="tok-op">);</span>
+
+    <span class="tok-kw">for</span> <span class="tok-num">0</span><span class="tok-op">..</span>s<span class="tok-op">.</span>count<span class="tok-op">-</span><span class="tok-num">1</span>  <span class="tok-kw">if</span> s<span class="tok-op">[</span><span class="tok-kw">it</span><span class="tok-op">]</span> <span class="tok-op">==</span> <span class="tok-dir">#char</span> <span class="tok-str">"e"</span>  s<span class="tok-op">[</span><span class="tok-kw">it</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-dir">#char</span> <span class="tok-str">"*"</span><span class="tok-op">;</span>
+
+    write_string<span class="tok-op">(</span>s<span class="tok-op">);</span>
+    <span class="tok-kw">if</span> s <span class="tok-op">&amp;&amp;</span> s<span class="tok-op">[</span>s<span class="tok-op">.</span>count<span class="tok-op">-</span><span class="tok-num">1</span><span class="tok-op">]</span> <span class="tok-op">!=</span> <span class="tok-dir">#char</span> <span class="tok-str">"\n"</span>  write_string<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>  <span class="tok-com">// Write a newline if we didn't get one. See the discussion about this below.</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">test_my_logger</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    log<span class="tok-op">(</span><span class="tok-str">"This is using the default logger, or whatever logger was set on entry to this procedure."</span><span class="tok-op">);</span>
+    
+    <span class="tok-op">{</span>
+        <span class="tok-com">// Save whatever the old logger was, so we can restore it when we are done.</span>
+        old_logger      <span class="tok-op">:=</span> <span class="tok-kw">context</span><span class="tok-op">.</span>logger<span class="tok-op">;</span>
+        old_logger_data <span class="tok-op">:=</span> <span class="tok-kw">context</span><span class="tok-op">.</span>logger_data<span class="tok-op">;</span>
+
+        logger_data<span class="tok-op">:</span> My_Logger_Data<span class="tok-op">;</span>
+        logger_data<span class="tok-op">.</span>number_of_spaces <span class="tok-op">=</span> <span class="tok-num">5</span><span class="tok-op">;</span>
+        
+        <span class="tok-kw">context</span><span class="tok-op">.</span>logger      <span class="tok-op">=</span> my_logger<span class="tok-op">;</span>
+        <span class="tok-kw">context</span><span class="tok-op">.</span>logger_data <span class="tok-op">=</span> <span class="tok-op">*</span>logger_data<span class="tok-op">;</span>
+
+        <span class="tok-kw">defer</span> <span class="tok-op">{</span>
+            <span class="tok-com">// When we are done with this scope, set the logger back.</span>
+            <span class="tok-kw">context</span><span class="tok-op">.</span>logger      <span class="tok-op">=</span> old_logger<span class="tok-op">;</span>
+            <span class="tok-kw">context</span><span class="tok-op">.</span>logger_data <span class="tok-op">=</span> old_logger_data<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+        
+        log<span class="tok-op">(</span><span class="tok-str">"This is now using our custom logger."</span><span class="tok-op">);</span>
+
+        <span class="tok-def">strings</span> <span class="tok-op">::</span> <span class="tok-kw">string</span><span class="tok-op">.[</span><span class="tok-str">"one"</span><span class="tok-op">,</span> <span class="tok-str">"two"</span><span class="tok-op">,</span> <span class="tok-str">"three"</span><span class="tok-op">,</span> <span class="tok-str">"four"</span><span class="tok-op">,</span> <span class="tok-str">"five"</span><span class="tok-op">,</span> <span class="tok-str">"six"</span><span class="tok-op">,</span> <span class="tok-str">"seven"</span><span class="tok-op">,</span> <span class="tok-str">"eight"</span><span class="tok-op">,</span> <span class="tok-str">"nine"</span><span class="tok-op">,</span> <span class="tok-str">"ten"</span><span class="tok-op">];</span>
+        <span class="tok-kw">for</span> strings <span class="tok-op">{</span>
+            logger_data<span class="tok-op">.</span>number_of_spaces <span class="tok-op">=</span> <span class="tok-num">5</span> <span class="tok-op">+</span> <span class="tok-kw">it_index</span><span class="tok-op">;</span>
+            log<span class="tok-op">(</span><span class="tok-str">"I am logging the number %"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+
+    log<span class="tok-op">(</span><span class="tok-str">"This is using the default logger again, so the letter 'e' is now totally normal."</span><span class="tok-op">);</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>How is the data getting to the logger?</p>
+<p>Here we are using log() in modules/Basic, which does a print()-like string formatting, then calls context.logger with the result. It's a short routine, so it may be instructive for you to go look at it now.</p>
+<p>Logger takes an argument of type Log_Info, which is defined in Preload:</p>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-typedef">Log_Info</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+    source_identifier<span class="tok-op">:</span>   <span class="tok-kw">u64</span><span class="tok-op">;</span>            <span class="tok-com">// Identifier of the module or program sending this log message. This is entirely optional. 0 means it's unset. If you set it, maybe you pick a unique ID or a hash to use for the module.</span>
+    location<span class="tok-op">:</span>     Source_Code_Location<span class="tok-op">;</span>  <span class="tok-com">// The code that logged the message.</span>
+    common_flags<span class="tok-op">:</span> Log_Flags<span class="tok-op">;</span>             <span class="tok-com">// Standard flags, with a commonly-understood meaning, that the logging entity may set or ignore.</span>
+    user_flags<span class="tok-op">:</span>   <span class="tok-kw">u32</span><span class="tok-op">;</span>                   <span class="tok-com">// Any application-specific or module-specific flags you want to use.</span>
+<span class="tok-op">}</span></code></pre></div>
+<p>Log_Info is a way of gathering together some information that different programs' backend loggers may want, and establishing a convention around that information, so that modules, written by people you do not know, can provide information in a way useful to you.</p>
+<p>In our current example log() has filled out this Log_Info with some useful information, most notably the Source_Code_Location of the caller. That was available the whole time, as you can see in this revised version of the original example:</p></div>
+<div class="lit-code"><div class="lit-lines">lines 112–151</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">my_logger_v2</span> <span class="tok-op">::</span> <span class="tok-op">(</span>message<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">,</span> data<span class="tok-op">:</span> <span class="tok-op">*</span><span class="tok-kw">void</span><span class="tok-op">,</span> info<span class="tok-op">:</span> Log_Info<span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-com">// We ignore 'data' this time and just write the message.</span>
+    
+    write_string<span class="tok-op">(</span>message<span class="tok-op">);</span>
+    <span class="tok-kw">if</span> message <span class="tok-op">&amp;&amp;</span> message<span class="tok-op">[</span>message<span class="tok-op">.</span>count<span class="tok-op">-</span><span class="tok-num">1</span><span class="tok-op">]</span> <span class="tok-op">!=</span> <span class="tok-dir">#char</span> <span class="tok-str">"\n"</span>  write_string<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>  <span class="tok-com">// Write a newline if we didn't get one. See the discussion about this below.</span>
+
+    <span class="tok-com">// Here is the new part.</span>
+    <span class="tok-com">// We are using 'print' inside a logger, which is slightly scary since 'print' can log errors,</span>
+    <span class="tok-com">// causing a recursive situation. (You could guard against that by setting a flag on your logger state.)</span>
+    print<span class="tok-op">(</span><span class="tok-str">"    This was logged by the following location: %\n"</span><span class="tok-op">,</span> info<span class="tok-op">.</span>location<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"    The source_identifier is %. user_flags %, common_flags %.\n"</span><span class="tok-op">,</span> formatInt<span class="tok-op">(</span>info<span class="tok-op">.</span>source_identifier<span class="tok-op">,</span> base<span class="tok-op">=</span><span class="tok-num">16</span><span class="tok-op">),</span> info<span class="tok-op">.</span>user_flags<span class="tok-op">,</span> info<span class="tok-op">.</span>common_flags<span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">test_my_logger_v2</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// We'll set a bunch of stuff, and just push a whole new context this time,</span>
+    <span class="tok-com">// since it leads to slightly shorter code here.</span>
+    
+    new_context <span class="tok-op">:=</span> <span class="tok-kw">context</span><span class="tok-op">;</span>
+    new_context<span class="tok-op">.</span>logger      <span class="tok-op">=</span> my_logger_v2<span class="tok-op">;</span>
+    new_context<span class="tok-op">.</span>logger_data <span class="tok-op">=</span> <span class="tok-kw">null</span><span class="tok-op">;</span>  <span class="tok-com">// We ignore logger_data this time.</span>
+    new_context<span class="tok-op">.</span>log_source_identifier <span class="tok-op">=</span> <span class="tok-num">0xcafe_babe_f00d_face</span><span class="tok-op">;</span>
+    new_context<span class="tok-op">.</span>log_level <span class="tok-op">=</span> <span class="tok-op">.</span>VERBOSE<span class="tok-op">;</span>
+    
+    log<span class="tok-op">(</span><span class="tok-str">"This is using the default logger."</span><span class="tok-op">);</span>
+    
+    push_context new_context <span class="tok-op">{</span>
+        log<span class="tok-op">(</span><span class="tok-str">"This is now using our custom logger logger."</span><span class="tok-op">);</span>
+
+        <span class="tok-def">strings</span> <span class="tok-op">::</span> <span class="tok-kw">string</span><span class="tok-op">.[</span><span class="tok-str">"one"</span><span class="tok-op">,</span> <span class="tok-str">"two"</span><span class="tok-op">,</span> <span class="tok-str">"three"</span><span class="tok-op">];</span>
+        <span class="tok-kw">for</span> strings <span class="tok-op">{</span>
+            log<span class="tok-op">(</span><span class="tok-str">"I am logging the number %"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">,</span> flags<span class="tok-op">=.</span>CONTENT<span class="tok-op">);</span>
+            <span class="tok-kw">if</span> <span class="tok-kw">context</span><span class="tok-op">.</span>log_level <span class="tok-op">&gt;=</span> <span class="tok-op">.</span>VERBOSE <span class="tok-op">{</span>
+                log<span class="tok-op">(</span><span class="tok-str">"(The iterator_index for this is %.)"</span><span class="tok-op">,</span> <span class="tok-kw">it_index</span><span class="tok-op">,</span> flags<span class="tok-op">=.</span>VERBOSE_ONLY<span class="tok-op">);</span>
+            <span class="tok-op">}</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+
+    log<span class="tok-op">(</span><span class="tok-str">"This is using the default logger again."</span><span class="tok-op">);</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>As you can see from this example, the log_source_identifier in Log_Info, received by Logger, gets copied from Context_Base.log_source_identifier. There is no official meaning ascribed to the values of this integer; your program can use them for whatever you find useful. For example, you could push one identifier before calling into one module, another identifier before calling into another, and use those to sort through the log messages on the backend.</p>
+<p>The Log_Flags are set here by the log() function. The values of Log_Flags provided in Preload are:</p>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code>  <span class="tok-typedef">Log_Flags</span> <span class="tok-op">::</span> <span class="tok-kw">enum_flags</span> <span class="tok-kw">u32</span> <span class="tok-op">{</span>
+      <span class="tok-def">NONE</span>              <span class="tok-op">::</span> <span class="tok-num">0x0</span><span class="tok-op">;</span>
+      <span class="tok-def">ERROR</span>             <span class="tok-op">::</span> <span class="tok-num">0x1</span><span class="tok-op">;</span>   <span class="tok-com">// Indicates that this is an error message.</span>
+      <span class="tok-def">WARNING</span>           <span class="tok-op">::</span> <span class="tok-num">0x2</span><span class="tok-op">;</span>   <span class="tok-com">// Indicates that this is a warning.</span>
+      <span class="tok-def">CONTENT</span>           <span class="tok-op">::</span> <span class="tok-num">0x4</span><span class="tok-op">;</span>   <span class="tok-com">// This notification is more likely relevant to content people than programmers.</span>
+      <span class="tok-def">TO_FILE_ONLY</span>      <span class="tok-op">::</span> <span class="tok-num">0x8</span><span class="tok-op">;</span>   <span class="tok-com">// Log this information to non-visible targets like log files, but don't display interactively.</span>
+      <span class="tok-def">VERBOSE_ONLY</span>      <span class="tok-op">::</span> <span class="tok-num">0x10</span><span class="tok-op">;</span>  <span class="tok-com">// This message is VERBOSE logging output. (e.g. it can be hidden by the user in an interactive log viewer that allows the user to select log levels).</span>
+      <span class="tok-def">VERY_VERBOSE_ONLY</span> <span class="tok-op">::</span> <span class="tok-num">0x20</span><span class="tok-op">;</span>  <span class="tok-com">// This message is VERY_VERBOSE logging output. (e.g. it can be hidden by the user in an interactive log viewer that allows the user to select log levels).</span>
+  <span class="tok-op">}</span></code></pre></div>
+<p>We provide these flag values, again, in order for software authored by various people to coordinate. However, you may want to have many flags of your own, that mean special things to you. That's what Log_Info.user_flags is for. No official meaning is ascribed to the values of these flags; they're just set in the log function to whatever you want, and passed through to the logger that way.</p>
+<p>The Log_Flags VERBOSE_ONLY and VERY_VERBOSE_ONLY are set so that you can tell the backend whether this is verbose output. But you shouldn't issue verbose output unless context.log_level is set to .VERBOSE (or .VERY_VERBOSE), because logging takes time and energy!</p>
+<p>(Here's the enum for context.log_level:)</p>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code>  <span class="tok-typedef">Log_Level</span> <span class="tok-op">::</span> <span class="tok-kw">enum</span> <span class="tok-kw">u8</span> <span class="tok-op">{</span>
+      <span class="tok-def">NORMAL</span>       <span class="tok-op">::</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+      <span class="tok-def">VERBOSE</span>      <span class="tok-op">::</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+      <span class="tok-def">VERY_VERBOSE</span> <span class="tok-op">::</span> <span class="tok-num">2</span><span class="tok-op">;</span>
+  <span class="tok-op">}</span></code></pre></div>
+<p>Sometimes you might write a data structure that helps with logging. For example, modules/Text_File_Handler opens a file, reads the lines one by one, and passes them to user code. Because the user code is in charge of knowing how to parse the file, only the user code knows if there is an error. But the Text_File_Handler is doing all the accounting for file and line number. So it provides functions error() and warning() that your code can call, with the Text_File_Handler as an argument. In these cases, though, it is not very useful in order to tell the back-end logger that the error came from Text_File_Handler. It's much more useful to provide the file and line number of the actual user-facing file being parsed. So, Text_File_Handler's routines take a Source_Code_Location and set that on the Log_Info. This is something you should do when appropriate.</p>
+<p>On projects that deal with large data assets (for example, video games, movie production, and so forth), you'll typically have people on the team who program a core system, and other people who build data assets like 3D meshes, texture maps, and so forth, and use that core system to manipulate and render the assets. When errors occur, sometimes, you know whether the error is mainly for the core programmer, and sometimes you know if it is mainly for the person making the assets (for example, you read a number from an asset file, and it's outside the valid range). In these cases, you can use the .CONTENT flag in Log_Info.common_flags, as we used above in my_logger_v2. The default logger does nothing with this, but any backend logger written by you or someone else can use this flag to help direct the message to the right people.</p>
+<p>So far we've shown how to supply different back-end loggers by setting context.logger. But keep in mind that other peoples' code may not be calling Basic.log; they may have their own logging function. But at its base, that function must call context.logger if it wants to be considered an official logging function, and that is how you deal with the data that comes in from it.</p>
+<p>If you want your own front-end logging function like Basic.log, you could feel free to copy the existing one and tailor it to your own needs.</p>
+<p>Way back in my_logger() above, we had a comment about adding a newline if there wasn't one at the end of the log message. We are establishing a convention where the person calling log() does not need to put a newline at the end of their log string. At first this may seem a little inconsistent with print(), but, print() is often used in succession to build up bigger output from smaller pieces, whereas log messages tend to be more structured, with one call to log() meaning one message. And we don't want the logs to be spammed full of messages lacking newlines. (Also, it is common for error messages to be almost never exercised in the code; so if a newline were required, but missing, the problem might never be discovered until it messes up someone's log some day.) So the convention for now is, putting a newline at the end is optional, and if you don't do that, it's okay, it is the job of the back-end logger to add one. (As for what happens if you put several, or put weird characters in the middle, it is all up to the back-end logger what it wants to do with that).</p>
+<p>Keep in mind that in a multi-threaded program, your logger function may be called by different threads. No synchronization is imposed from outside, so if you manipulate data structures, and so forth, you will want to provide appropriate synchronization. If you don't know what that means, don't write a logger until you do.</p>
+<p>Even the default logger uses a mutex to synchronize output ... it is not really doing anything with data structures, but it synchronizes in order to avoid output from different threads being interleaved in unreadable ways. You can see runtime_support_default_logger in modules/Runtime_Support; the synchronization is in write_string().</p>
+<p>Thanks for listening!</p></div>
+<div class="lit-code"><div class="lit-lines">lines 250–259</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">main</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    test_my_logger<span class="tok-op">();</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    test_my_logger_v2<span class="tok-op">();</span>
+<span class="tok-op">}</span>
+
+<span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span></code></pre></div></div>
+</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/350_logging/350_logging.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/250_how_parameters_are_passed.html"><span class="pn-label">Previous</span>← How Parameters Are Passed</a></div><div><a class="next" href="../how-to/380_module_parameters.html"><span class="pn-label">Next</span>Module Parameters →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

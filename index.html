@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Jai · Language &amp; Library · Jai</title>
+<meta name="description" content="Offline documentation for the Jai programming language and standard library.">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="" href="how-to/index.html">How-To</a><a class="" href="stdlib/index.html">Stdlib</a><a class="" href="examples/index.html">Examples</a><a class="" href="reference/index.html">Reference</a><a class="" href="search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell no-sidebar">
+  
+  <main class="content wide" id="main"><div class="content-inner">
+<section class="hero">
+<p class="kicker">Jai · beta 0.2.009</p>
+<h1>The language and its library, documented from the source.</h1>
+<p class="lead">A complete offline companion to the Jai distribution: a literate how-to book, every standard-library module, runnable examples, the compiler reference, and the full changelog.</p>
+<div class="hero-actions"><a class="btn accent" href="how-to/index.html">Read the how-to book</a><a class="btn ghost" href="stdlib/index.html">Browse the standard library</a><a class="btn ghost" href="search.html">Search everything</a></div>
+<div class="stat-grid"><div class="stat"><b>65</b><span>How-to chapters</span></div><div class="stat"><b>132</b><span>Stdlib modules</span></div><div class="stat"><b>343,074</b><span>Lines of module code</span></div><div class="stat"><b>53,737</b><span>Declarations indexed</span></div></div>
+</section>
+<div class="section-rule"></div>
+<h2>Start here</h2>
+<div class="card-grid three">
+<a class="card" href="how-to/001_first.html"><h3>Your First Program<span class="arrow">→</span></h3><p>Imports, comments, variables, and the shape of a Jai program.</p><div class="meta">Chapter 001</div></a>
+<a class="card" href="how-to/index.html"><h3>The How-To Book<span class="arrow">→</span></h3><p>65 compilable chapters, from values and loops to workspaces and metaprograms.</p><div class="meta">Read in order</div></a>
+<a class="card" href="stdlib/index.html"><h3>Standard Library<span class="arrow">→</span></h3><p>Overviews, module parameters, imports, and APIs for all 132 modules.</p><div class="meta">modules/</div></a>
+<a class="card" href="reference/compiler.html"><h3>Compiler &amp; CLI<span class="arrow">→</span></h3><p>Flags, developer options, and how the default metaprogram builds a program.</p><div class="meta">beta 0.2.009</div></a>
+<a class="card" href="examples/index.html"><h3>Examples<span class="arrow">→</span></h3><p>Complete programs with their data and build files, from DLLs to a Vulkan renderer.</p><div class="meta">24 examples</div></a>
+<a class="card" href="reference/changelog.html"><h3>Changelog<span class="arrow">→</span></h3><p>Every release note included in the distribution, newest first.</p><div class="meta">205 releases</div></a>
+</div>
+<h2>Explore the standard library</h2>
+<p class="lead">Modules are grouped by what they do. Each page is generated from its source comments and declarations, with links down to the exact line.</p>
+<div class="card-grid three">
+<a class="card" href="stdlib/index.html#cat-tooling-metaprogramming"><h3>Tooling &amp; Metaprogramming<span class="arrow">→</span></h3><p>26 modules · Autorun, Bindings Generator, Build Cpp, Check, …</p><div class="meta">Standard library</div></a>
+<a class="card" href="stdlib/index.html#cat-graphics-gpu"><h3>Graphics &amp; GPU<span class="arrow">→</span></h3><p>25 modules · Direct3D 11, Direct3D 12, D3D Compiler, DXC Compiler, …</p><div class="meta">Standard library</div></a>
+<a class="card" href="stdlib/index.html#cat-core-runtime"><h3>Core &amp; Runtime<span class="arrow">→</span></h3><p>16 modules · Basic, Command Line, Debug, Deep Copy, …</p><div class="meta">Standard library</div></a>
+<a class="card" href="stdlib/index.html#cat-platform-apis"><h3>Platform APIs<span class="arrow">→</span></h3><p>15 modules · Android, Clipboard, Icon, Linux, …</p><div class="meta">Standard library</div></a>
+<a class="card" href="stdlib/index.html#cat-data-structures-algorithms"><h3>Data Structures &amp; Algorithms<span class="arrow">→</span></h3><p>12 modules · Bit Array, Bit Operations, Bucket Array, Flat Pool, …</p><div class="meta">Standard library</div></a>
+<a class="card" href="stdlib/index.html#cat-files-io-networking"><h3>Files, IO &amp; Networking<span class="arrow">→</span></h3><p>10 modules · Curl, Executable Formats, File, File Async, …</p><div class="meta">Standard library</div></a>
+<a class="card" href="stdlib/index.html#cat-compression-hashing-encoding"><h3>Compression, Hashing &amp; Encoding<span class="arrow">→</span></h3><p>7 modules · Base64, Crc, Hash, LZ4, …</p><div class="meta">Standard library</div></a>
+<a class="card" href="stdlib/index.html#cat-input-windowing"><h3>Input &amp; Windowing<span class="arrow">→</span></h3><p>6 modules · Gamepad, Input, Keymap, SDL, …</p><div class="meta">Standard library</div></a>
+<a class="card" href="stdlib/index.html#cat-audio-media"><h3>Audio &amp; Media<span class="arrow">→</span></h3><p>5 modules · Adpcm, pl_mpeg, Sound Player, stb_vorbis, …</p><div class="meta">Standard library</div></a>
+<a class="card" href="stdlib/index.html#cat-math-geometry"><h3>Math &amp; Geometry<span class="arrow">→</span></h3><p>5 modules · Float16, Math, PCG Random, Random, …</p><div class="meta">Standard library</div></a>
+<a class="card" href="stdlib/index.html#cat-concurrency"><h3>Concurrency<span class="arrow">→</span></h3><p>3 modules · Atomics, Shared Memory Channel, Thread</p><div class="meta">Standard library</div></a>
+<a class="card" href="stdlib/index.html#cat-strings-text"><h3>Strings &amp; Text<span class="arrow">→</span></h3><p>2 modules · String, Unicode</p><div class="meta">Standard library</div></a>
+</div>
+<h2>From the how-to book</h2>
+<ul class="link-list">
+<li><span class="ll-meta">001</span><span class="ll-main"><a class="ll-title" href="how-to/001_first.html">Your First Program</a><span class="ll-desc">You can import different modules to provide different functions. Here, "Basic" gives us a bunch of functionality, including the print function.</span></span></li>
+<li><span class="ll-meta">019</span><span class="ll-main"><a class="ll-title" href="how-to/019_looping.html">Looping</a><span class="ll-desc">We have already seen some examples of looping, but here we'll explain them a little more thoroughly. There are two basic kinds of loops, 'while' loops and 'for' loops. We'll cover…</span></span></li>
+<li><span class="ll-meta">040</span><span class="ll-main"><a class="ll-title" href="how-to/040_import_and_load.html">Import and Load</a><span class="ll-desc">This is a placeholder file; it'll be built out into a richer description in the future. @Incomplete!</span></span></li>
+<li><span class="ll-meta">400</span><span class="ll-main"><a class="ll-title" href="how-to/400_workspaces.html">Workspaces</a><span class="ll-desc">One of the goals of this programming language is to remove many painful problems that happen when making software that is large and that targets many different operating systems.…</span></span></li>
+</ul>
+<h2>Featured modules</h2>
+<div class="card-grid three">
+<a class="card" href="stdlib/Basic.html"><h3>Basic<span class="arrow">→</span></h3><p>Simple procedures that many programs may want to use.</p><div class="meta">324 procs · 30 types</div></a>
+<a class="card" href="stdlib/String.html"><h3>String<span class="arrow">→</span></h3><p>We wanted some of the most basic string operations to be in Basic. So this String.jai now has only the more-involved stuff ... not every single basic…</p><div class="meta">66 procs · 0 types</div></a>
+<a class="card" href="stdlib/File.html"><h3>File<span class="arrow">→</span></h3><p>Reading, writing, and manipulating files and paths.</p><div class="meta">52 procs · 5 types</div></a>
+<a class="card" href="stdlib/Math.html"><h3>Math<span class="arrow">→</span></h3><p>Scalar math constants, vectors, matrices, and numerical routines.</p><div class="meta">256 procs · 17 types</div></a>
+<a class="card" href="stdlib/GL.html"><h3>OpenGL (GL)<span class="arrow">→</span></h3><p>OpenGL bindings generated by glad, including extensions and platform glue.</p><div class="meta">28 procs · 6 types</div></a>
+<a class="card" href="stdlib/ImGui.html"><h3>Dear ImGui<span class="arrow">→</span></h3><p>Dear ImGui immediate-mode GUI bindings and helpers.</p><div class="meta">126 procs · 148 types</div></a>
+</div>
+<h2>Latest changes</h2>
+<div class="cl-version"><div class="cl-head"><h2>beta 0.2.009</h2><span class="cl-date">6 February 2025</span></div><div class="cl-body"><p class="cl-para">Updated the LLVM backend to use LLVM v19.1.7, which reduced the time LLVM needs to compile Sokoban by ~7% for debug builds and ~12.5% for release builds.</p>
+<p class="cl-para">In print() functions, we have changed the substring %% so that it generates a warning. (This used to be the preferred way to print an ASCII %, but that has changed, and now the preferred way is to use \% ). In a future beta %% will no longer be special, and will be treated as just two % insertion characters in a row, which will then allow us to get rid of the %0 complication. For now, the warning will be generated both at compile-time (in <a href="stdlib/Check.html">modules/Check</a>) and at runtime.</p>
+<p class="cl-para"><a href="stdlib/Compiler.html">modules/Compiler</a>:<br>    Removed the old/deprecated COMPILATION_PHASE alias in struct Message.<br>    Changed code_enum.external_type from *Type_Info to *Type_Info_Enum.</p>
+<p class="cl-para"><a href="stdlib/dxgi.html">modules/dxgi</a>:<br>    Add dxgi1.6 to generate.jai. (Contribution by "payl".)</p>
+<p class="cl-para"><a href="stdlib/generate_c_header.html">modules/generate_c_header</a>:<br>    Added syntax for enum internal types, supported since C23. (Set enum_internal_types in Header_Info to enable this.) (Contribution by "payl").</p>
+<p class="cl-para">…</p></div></div>
+<p><a href="reference/changelog.html">See the full changelog →</a></p>
+<div class="section-rule"></div>
+<p class="muted small">Generated from <code>how_to/</code>, <code>modules/</code>, <code>examples/</code>, and <code>CHANGELOG.txt</code>. No network access is required; the search index is a local file.</p>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

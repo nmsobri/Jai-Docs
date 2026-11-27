@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>for_expansions · Jai</title>
+<meta name="description" content="The &#x27;for&#x27; loop syntax is very convenient and is one of the common techniques to use in this language.">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a class="active" href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>for_expansions</span></nav>
+<p class="kicker">Chapter 730</p>
+<h1 class="page-title">for_expansions</h1>
+<p class="page-intro">The 'for' loop syntax is very convenient and is one of the common techniques to use in this language.</p>
+<div class="chips"><span class="chip">730_for_expansions.jai</span><span class="chip">482 lines</span><a class="chip cat" href="../how-to/730_for_expansions/730_for_expansions.jai.html">Full source</a></div>
+<div class="literate">
+<div class="lit-prose"><p>We provide ways that you can use 'for' with your own data types. But we don't like the way this has been done in other C-descendant languages in the past. For example, C++ and languages inspired by C++ use a convention whereby you define a data type representing an iterator, and implement a bunch of methods on that iterator for begin(), end(), increment(), etc.</p>
+<p>Our observation is that iteration in C++ requires you to write a great deal of code in order to do simple things. Very often the iteration we want to write, if it were just simply pasted inline, would be very short, but the amount of code required to do this by calling a bunch of separated-out abstracted methods on iterators becomes much, much longer. It then continues to be annoying each time you want to go back and understand that code (because there's so much), when you want to debug it, etc.</p>
+<p>Our philosophy in this language is different; we do not try to implement some kind of fancy iterator calculus, because we observe that this approach has not in general delivered the benefits that proponents of the approach envisioned. Instead we give you a way to just write out the simple code that you would write inline, but factored out into a macro. That macro is then applied at the site of the 'for' loop.</p></div>
+<div class="lit-code"><div class="lit-lines">lines 24–483</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">for_expansions</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// for_expansion is the default name for these iterator procedures, but we can</span>
+    <span class="tok-com">// use different names too, as you'll see later on.</span>
+    <span class="tok-com">// #expand means it's a macro.</span>
+    <span class="tok-com">// Code and #insert are some more-advanced features that you'll see again later;</span>
+    <span class="tok-com">// for now you can be kind-of intuitive and wing it.</span>
+
+    <span class="tok-com">// To demonstrate a for_expansion we would like to show an example that is somewhat</span>
+    <span class="tok-com">// realistic, but also a bit idealized to keep the basics clear. modules/Hash_Table</span>
+    <span class="tok-com">// and modules/Bit_Array are two examples of sparse containers that have for_expansions;</span>
+    <span class="tok-com">// their storage contains elements that exist, and holes that don't exist, and</span>
+    <span class="tok-com">// the job of the for_expansion is just to tell the user simply about the values</span>
+    <span class="tok-com">// that exist.</span>
+
+    <span class="tok-com">// Here we'll make a simple type called Holder that works the same way. It has</span>
+    <span class="tok-com">// two arrays, an array of booleans saying whether the entry in a particular slot</span>
+    <span class="tok-com">// is valid, and an array of values in parallel. If the boolean at an index is</span>
+    <span class="tok-com">// set to true, that value is meaningful, otherwise it's not.</span>
+
+    <span class="tok-typedef">Holder</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">(</span>count<span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">,</span> T<span class="tok-op">:</span> <span class="tok-kw">Type</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        occupied<span class="tok-op">:</span> <span class="tok-op">[</span>count<span class="tok-op">]</span> <span class="tok-kw">bool</span><span class="tok-op">;</span>
+        values<span class="tok-op">:</span>   <span class="tok-op">[</span>count<span class="tok-op">]</span> T<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-def">add</span> <span class="tok-op">::</span> <span class="tok-op">(</span>holder<span class="tok-op">:</span> <span class="tok-op">*</span>Holder<span class="tok-op">,</span> index<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">,</span> value<span class="tok-op">:</span> holder<span class="tok-op">.</span>T<span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-com">// Just poke a value into a particular slot on 'holder'.</span>
+        <span class="tok-kw">assert</span><span class="tok-op">((</span>index <span class="tok-op">&gt;=</span> <span class="tok-num">0</span><span class="tok-op">)</span> <span class="tok-op">&amp;&amp;</span> <span class="tok-op">(</span>index <span class="tok-op">&lt;</span> holder<span class="tok-op">.</span>count<span class="tok-op">));</span>
+        holder<span class="tok-op">.</span>occupied<span class="tok-op">[</span>index<span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-kw">true</span><span class="tok-op">;</span>
+        holder<span class="tok-op">.</span>values  <span class="tok-op">[</span>index<span class="tok-op">]</span> <span class="tok-op">=</span> value<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    
+    holder<span class="tok-op">:</span> Holder<span class="tok-op">(</span><span class="tok-num">50</span><span class="tok-op">,</span> <span class="tok-kw">float</span><span class="tok-op">);</span>
+
+    add<span class="tok-op">(*</span>holder<span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">,</span>  <span class="tok-op">-</span><span class="tok-num">42.0</span><span class="tok-op">);</span>
+    add<span class="tok-op">(*</span>holder<span class="tok-op">,</span> <span class="tok-num">17</span><span class="tok-op">,</span> <span class="tok-num">69105.0</span><span class="tok-op">);</span>
+    add<span class="tok-op">(*</span>holder<span class="tok-op">,</span> <span class="tok-num">33</span><span class="tok-op">,</span> <span class="tok-num">0hff80_0000</span><span class="tok-op">);</span>
+    add<span class="tok-op">(*</span>holder<span class="tok-op">,</span> <span class="tok-num">49</span><span class="tok-op">,</span> <span class="tok-num">0.00001</span><span class="tok-op">);</span>
+    
+    <span class="tok-com">// Now let's define the for_expansion. Its job is to iterate over its arrays,</span>
+    <span class="tok-com">// finding the occupied slots, and to report these to the user cleanly, without the</span>
+    <span class="tok-com">// user worrying about implementation details. It will report the value</span>
+    <span class="tok-com">// as 'it' and the slot number as 'it_index'.</span>
+    <span class="tok-def">for_expansion</span> <span class="tok-op">::</span> <span class="tok-op">(</span>holder<span class="tok-op">:</span> Holder<span class="tok-op">,</span> body<span class="tok-op">:</span> Code<span class="tok-op">,</span> flags<span class="tok-op">:</span> For_Flags<span class="tok-op">)</span> <span class="tok-dir">#expand</span> <span class="tok-op">{</span>
+        <span class="tok-kw">for</span> ok<span class="tok-op">,</span> slot_index<span class="tok-op">:</span> holder<span class="tok-op">.</span>occupied <span class="tok-op">{</span>  
+            <span class="tok-kw">if</span> <span class="tok-op">!</span>ok <span class="tok-kw">continue</span><span class="tok-op">;</span>  <span class="tok-com">// Not occupied; skip!</span>
+
+            `<span class="tok-kw">it_index</span> <span class="tok-op">:=</span> slot_index<span class="tok-op">;</span>          <span class="tok-com">// The backtick will export it_index to the caller.</span>
+            `<span class="tok-kw">it</span> <span class="tok-op">:=</span> holder<span class="tok-op">.</span>values<span class="tok-op">[</span>slot_index<span class="tok-op">];</span> <span class="tok-com">// Same.</span>
+
+            <span class="tok-dir">#insert</span> body<span class="tok-op">;</span>     <span class="tok-com">// The user's code goes here.</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// That is all we need to do in order to define an iterator for this custom data structure!</span>
+    <span class="tok-com">// It's 6 lines of code. Compare this to a C++ implementation...</span>
+
+    <span class="tok-com">// We use it just as with a native array:</span>
+
+    <span class="tok-kw">for</span> holder  print<span class="tok-op">(</span><span class="tok-str">"value %, index %\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">,</span> <span class="tok-kw">it_index</span><span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+        
+    <span class="tok-com">// The for_expansion always exports the names 'it' and 'it_index', but the compiler</span>
+    <span class="tok-com">// remaps these to whatever you use in the 'for' loop, so you can say:</span>
+
+    <span class="tok-kw">for</span> v<span class="tok-op">,</span> n<span class="tok-op">:</span> holder   print<span class="tok-op">(</span><span class="tok-str">"[%] %\n"</span><span class="tok-op">,</span> n<span class="tok-op">,</span> v<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// You can define as many for_expansions as you want, and the user can specify which</span>
+    <span class="tok-com">// iteration they want by name. For example, we can make a version of the iterator</span>
+    <span class="tok-com">// that ignores non-positive numbers:</span>
+    
+    <span class="tok-def">positive_vibes_only</span> <span class="tok-op">::</span> <span class="tok-op">(</span>holder<span class="tok-op">:</span> Holder<span class="tok-op">,</span> body<span class="tok-op">:</span> Code<span class="tok-op">,</span> flags<span class="tok-op">:</span> For_Flags<span class="tok-op">)</span> <span class="tok-dir">#expand</span> <span class="tok-op">{</span>
+        <span class="tok-kw">for</span> ok<span class="tok-op">,</span> slot_index<span class="tok-op">:</span> holder<span class="tok-op">.</span>occupied <span class="tok-op">{</span>  
+            <span class="tok-kw">if</span> <span class="tok-op">!</span>ok <span class="tok-kw">continue</span><span class="tok-op">;</span>
+
+            `<span class="tok-kw">it</span> <span class="tok-op">:=</span> holder<span class="tok-op">.</span>values<span class="tok-op">[</span>slot_index<span class="tok-op">];</span> <span class="tok-com">// Same.</span>
+            <span class="tok-kw">if</span> <span class="tok-kw">it</span> <span class="tok-op">&lt;=</span> <span class="tok-num">0</span>  <span class="tok-kw">continue</span><span class="tok-op">;</span>
+            
+            `<span class="tok-kw">it_index</span> <span class="tok-op">:=</span> slot_index<span class="tok-op">;</span>
+
+            <span class="tok-dir">#insert</span> body<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"Positive Only:\n"</span><span class="tok-op">);</span>
+    
+    <span class="tok-com">// We specify the alternative iterator with a : just after the 'for'.</span>
+    <span class="tok-com">// Maybe this syntax is confusing and we might change it later.</span>
+    <span class="tok-kw">for</span> <span class="tok-op">:</span>positive_vibes_only v<span class="tok-op">,</span> n<span class="tok-op">:</span> holder  print<span class="tok-op">(</span><span class="tok-str">"[%] %\n"</span><span class="tok-op">,</span> n<span class="tok-op">,</span> v<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// It's not necessarily clear, sometimes, what you want to return as it_index.</span>
+    <span class="tok-com">// Should it be the slot number? Should it be just which item we are looking</span>
+    <span class="tok-com">// at now, starting at 0, as though this were a flat array? This is up to you</span>
+    <span class="tok-com">// as the designer of the data structure. You could provide different iterators</span>
+    <span class="tok-com">// that return different things for it_index. Or ...</span>
+    
+    <span class="tok-def">extra_info</span> <span class="tok-op">::</span> <span class="tok-op">(</span>holder<span class="tok-op">:</span> Holder<span class="tok-op">,</span> body<span class="tok-op">:</span> Code<span class="tok-op">,</span> flags<span class="tok-op">:</span> For_Flags<span class="tok-op">)</span> <span class="tok-dir">#expand</span> <span class="tok-op">{</span>
+        `visited_index <span class="tok-op">:=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+
+        <span class="tok-kw">for</span> ok<span class="tok-op">,</span> slot_index<span class="tok-op">:</span> holder<span class="tok-op">.</span>occupied <span class="tok-op">{</span>  
+            <span class="tok-kw">if</span> <span class="tok-op">!</span>ok <span class="tok-kw">continue</span><span class="tok-op">;</span>
+
+            `<span class="tok-kw">it_index</span> <span class="tok-op">:=</span> slot_index<span class="tok-op">;</span>
+            `<span class="tok-kw">it</span> <span class="tok-op">:=</span> holder<span class="tok-op">.</span>values<span class="tok-op">[</span>slot_index<span class="tok-op">];</span>
+
+            <span class="tok-kw">defer</span> visited_index <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span>  <span class="tok-com">// We defer this, instead of putting it after the #insert, because if the #insert contains a continue, we still need to do it!</span>
+
+            <span class="tok-dir">#insert</span> body<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// Here we defined something called visited_index, which starts at 0</span>
+    <span class="tok-com">// and goes up with each item:</span>
+    
+    <span class="tok-kw">for</span> <span class="tok-op">:</span>extra_info v<span class="tok-op">,</span> n<span class="tok-op">:</span> holder <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"n == %, v == %, visited_index == %\n"</span><span class="tok-op">,</span> n<span class="tok-op">,</span> v<span class="tok-op">,</span> visited_index<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// You can export as many weird variables as you want into the caller's scope,</span>
+    <span class="tok-com">// as is normal for a macro. But there is no convention for renaming them, so</span>
+    <span class="tok-com">// the user needs to know what these are called (and avoid name collisions!)</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-def">loop_control_replacements</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// When you do an #insert in a for_expansion, you have the power to rewrite the user's</span>
+    <span class="tok-com">// break, continue, and remove statements. You do this in order to make them do the</span>
+    <span class="tok-com">// expected thing inside the context of your macro. For example, let's make a new</span>
+    <span class="tok-com">// data type that is like Holder but iterates over a 2D Grid:</span>
+    
+    <span class="tok-typedef">Grid</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">(</span>count_x<span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">,</span> count_y<span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">,</span> T<span class="tok-op">:</span> <span class="tok-kw">Type</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-def">NUM_SQUARES</span> <span class="tok-op">::</span> count_x<span class="tok-op">*</span>count_y<span class="tok-op">;</span>
+        
+        occupied<span class="tok-op">:</span> <span class="tok-op">[</span>NUM_SQUARES<span class="tok-op">]</span> <span class="tok-kw">bool</span><span class="tok-op">;</span>
+        values<span class="tok-op">:</span>   <span class="tok-op">[</span>NUM_SQUARES<span class="tok-op">]</span> T<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-def">add</span> <span class="tok-op">::</span> <span class="tok-op">(</span>grid<span class="tok-op">:</span> <span class="tok-op">*</span>Grid<span class="tok-op">,</span> x<span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">,</span> y<span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">,</span> value<span class="tok-op">:</span> grid<span class="tok-op">.</span>T<span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-kw">assert</span><span class="tok-op">((</span>x <span class="tok-op">&gt;=</span> <span class="tok-num">0</span><span class="tok-op">)</span> <span class="tok-op">&amp;&amp;</span> <span class="tok-op">(</span>x <span class="tok-op">&lt;</span> grid<span class="tok-op">.</span>count_x<span class="tok-op">));</span>
+        <span class="tok-kw">assert</span><span class="tok-op">((</span>y <span class="tok-op">&gt;=</span> <span class="tok-num">0</span><span class="tok-op">)</span> <span class="tok-op">&amp;&amp;</span> <span class="tok-op">(</span>y <span class="tok-op">&lt;</span> grid<span class="tok-op">.</span>count_y<span class="tok-op">));</span>
+
+        index <span class="tok-op">:=</span> y<span class="tok-op">*</span>grid<span class="tok-op">.</span>count_x <span class="tok-op">+</span> x<span class="tok-op">;</span>
+        grid<span class="tok-op">.</span>occupied<span class="tok-op">[</span>index<span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-kw">true</span><span class="tok-op">;</span>
+        grid<span class="tok-op">.</span>values  <span class="tok-op">[</span>index<span class="tok-op">]</span> <span class="tok-op">=</span> value<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    
+    grid<span class="tok-op">:</span> Grid<span class="tok-op">(</span><span class="tok-num">10</span><span class="tok-op">,</span> <span class="tok-num">10</span><span class="tok-op">,</span> <span class="tok-kw">string</span><span class="tok-op">);</span>
+
+    add<span class="tok-op">(*</span>grid<span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-str">"Enterprise"</span><span class="tok-op">);</span>
+    add<span class="tok-op">(*</span>grid<span class="tok-op">,</span> <span class="tok-num">7</span><span class="tok-op">,</span> <span class="tok-num">7</span><span class="tok-op">,</span> <span class="tok-str">"Integral"</span><span class="tok-op">);</span>
+    add<span class="tok-op">(*</span>grid<span class="tok-op">,</span> <span class="tok-num">0</span><span class="tok-op">,</span> <span class="tok-num">9</span><span class="tok-op">,</span> <span class="tok-str">"Botany Bay"</span><span class="tok-op">);</span>
+    add<span class="tok-op">(*</span>grid<span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">,</span> <span class="tok-str">"Heart of Gold"</span><span class="tok-op">);</span>
+    add<span class="tok-op">(*</span>grid<span class="tok-op">,</span> <span class="tok-num">8</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">,</span> <span class="tok-str">"Bomb #20"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// To iterate this grid and print out its for_expansion,</span>
+    <span class="tok-com">// we provide an expansion:</span>
+
+    <span class="tok-typedef">Coordinates</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        x<span class="tok-op">,</span> y<span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    
+    <span class="tok-def">for_expansion</span> <span class="tok-op">::</span> <span class="tok-op">(</span>grid<span class="tok-op">:</span> Grid<span class="tok-op">,</span> body<span class="tok-op">:</span> Code<span class="tok-op">,</span> flags<span class="tok-op">:</span> For_Flags<span class="tok-op">)</span> <span class="tok-dir">#expand</span> <span class="tok-op">{</span>
+        <span class="tok-kw">for</span> y<span class="tok-op">:</span> <span class="tok-num">0</span><span class="tok-op">..</span>grid<span class="tok-op">.</span>count_y<span class="tok-op">-</span><span class="tok-num">1</span> <span class="tok-op">{</span>
+            <span class="tok-kw">for</span> x<span class="tok-op">:</span> <span class="tok-num">0</span><span class="tok-op">..</span>grid<span class="tok-op">.</span>count_x<span class="tok-op">-</span><span class="tok-num">1</span> <span class="tok-op">{</span>
+                index <span class="tok-op">:=</span> y<span class="tok-op">*</span>grid<span class="tok-op">.</span>count_x <span class="tok-op">+</span> x<span class="tok-op">;</span>
+                <span class="tok-kw">if</span> <span class="tok-op">!</span>grid<span class="tok-op">.</span>occupied<span class="tok-op">[</span>index<span class="tok-op">]</span> <span class="tok-kw">continue</span><span class="tok-op">;</span>
+
+                `<span class="tok-kw">it</span> <span class="tok-op">:=</span> grid<span class="tok-op">.</span>values<span class="tok-op">[</span>index<span class="tok-op">];</span>
+                
+                `<span class="tok-kw">it_index</span><span class="tok-op">:</span> Coordinates<span class="tok-op">;</span>  <span class="tok-com">// Let's make a new type to provide as it_index.</span>
+                <span class="tok-kw">it_index</span><span class="tok-op">.</span>x <span class="tok-op">=</span> x<span class="tok-op">;</span>
+                <span class="tok-kw">it_index</span><span class="tok-op">.</span>y <span class="tok-op">=</span> y<span class="tok-op">;</span>
+
+                <span class="tok-dir">#insert</span> body<span class="tok-op">;</span>
+            <span class="tok-op">}</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// That's all great, and we can use this as follows:</span>
+
+    <span class="tok-kw">for</span> grid <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"% is at %\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">,</span> <span class="tok-kw">it_index</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// But what happens if the user wants to break from the loop when an objective</span>
+    <span class="tok-com">// is reached, for example, finding the Heart of Gold?</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Incorrect Break:\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+    <span class="tok-kw">for</span> grid <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"% is at %\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">,</span> <span class="tok-kw">it_index</span><span class="tok-op">);</span>
+
+        <span class="tok-kw">if</span> <span class="tok-kw">it</span> <span class="tok-op">==</span> <span class="tok-str">"Heart of Gold"</span> <span class="tok-kw">break</span><span class="tok-op">;</span>  <span class="tok-com">// Heart of Gold should be the last ship we report on the scanner. But ... it won't work ...</span>
+    <span class="tok-op">}</span>
+    
+    <span class="tok-com">// Why didn't it work?</span>
+
+    <span class="tok-com">// It's because when you put 'body' inside the for_expansion, the break only breaks from the inner loop.</span>
+    <span class="tok-com">// The inner loop scans along x from low to high, for a given y. We break from that at Heart of Gold, so we skip</span>
+    <span class="tok-com">// anything higher at that y, causing us to skip Bomb #20 (which may be a bad thing to ignore on the scanner,</span>
+    <span class="tok-com">// but that's neither here nor there). But the outer loop still continues, which means we keep scanning ships</span>
+    <span class="tok-com">// at higher y. If this seems confusing, just paste the code inside the user's 'for' loop into the for_expansion</span>
+    <span class="tok-com">// and see.</span>
+
+    <span class="tok-com">// As the author of the for_expansion, you want to make break, continue, and remove do the right thing</span>
+    <span class="tok-com">// (or, if they are unimplementable or you don't want to support them, reject use of these keywords</span>
+    <span class="tok-com">// by substituting #assert(false) as modules/Bit_Array does). But if you want to support them, you do this:</span>
+
+    <span class="tok-def">fixed_break</span> <span class="tok-op">::</span> <span class="tok-op">(</span>grid<span class="tok-op">:</span> Grid<span class="tok-op">,</span> body<span class="tok-op">:</span> Code<span class="tok-op">,</span> flags<span class="tok-op">:</span> For_Flags<span class="tok-op">)</span> <span class="tok-dir">#expand</span> <span class="tok-op">{</span>
+        <span class="tok-kw">for</span> y<span class="tok-op">:</span> <span class="tok-num">0</span><span class="tok-op">..</span>grid<span class="tok-op">.</span>count_y<span class="tok-op">-</span><span class="tok-num">1</span> <span class="tok-op">{</span>
+            <span class="tok-kw">for</span> x<span class="tok-op">:</span> <span class="tok-num">0</span><span class="tok-op">..</span>grid<span class="tok-op">.</span>count_x<span class="tok-op">-</span><span class="tok-num">1</span> <span class="tok-op">{</span>
+                index <span class="tok-op">:=</span> y<span class="tok-op">*</span>grid<span class="tok-op">.</span>count_x <span class="tok-op">+</span> x<span class="tok-op">;</span>
+                <span class="tok-kw">if</span> <span class="tok-op">!</span>grid<span class="tok-op">.</span>occupied<span class="tok-op">[</span>index<span class="tok-op">]</span> <span class="tok-kw">continue</span><span class="tok-op">;</span>
+
+                `<span class="tok-kw">it</span> <span class="tok-op">:=</span> grid<span class="tok-op">.</span>values<span class="tok-op">[</span>index<span class="tok-op">];</span>
+                
+                `<span class="tok-kw">it_index</span><span class="tok-op">:</span> Coordinates<span class="tok-op">;</span>
+                <span class="tok-kw">it_index</span><span class="tok-op">.</span>x <span class="tok-op">=</span> x<span class="tok-op">;</span>
+                <span class="tok-kw">it_index</span><span class="tok-op">.</span>y <span class="tok-op">=</span> y<span class="tok-op">;</span>
+
+                <span class="tok-dir">#insert</span><span class="tok-op">(</span><span class="tok-kw">break</span><span class="tok-op">=</span><span class="tok-kw">break</span> y<span class="tok-op">)</span> body<span class="tok-op">;</span>  <span class="tok-com">// If the user says break, break from the *outer* loop!</span>
+            <span class="tok-op">}</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Fixed Break:\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-kw">for</span> <span class="tok-op">:</span>fixed_break grid <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"% is at %\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">,</span> <span class="tok-kw">it_index</span><span class="tok-op">);</span>
+
+        <span class="tok-kw">if</span> <span class="tok-kw">it</span> <span class="tok-op">==</span> <span class="tok-str">"Heart of Gold"</span> <span class="tok-kw">break</span><span class="tok-op">;</span>  <span class="tok-com">// Heart of Gold should be the last ship we report on the scanner. Now it works!</span>
+    <span class="tok-op">}</span>
+
+
+    <span class="tok-com">// For other examples of #insert redefining loop control statements, see modules/Bit_Array, modules/Hash_Table,</span>
+    <span class="tok-com">// and modules/Bucket_Array.</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">for_flags</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">/*</span>
+<span class="tok-com"></span>
+<span class="tok-com">       In the previous iterator examples, the parameter</span>
+<span class="tok-com"></span>
+<span class="tok-com">           flags: For_Flags</span>
+<span class="tok-com"></span>
+<span class="tok-com">       was being passed to our macros, but we ignored it. This parameter is for passing</span>
+<span class="tok-com">       modifiers like * and &lt; to the iterator. You can choose to support them, or not.</span>
+<span class="tok-com">       (If you don't support them, please at least tell the user this immediately at</span>
+<span class="tok-com">       compile-time with #assert).</span>
+<span class="tok-com"></span>
+<span class="tok-com">       Let's make an example with a dummy struct:</span>
+<span class="tok-com"></span>
+<span class="tok-com">    */</span>    
+
+    <span class="tok-typedef">Dummy</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{}</span>
+
+    <span class="tok-def">for_expansion</span> <span class="tok-op">::</span> <span class="tok-op">(</span>dummy<span class="tok-op">:</span> Dummy<span class="tok-op">,</span> body<span class="tok-op">:</span> Code<span class="tok-op">,</span> flags<span class="tok-op">:</span> For_Flags<span class="tok-op">)</span> <span class="tok-dir">#expand</span> <span class="tok-op">{</span>
+        <span class="tok-com">// We don't even bother to do anything. Just print the flags!</span>
+
+        <span class="tok-com">// Well, we need to define `it and `it_index or the compiler will reject the expansion.</span>
+
+        `<span class="tok-kw">it</span>       <span class="tok-op">:=</span> <span class="tok-str">"Hello"</span><span class="tok-op">;</span>
+        `<span class="tok-kw">it_index</span> <span class="tok-op">:=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+        
+        print<span class="tok-op">(</span><span class="tok-str">"Iterating over Dummy, flags: %\n"</span><span class="tok-op">,</span> flags<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    dummy<span class="tok-op">:</span> Dummy<span class="tok-op">;</span>
+
+    <span class="tok-com">// Default iteration:</span>
+
+    <span class="tok-kw">for</span> dummy <span class="tok-op">{}</span>
+
+    <span class="tok-com">// Reversed:</span>
+    
+    <span class="tok-kw">for</span> <span class="tok-op">&lt;</span> dummy <span class="tok-op">{}</span>
+
+    <span class="tok-com">// By pointer:</span>
+    
+    <span class="tok-kw">for</span> <span class="tok-op">*</span> dummy <span class="tok-op">{}</span>
+
+    <span class="tok-com">// By pointer, reversed:</span>
+    
+    <span class="tok-kw">for</span> <span class="tok-op">&lt;</span> <span class="tok-op">*</span> dummy <span class="tok-op">{}</span>
+
+
+    <span class="tok-com">// Rejecting a For_Flag at compile-time:</span>
+
+    <span class="tok-def">polite</span> <span class="tok-op">::</span> <span class="tok-op">(</span>dummy<span class="tok-op">:</span> Dummy<span class="tok-op">,</span> body<span class="tok-op">:</span> Code<span class="tok-op">,</span> flags<span class="tok-op">:</span> For_Flags<span class="tok-op">)</span> <span class="tok-dir">#expand</span> <span class="tok-op">{</span>
+        `<span class="tok-kw">it</span>       <span class="tok-op">:=</span> <span class="tok-str">"Hello"</span><span class="tok-op">;</span>
+        `<span class="tok-kw">it_index</span> <span class="tok-op">:=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+
+        <span class="tok-dir">#assert</span> <span class="tok-op">!(</span>flags <span class="tok-op">&amp;</span> <span class="tok-op">.</span>REVERSE<span class="tok-op">)</span> <span class="tok-str">"This iterator does not support reverse iteration!"</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// Of course we can iterate forward with no issues:</span>
+    <span class="tok-kw">for</span> <span class="tok-op">:</span>polite dummy <span class="tok-op">{}</span>
+
+    <span class="tok-com">// But if we try to iterate backward, the iterator will reject the call.</span>
+    <span class="tok-com">// Uncomment this to see the rejection:</span>
+
+    <span class="tok-com">// for &lt; :polite dummy {}</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-def">controlled_for_flags</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+
+    <span class="tok-com">/*</span>
+<span class="tok-com">       The 'for' sigils &lt; and *, indicating reversal and by-pointer, have alternate</span>
+<span class="tok-com">       forms that let you hook up variables that are compile-time constants. You</span>
+<span class="tok-com">       write these as:</span>
+<span class="tok-com"></span>
+<span class="tok-com">           for &lt;=value ...</span>
+<span class="tok-com">           for *=value ...</span>
+<span class="tok-com"></span>
+<span class="tok-com">       Where 'value' is an expression that casts to either true or false.</span>
+<span class="tok-com"></span>
+<span class="tok-com">       We do this to make it easier to hook up iteration to procedure parameters.</span>
+<span class="tok-com"> </span>
+<span class="tok-com">       Because reversal or pointerness are baked into code at compile-time, </span>
+<span class="tok-com">       'value' must be known at compile-time, but this is not an issue with macros</span>
+<span class="tok-com">       or with mandatory value bakes to procedures, indicated by $.</span>
+<span class="tok-com"></span>
+<span class="tok-com">       First we'll demonstrate this very simply:</span>
+<span class="tok-com"></span>
+<span class="tok-com">     */</span>
+
+    <span class="tok-def">NAMES</span> <span class="tok-op">::</span> <span class="tok-kw">string</span><span class="tok-op">.[</span><span class="tok-str">"Lock the Target"</span><span class="tok-op">,</span> <span class="tok-str">"Bait the Line"</span><span class="tok-op">,</span> <span class="tok-str">"Spread the Net"</span><span class="tok-op">];</span>
+
+    <span class="tok-def">reversed_or_not</span> <span class="tok-op">::</span> <span class="tok-op">(</span><span class="tok-typevar">$reversed</span><span class="tok-op">:</span> <span class="tok-kw">bool</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-kw">for</span> <span class="tok-op">&lt;=</span>reversed NAMES print<span class="tok-op">(</span><span class="tok-str">"%\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"- not reversed -\n"</span><span class="tok-op">);</span>
+    reversed_or_not<span class="tok-op">(</span><span class="tok-kw">false</span><span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"- reversed -\n"</span><span class="tok-op">);</span>
+    reversed_or_not<span class="tok-op">(</span><span class="tok-kw">true</span><span class="tok-op">);</span>
+
+
+    <span class="tok-com">// So there you have an example of &lt;=, just in a regular function.</span>
+    <span class="tok-com">// But our point here is to show the use in a for_expansion:</span>
+
+    <span class="tok-typedef">My_Array</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">(</span>N<span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">,</span> T<span class="tok-op">:</span> <span class="tok-kw">Type</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        data<span class="tok-op">:</span> <span class="tok-op">[</span>N<span class="tok-op">]</span> T<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-def">for_expansion</span> <span class="tok-op">::</span> <span class="tok-op">(</span>a<span class="tok-op">:</span> My_Array<span class="tok-op">,</span> body<span class="tok-op">:</span> Code<span class="tok-op">,</span> flags<span class="tok-op">:</span> For_Flags<span class="tok-op">)</span> <span class="tok-dir">#expand</span> <span class="tok-op">{</span>
+        <span class="tok-com">// Let's not #insert the user's code at all; our objective here is just to show</span>
+        <span class="tok-com">// that we are effectively using 'flags':</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"flags = %\n"</span><span class="tok-op">,</span> flags<span class="tok-op">);</span>
+        <span class="tok-kw">for</span> <span class="tok-op">*=</span><span class="tok-kw">cast</span><span class="tok-op">(</span><span class="tok-kw">bool</span><span class="tok-op">)(</span>flags <span class="tok-op">&amp;</span> <span class="tok-op">.</span>POINTER<span class="tok-op">),</span> <span class="tok-op">&lt;=</span><span class="tok-kw">cast</span><span class="tok-op">(</span><span class="tok-kw">bool</span><span class="tok-op">)(</span>flags <span class="tok-op">&amp;</span> <span class="tok-op">.</span>REVERSE<span class="tok-op">)</span>  a<span class="tok-op">.</span>data <span class="tok-op">{</span>  <span class="tok-com">// The comma after *= is an aid to parsing; otherwise we would parse as (a) &lt;= (b), a binary comparison operator, which is not what we want. This syntax is likely to change.</span>
+            print<span class="tok-op">(</span><span class="tok-str">"[%] %\n"</span><span class="tok-op">,</span> <span class="tok-kw">it_index</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+
+        <span class="tok-com">// Export dummy variables so the compiler doesn't error:</span>
+        `<span class="tok-kw">it</span>       <span class="tok-op">:=</span> <span class="tok-kw">void</span><span class="tok-op">;</span>
+        `<span class="tok-kw">it_index</span> <span class="tok-op">:=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    my<span class="tok-op">:</span> My_Array<span class="tok-op">(</span><span class="tok-num">5</span><span class="tok-op">,</span> <span class="tok-kw">string</span><span class="tok-op">);</span>
+    my<span class="tok-op">.</span>data<span class="tok-op">[</span><span class="tok-num">0</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-str">"Adventure in the 5th Dimension"</span><span class="tok-op">;</span>
+    my<span class="tok-op">.</span>data<span class="tok-op">[</span><span class="tok-num">1</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-str">"Wishbringer"</span><span class="tok-op">;</span>
+    my<span class="tok-op">.</span>data<span class="tok-op">[</span><span class="tok-num">2</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-str">"Trinity"</span><span class="tok-op">;</span>
+    my<span class="tok-op">.</span>data<span class="tok-op">[</span><span class="tok-num">3</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-str">"Loom"</span><span class="tok-op">;</span>
+    my<span class="tok-op">.</span>data<span class="tok-op">[</span><span class="tok-num">4</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-str">"Alvin and the Chipmunks: The Squeakquel"</span><span class="tok-op">;</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"--- a ---\n"</span><span class="tok-op">);</span>
+    <span class="tok-kw">for</span> my <span class="tok-op">{}</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"--- b ---\n"</span><span class="tok-op">);</span>
+    <span class="tok-kw">for</span> <span class="tok-op">&lt;</span> my <span class="tok-op">{}</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"--- c ---\n"</span><span class="tok-op">);</span>
+    <span class="tok-kw">for</span> <span class="tok-op">*</span> my <span class="tok-op">{}</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"--- d ---\n"</span><span class="tok-op">);</span>
+    <span class="tok-kw">for</span> <span class="tok-op">&lt;*</span> my <span class="tok-op">{}</span>
+<span class="tok-op">}</span>
+    
+<span class="tok-def">value_or_pointer</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// Until now, all our for_expansions have taken the first parameter, the type on which we are iterating,</span>
+    <span class="tok-com">// 'by value'. But the compiler actually looks for for_expansions by pointer, and auto-dereference </span>
+    <span class="tok-com">// makes it work by value if that is what your for_expansion takes. But you can also do things by pointer:</span>
+
+    <span class="tok-typedef">My_Array</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">(</span>N<span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">,</span> T<span class="tok-op">:</span> <span class="tok-kw">Type</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        data<span class="tok-op">:</span> <span class="tok-op">[</span>N<span class="tok-op">]</span> T<span class="tok-op">;</span>
+
+        bookkeeping_info<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">;</span>  <span class="tok-com">// This helps us iterate somehow.</span>
+    <span class="tok-op">}</span>
+
+    my<span class="tok-op">:</span> My_Array<span class="tok-op">(</span><span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-kw">u8</span><span class="tok-op">);</span>
+    my<span class="tok-op">.</span>data<span class="tok-op">[</span><span class="tok-num">0</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-num">74</span><span class="tok-op">;</span>
+    my<span class="tok-op">.</span>data<span class="tok-op">[</span><span class="tok-num">1</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-num">65</span><span class="tok-op">;</span>
+    my<span class="tok-op">.</span>data<span class="tok-op">[</span><span class="tok-num">2</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-num">73</span><span class="tok-op">;</span>
+
+    <span class="tok-def">for_expansion</span> <span class="tok-op">::</span> <span class="tok-op">(</span>a<span class="tok-op">:</span> <span class="tok-op">*</span>My_Array<span class="tok-op">,</span> body<span class="tok-op">:</span> Code<span class="tok-op">,</span> flags<span class="tok-op">:</span> For_Flags<span class="tok-op">)</span> <span class="tok-dir">#expand</span> <span class="tok-op">{</span>
+        <span class="tok-com">// You might think that we need a pointer to modify a, but because</span>
+        <span class="tok-com">// this is a macro, we could modify it without a pointer because it's just a local variable</span>
+        <span class="tok-com">// in the scope into which the macro expands. But putting a * before My_Array</span>
+        <span class="tok-com">// at least indicates that we intend to change it... it's more self-documenting.</span>
+
+        a<span class="tok-op">.</span>bookkeeping_info <span class="tok-op">=</span> <span class="tok-str">"Frobozz Magic Balloon Company"</span><span class="tok-op">;</span>
+        
+        <span class="tok-kw">for</span> `<span class="tok-kw">it</span><span class="tok-op">,</span> `<span class="tok-kw">it_index</span><span class="tok-op">:</span> a<span class="tok-op">.</span>data <span class="tok-op">{</span>  <span class="tok-com">// Backticking the iterators directly on a 'for' is a neat trick you can do.</span>
+            <span class="tok-dir">#insert</span> body<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"Before iteration, 'my' is: %\n"</span><span class="tok-op">,</span> my<span class="tok-op">);</span>
+
+    <span class="tok-kw">for</span> my print<span class="tok-op">(</span><span class="tok-str">"[%] %\n"</span><span class="tok-op">,</span> <span class="tok-kw">it_index</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"After  iteration, 'my' is: %\n"</span><span class="tok-op">,</span> my<span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">main</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"============ for_expansions() ============\n\n"</span><span class="tok-op">);</span>
+    
+    for_expansions<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"============ loop_control_replacements() ============\n\n"</span><span class="tok-op">);</span>
+    
+    loop_control_replacements<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"============ for_flags() ============\n\n"</span><span class="tok-op">);</span>
+    
+    for_flags<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"============ controlled_for_flags() ============\n\n"</span><span class="tok-op">);</span>
+    
+    controlled_for_flags<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"============ value_or_pointer() ============\n\n"</span><span class="tok-op">);</span>
+    
+    value_or_pointer<span class="tok-op">();</span>
+<span class="tok-op">}</span>
+
+<span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span>
+<span class="tok-dir">#import</span> <span class="tok-str">"Bit_Array"</span><span class="tok-op">;</span></code></pre></div></div>
+</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/730_for_expansions/730_for_expansions.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/700_stack_trace.html"><span class="pn-label">Previous</span>← Stack Trace</a></div><div><a class="next" href="../how-to/800_allocators.html"><span class="pn-label">Next</span>Allocators →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

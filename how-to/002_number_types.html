@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Number Types · Jai</title>
+<meta name="description" content="The basic numeric types are named after their sizes.">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a class="active" href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>Number Types</span></nav>
+<p class="kicker">Chapter 002</p>
+<h1 class="page-title">Number Types</h1>
+<p class="page-intro">The basic numeric types are named after their sizes.</p>
+<div class="chips"><span class="chip">002_number_types.jai</span><span class="chip">134 lines</span><a class="chip cat" href="../how-to/002_number_types/002_number_types.jai.html">Full source</a></div>
+<div class="literate">
+<div class="lit-code"><div class="lit-lines">lines 1–135</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span>
+
+<span class="tok-def">main</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// The basic numeric types are named after their sizes.</span>
+
+    <span class="tok-com">// There are types for unsigned integers, with names starting</span>
+    <span class="tok-com">// with the letter 'u' followed by the number of bits:</span>
+    <span class="tok-com">// u8, u16, u32, u64.</span>
+
+    a<span class="tok-op">:</span> <span class="tok-kw">u8</span>  <span class="tok-op">=</span> <span class="tok-num">10</span><span class="tok-op">;</span>
+    b<span class="tok-op">:</span> <span class="tok-kw">u16</span> <span class="tok-op">=</span> <span class="tok-num">50</span><span class="tok-op">;</span>
+    c<span class="tok-op">:</span> <span class="tok-kw">u32</span> <span class="tok-op">=</span> <span class="tok-num">0x78f</span><span class="tok-op">;</span>  <span class="tok-com">// You can write numbers in hexadecimal by starting with 0x.</span>
+    d<span class="tok-op">:</span> <span class="tok-kw">u64</span> <span class="tok-op">=</span> <span class="tok-num">0xfade_deaf_cafe_babe</span><span class="tok-op">;</span>  <span class="tok-com">// You can put underscores into numeric constants for readability.</span>
+
+    <span class="tok-com">// There are corresponding types for signed integers:</span>
+
+    e<span class="tok-op">:</span> <span class="tok-kw">s8</span>  <span class="tok-op">=</span> <span class="tok-op">-</span><span class="tok-num">7</span><span class="tok-op">;</span>
+    f<span class="tok-op">:</span> <span class="tok-kw">s16</span> <span class="tok-op">=</span> <span class="tok-num">0b101101101</span><span class="tok-op">;</span>    <span class="tok-com">// You can write numbers in binary by starting with 0b.</span>
+    g<span class="tok-op">:</span> <span class="tok-kw">s32</span> <span class="tok-op">=</span> <span class="tok-op">-</span><span class="tok-num">5_069_105</span><span class="tok-op">;</span>
+    h<span class="tok-op">:</span> <span class="tok-kw">s64</span> <span class="tok-op">=</span> <span class="tok-num">987654321</span><span class="tok-op">;</span>
+
+    <span class="tok-com">// If you try to assign one of these values to a constant that is too big,</span>
+    <span class="tok-com">// the compiler will give you an error at compile time.</span>
+
+    <span class="tok-com">// Compile-time errors are gifts! They mean you don't have to debug</span>
+    <span class="tok-com">// running code in order to find the problem. We like compile-time errors.</span>
+
+    <span class="tok-com">// i: s16 = 80000;  // This number won't fit into 16 bits. Try uncommenting this line and see.</span>
+    <span class="tok-com">// j: u32 = -1;     // -1 is signed, so it is out of range of what a u32 can store. Try uncommenting and see.</span>
+
+    
+    <span class="tok-com">// Any integer numeric constant is s64 by default, so that's the type you get</span>
+    <span class="tok-com">// if you let the compiler infer a type automatically:</span>
+
+    k <span class="tok-op">:=</span> <span class="tok-num">7</span><span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"k is %; type_of(k) is %.\n"</span><span class="tok-op">,</span> k<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>k<span class="tok-op">));</span>
+
+    <span class="tok-com">// But these numeric constants will automatically convert to other types</span>
+    <span class="tok-com">// if they fit (which is why the above assignments of a, b, c, etc work!)</span>
+    <span class="tok-com">// So in this language, you don't need to suffix numeric constants </span>
+    <span class="tok-com">// in order to make the typechecking work.</span>
+
+    <span class="tok-com">// It's important to understand that numeric constants are special, in that</span>
+    <span class="tok-com">// they automatically cast to various types very easily. But general variables</span>
+    <span class="tok-com">// do not behave like this. In this language, unlike C or C++, numeric variables</span>
+    <span class="tok-com">// will only implicitly cast to each other, for example when assigning one value</span>
+    <span class="tok-com">// to another value, if the target of the assignment is big enough to hold the</span>
+    <span class="tok-com">// entire range of the source variable. For example:</span>
+
+    b <span class="tok-op">=</span> a<span class="tok-op">;</span>  <span class="tok-com">// This is okay, since u16 is bigger than u8.</span>
+    <span class="tok-com">// a = b;  // This produces an error if you uncomment it. Try it!</span>
+
+    h <span class="tok-op">=</span> c<span class="tok-op">;</span>  <span class="tok-com">// This is okay, because s64 contains all of u32.</span>
+
+    <span class="tok-com">// d = e;  // This produces an error. Even though d is much bigger than e, it can't hold negative numbers!</span>
+    <span class="tok-com">// d = f;  // This also produces an error. Though f happens to hold a positive number, the type of f is something that can hold negative numbers, and that's what determines the validity of the operation.</span>
+
+    <span class="tok-com">// If you want to squeeze a bigger type into a smaller type, you</span>
+    <span class="tok-com">// can use an explicit cast.</span>
+
+    a <span class="tok-op">=</span> <span class="tok-kw">cast</span><span class="tok-op">(</span><span class="tok-kw">u8</span><span class="tok-op">)</span> b<span class="tok-op">;</span>  <span class="tok-com">// Though b is bigger, we cast it down to u8!</span>
+
+    <span class="tok-com">// To help catch mistakes, cast operations check the range of the value</span>
+    <span class="tok-com">// they are casting; if information is lost, that's an error (but it's a runtime</span>
+    <span class="tok-com">// error, so, not as convenient as a compile-time error).</span>
+
+    <span class="tok-com">// a = cast(u8) c;  // This will report an error at runtime if uncommented. Try it!</span>
+
+    <span class="tok-com">// If you know you want to discard information, intentionally, you can turn off</span>
+    <span class="tok-com">// the check with a ,no_check modifier:</span>
+
+    a <span class="tok-op">=</span> <span class="tok-kw">cast</span><span class="tok-op">,</span>no_check<span class="tok-op">(</span><span class="tok-kw">u8</span><span class="tok-op">)</span> c<span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"c is %; after casting this to u8, a is now %.\n"</span><span class="tok-op">,</span> c<span class="tok-op">,</span> a<span class="tok-op">);</span>
+
+    <span class="tok-com">// Cast bounds checks can be turned off at compile time,</span>
+    <span class="tok-com">// for builds that you want to run at maximum speed.</span>
+
+
+    <span class="tok-com">// There's one more name of an integer type, 'int', which is just an alias for s64.</span>
+    <span class="tok-com">// Why have another name for it?  It's to signal intent.  If you want an integer variable</span>
+    <span class="tok-com">// but don't want to think precisely about how big it needs to be, just use int.</span>
+    <span class="tok-com">// Then someone who reads the code will know, for example, that it may not necessarily</span>
+    <span class="tok-com">// be true that this value needs to be 64 bits for any good reason. Whereas if you</span>
+    <span class="tok-com">// just write s64 everywhere, people won't know which ones are 64-bit for</span>
+    <span class="tok-com">// functionally necessary reasons, and which are just that way arbitrarily.</span>
+
+    my_int<span class="tok-op">:</span> <span class="tok-kw">int</span> <span class="tok-op">=</span> <span class="tok-num">7</span><span class="tok-op">;</span>
+
+    int_matching <span class="tok-op">:=</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>my_int<span class="tok-op">)</span> <span class="tok-op">==</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>h<span class="tok-op">);</span>   <span class="tok-com">// You can compare types! We'll talk about this later.</span>
+    print<span class="tok-op">(</span><span class="tok-str">"int_matching: %\n"</span><span class="tok-op">,</span> int_matching<span class="tok-op">);</span>
+
+
+    
+    <span class="tok-com">// There are two floating-point types, float32 and float64.</span>
+
+    l<span class="tok-op">:</span> <span class="tok-kw">float32</span> <span class="tok-op">=</span> <span class="tok-num">123.005</span><span class="tok-op">;</span>
+    m<span class="tok-op">:</span> <span class="tok-kw">float64</span> <span class="tok-op">=</span> <span class="tok-num">500.321</span><span class="tok-op">;</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"l is of type %, % bytes large.\n"</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>l<span class="tok-op">),</span> <span class="tok-kw">size_of</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>l<span class="tok-op">)));</span>
+    print<span class="tok-op">(</span><span class="tok-str">"m is of type %, % bytes large.\n"</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>m<span class="tok-op">),</span> <span class="tok-kw">size_of</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>m<span class="tok-op">)));</span>
+
+
+    <span class="tok-com">// Any floating-point numeric constant is float32 by default, if it does not demand</span>
+    <span class="tok-com">// too much precision to fit into a 32-bit IEEE-754 floating-point number. If it needs more,</span>
+    <span class="tok-com">// it's float64.</span>
+
+    n <span class="tok-op">:=</span> <span class="tok-num">1.111</span><span class="tok-op">;</span>
+    o <span class="tok-op">:=</span> <span class="tok-num">1.11111111111111111</span><span class="tok-op">;</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"n is %, of type %.\n"</span><span class="tok-op">,</span> n<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>n<span class="tok-op">));</span>
+    print<span class="tok-op">(</span><span class="tok-str">"o is %, of type %.\n"</span><span class="tok-op">,</span> o<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>o<span class="tok-op">));</span>  <span class="tok-com">// Right now we don't print all the trailing digits of o, though.</span>
+
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>  <span class="tok-com">// This prints a newline, to format our output more nicely.</span>
+    
+    
+    <span class="tok-com">// You can use the 0h prefix to specify floats in hex, in IEEE-754 format.</span>
+    <span class="tok-com">// This lets us straightforwardly specify weird values if we want to.</span>
+    
+    nan32   <span class="tok-op">:=</span> <span class="tok-num">0h7fbf_ffff</span><span class="tok-op">;</span>             <span class="tok-com">// This is a NaN.</span>
+    weird64 <span class="tok-op">:=</span> <span class="tok-num">0h8000_0000_0000_0000</span><span class="tok-op">;</span>   <span class="tok-com">// Negative zero, 64-bit version.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"nan32 is: %\n"</span><span class="tok-op">,</span>   nan32<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"weird64 is: %\n"</span><span class="tok-op">,</span> weird64<span class="tok-op">);</span>
+
+
+    <span class="tok-com">// The type 'float' is an alias for float32.</span>
+
+    x<span class="tok-op">:</span> <span class="tok-kw">float32</span> <span class="tok-op">=</span> <span class="tok-num">111.0</span><span class="tok-op">;</span>
+    y<span class="tok-op">:</span> <span class="tok-kw">float</span>   <span class="tok-op">=</span> x<span class="tok-op">;</span>
+
+    float_matching <span class="tok-op">:=</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>x<span class="tok-op">)</span> <span class="tok-op">==</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>y<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"float_matching: %\n"</span><span class="tok-op">,</span> float_matching<span class="tok-op">);</span>     <span class="tok-com">// y and x are the same type.</span>
+<span class="tok-op">}</span>    </code></pre></div></div>
+</div>
+<div class="callout">This chapter is primarily source code. Use the full-source link above to read it with line numbers.</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/002_number_types/002_number_types.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/001_first.html"><span class="pn-label">Previous</span>← Your First Program</a></div><div><a class="next" href="../how-to/003_booleans.html"><span class="pn-label">Next</span>Booleans →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

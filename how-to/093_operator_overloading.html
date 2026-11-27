@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Operator Overloading · Jai</title>
+<meta name="description" content="In general the design of this language is not oriented around syntactic conveniences, because these so often seem to be dead ends or red herrings; it&#x27;s easy to think of small syntactic conveniences,…">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a class="active" href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>Operator Overloading</span></nav>
+<p class="kicker">Chapter 093</p>
+<h1 class="page-title">Operator Overloading</h1>
+<p class="page-intro">In general the design of this language is not oriented around syntactic conveniences, because these so often seem to be dead ends or red herrings; it's easy to think of small syntactic conveniences, easy to design a language around them, but then one finds these conveniences don't reach very far in terms of allowing programmers to really do anything they couldn't have before; instead they just sit there on the surface, occupying a significant amount of the design space of the language, that could have directed toward something deeper. There's a big exception, though: what is sometimes called 'operator overloading', that is, …</p>
+<div class="chips"><span class="chip">093_operator_overloading.jai</span><span class="chip">403 lines</span><a class="chip cat" href="../how-to/093_operator_overloading/093_operator_overloading.jai.html">Full source</a></div>
+<div class="literate">
+<div class="lit-prose"><p>This is "merely" a syntactic convenience, because you could always just use functions instead</p>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code>of operators<span class="tok-op">;</span> instead of saying 
+
+    a <span class="tok-op">+</span> b
+
+you can say
+
+    add<span class="tok-op">(</span>a<span class="tok-op">,</span> b<span class="tok-op">)</span>
+
+and <span class="tok-kw">it</span>'s just the same thing<span class="tok-op">.</span> <span class="tok-op">(</span>Languages descended from Lisp follow <span class="tok-kw">this</span> model<span class="tok-op">,</span> although many
+of them let you use the <span class="tok-kw">operator</span> as the name of the function<span class="tok-op">).</span> 
+
+Once upon a time<span class="tok-op">,</span> I was programming games in C<span class="tok-op">++</span> and became dismayed by its complexity<span class="tok-op">,</span> and tried finding
+the simplest subset I could<span class="tok-op">;</span> among other attempts<span class="tok-op">,</span> I eliminated use of overloaded operators and switched 
+to functions instead<span class="tok-op">.</span> I know many friends who did <span class="tok-kw">this</span> same experiment<span class="tok-op">.</span> As far as I know<span class="tok-op">,</span> all of us <span class="tok-op">(</span>except
+perhaps one person<span class="tok-op">)</span> came to the same conclusion<span class="tok-op">,</span> which is that we just do a lot of math
+in games and simulations<span class="tok-op">,</span> and the added understandability of the mathematical notation does
+indeed provide a worthwhile benefit<span class="tok-op">.</span> For example<span class="tok-op">,</span> instead of<span class="tok-op">:</span>
+
+    x <span class="tok-op">:=</span> a <span class="tok-op">*</span> b <span class="tok-op">+</span> c <span class="tok-op">*</span> d <span class="tok-op">+</span> e<span class="tok-op">;</span>
+
+you would write<span class="tok-op">:</span>
+
+    x <span class="tok-op">:=</span> add<span class="tok-op">(</span>add<span class="tok-op">(</span>mul<span class="tok-op">(</span>a<span class="tok-op">,</span> b<span class="tok-op">),</span> mul<span class="tok-op">(</span>c<span class="tok-op">,</span> d<span class="tok-op">)),</span> e<span class="tok-op">);</span>
+
+which is just not very nice and most of us find that <span class="tok-kw">it</span> impedes understandability and is just
+more annoying to write<span class="tok-op">.</span>
+This gets a bit nicer <span class="tok-kw">if</span> you make versions of your operators that have more than <span class="tok-num">2</span> arguments<span class="tok-op">:</span>
+
+    x <span class="tok-op">:=</span> add<span class="tok-op">(</span>mul<span class="tok-op">(</span>a<span class="tok-op">,</span> b<span class="tok-op">),</span> mul<span class="tok-op">(</span>c<span class="tok-op">,</span> d<span class="tok-op">),</span> e<span class="tok-op">);</span>
+
+But<span class="tok-op">,</span> still<span class="tok-op">.</span> The operators really are nicer enough to make a long<span class="tok-op">-</span>term difference in
+quality of life<span class="tok-op">.</span> Thus we support them here<span class="tok-op">.</span></code></pre></div></div>
+<div class="lit-code"><div class="lit-lines">lines 52–404</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">intro</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// Operator overloading in this language is designed *not* to be something that you use all</span>
+    <span class="tok-com">// the time for all kinds of data types. When C++ first introduced operator overloading, there</span>
+    <span class="tok-com">// followed many years in which C++ programmers over-used them; you'd see programs using</span>
+    <span class="tok-com">// all kinds of weird operators and you might have no idea what those operators were supposed to be doing</span>
+    <span class="tok-com">// (since function names at least can be descriptive, but if someone uses a ^ operator but it</span>
+    <span class="tok-com">// doesn't mean xor (as it usually didn't), now you have to take some time to go try to figure</span>
+    <span class="tok-com">// out what that operator means, and this may be pretty difficult if there weren't good comments.</span>
+    <span class="tok-com">// Even if there were good comments, now this is one more thing you have to remember... for what benefit?</span>
+    <span class="tok-com">// It always seemed the benefit was pretty small, or nonexistent.)</span>
+
+    <span class="tok-com">// There's also the issue of the type system. It's important for the type system of a language</span>
+    <span class="tok-com">// to remain as simple as possible (while providing good functionality), since programmers need</span>
+    <span class="tok-com">// to understand that type system if they want to understand programs. C++ introduced 'references'</span>
+    <span class="tok-com">// to handle operators, and these 'references' just kept increasing in complexity over time.</span>
+    <span class="tok-com">// Worse, they can't even really help implement your operator in many cases (see the discussion about Bit_Array</span>
+    <span class="tok-com">// in how_to/094), so you have to do other stuff anyway. </span>
+
+    <span class="tok-com">// We think of references as being extremely expensive design-wise and in terms of taking up</span>
+    <span class="tok-com">// space in the programmer's head, and they don't even solve everything they were meant to solve.</span>
+    <span class="tok-com">// So, we wanted to do operator overloads without introducing references. Fortunately, references</span>
+    <span class="tok-com">// are really just pointers, so this isn't too hard.</span>
+
+    
+    <span class="tok-com">// To declare an overloaded operator, first you need to declare the type that the operator is</span>
+    <span class="tok-com">// meant to manipulate:</span>
+
+    <span class="tok-typedef">Complex</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>  <span class="tok-com">// A "complex number" like you might have learned in school.</span>
+        a<span class="tok-op">,</span> b<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// Now you can make functions that define the operators on Complex. You use the keyword 'operator'</span>
+    <span class="tok-com">// to do this:</span>
+
+    <span class="tok-kw">operator</span> <span class="tok-op">+</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> Complex<span class="tok-op">,</span> y<span class="tok-op">:</span> Complex<span class="tok-op">)</span> <span class="tok-op">-&gt;</span> Complex <span class="tok-op">{</span>
+        r<span class="tok-op">:</span> Complex <span class="tok-op">=</span> <span class="tok-op">---;</span>
+        r<span class="tok-op">.</span>a <span class="tok-op">=</span> x<span class="tok-op">.</span>a <span class="tok-op">+</span> y<span class="tok-op">.</span>a<span class="tok-op">;</span>
+        r<span class="tok-op">.</span>b <span class="tok-op">=</span> x<span class="tok-op">.</span>b <span class="tok-op">+</span> y<span class="tok-op">.</span>b<span class="tok-op">;</span>
+
+        <span class="tok-kw">return</span> r<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-kw">operator</span> <span class="tok-op">*</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> Complex<span class="tok-op">,</span> y<span class="tok-op">:</span> Complex<span class="tok-op">)</span> <span class="tok-op">-&gt;</span> Complex <span class="tok-op">{</span>
+        r<span class="tok-op">:</span> Complex <span class="tok-op">=</span> <span class="tok-op">---;</span>
+        r<span class="tok-op">.</span>a <span class="tok-op">=</span> x<span class="tok-op">.</span>a<span class="tok-op">*</span>y<span class="tok-op">.</span>a <span class="tok-op">-</span> x<span class="tok-op">.</span>b<span class="tok-op">*</span>y<span class="tok-op">.</span>b<span class="tok-op">;</span>
+        r<span class="tok-op">.</span>b <span class="tok-op">=</span> x<span class="tok-op">.</span>a<span class="tok-op">*</span>y<span class="tok-op">.</span>b <span class="tok-op">+</span> y<span class="tok-op">.</span>a<span class="tok-op">*</span>x<span class="tok-op">.</span>b<span class="tok-op">;</span>
+
+        <span class="tok-kw">return</span> r<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    a <span class="tok-op">:=</span> Complex<span class="tok-op">.{</span><span class="tok-num">1</span><span class="tok-op">,</span><span class="tok-num">1</span><span class="tok-op">};</span>
+    b <span class="tok-op">:=</span> Complex<span class="tok-op">.{</span><span class="tok-num">2</span><span class="tok-op">,-</span><span class="tok-num">2</span><span class="tok-op">};</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"a + b is: %\n"</span><span class="tok-op">,</span> a <span class="tok-op">+</span> b<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"a * b is: %\n"</span><span class="tok-op">,</span> a <span class="tok-op">*</span> b<span class="tok-op">);</span>
+
+
+    <span class="tok-com">// Defining these operators will also allow their assignment forms,</span>
+    <span class="tok-com">// += and *=, to work:</span>
+
+    a <span class="tok-op">*=</span> b<span class="tok-op">;</span>
+    a <span class="tok-op">+=</span> b<span class="tok-op">;</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"a is: %\n"</span><span class="tok-op">,</span> a<span class="tok-op">);</span>
+
+    <span class="tok-com">// The compiler does this essentially by turning the a *= b into a = a*b, then using</span>
+    <span class="tok-com">// the operator call for the a*b part.</span>
+    
+    <span class="tok-op">{</span>
+        <span class="tok-com">// However, sometimes you may wish to define your own assignment operator, like *= or +=,</span>
+        <span class="tok-com">// for efficiency purposes; rather than performing a multiply, then copying the result back,</span>
+        <span class="tok-com">// maybe you just want to write the result directly. (For large data structures this can make</span>
+        <span class="tok-com">// a big difference; you can hope the compiler optimizes it anyway, but in complex programs</span>
+        <span class="tok-com">// there always seem to be many places these kinds of analyses break down and the optimizations</span>
+        <span class="tok-com">// fail. Or, there might be shortcuts that you know you can take, that the compiler would not</span>
+        <span class="tok-com">// know about.)</span>
+
+        <span class="tok-com">// Here we define an operator +=. To prove we are calling it, we will sneak a location</span>
+        <span class="tok-com">// parameter and print where it's being called from (you can treat this as magical for now;</span>
+        <span class="tok-com">// it'll be explained later):</span>
+
+        <span class="tok-kw">operator</span> <span class="tok-op">+=</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-op">*</span>Complex<span class="tok-op">,</span> y<span class="tok-op">:</span> Complex<span class="tok-op">,</span> loc <span class="tok-op">:=</span> <span class="tok-dir">#caller_location</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+            print<span class="tok-op">(</span><span class="tok-str">"Using operator += from line %.\n"</span><span class="tok-op">,</span> loc<span class="tok-op">.</span>line_number<span class="tok-op">);</span>
+            x<span class="tok-op">.</span>a <span class="tok-op">+=</span> y<span class="tok-op">.</span>a<span class="tok-op">;</span>
+            x<span class="tok-op">.</span>b <span class="tok-op">+=</span> y<span class="tok-op">.</span>b<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+
+        <span class="tok-com">// Note that the assignment operator takes a pointer as its first argument, because its purpose</span>
+        <span class="tok-com">// is to modify that value (which it cannot do if the argument is not a pointer).</span>
+
+        c<span class="tok-op">:</span> Complex<span class="tok-op">;</span>
+        c <span class="tok-op">+=</span> a<span class="tok-op">;</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"c is %\n"</span><span class="tok-op">,</span> c<span class="tok-op">);</span>
+
+        <span class="tok-com">// When you use an assignment operator like +=, the compiler looks for a specifically-declared</span>
+        <span class="tok-com">// += operator first; if that does not exist, it falls back and looks for +.</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// Operator searches are just like any procedure name lookup; they follow the lexical scoping</span>
+    <span class="tok-com">// rules. Since we defined that += in a nested scope that is closed, so we can no longer see it from here,</span>
+    <span class="tok-com">// now if we do a += we will get the old one. You can tell because it won't print a message:</span>
+
+    b <span class="tok-op">+=</span> a<span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"b is %\n"</span><span class="tok-op">,</span> b<span class="tok-op">);</span>
+
+    <span class="tok-com">// Unlike C++ or other 'object-oriented' languages, operators are not defined on the data structures</span>
+    <span class="tok-com">// themselves. On the plus side, this means you have the ability to define an operator that the</span>
+    <span class="tok-com">// author of the data structure did not define, and it works fine and has equal authority with</span>
+    <span class="tok-com">// anything else. On the minus side, this means the code attempting to use the operator needs to be able</span>
+    <span class="tok-com">// to see the operator declaration lexically, and this may sometimes not be the case (for example if you're</span>
+    <span class="tok-com">// using a data structure library that wants to use operators on the arguments). Right now in modules</span>
+    <span class="tok-com">// like Hash_Table, we just let you pass the functions in as parameters of the table, rather than having</span>
+    <span class="tok-com">// the table assume it can look them up; but, longer-term we may be looking for some tweak that </span>
+    <span class="tok-com">// helps make operator lookup nicer.</span>
+
+
+    <span class="tok-com">// To overload operators, you need to use a 'struct' type as one of the arguments. You can't redefine</span>
+    <span class="tok-com">// operators that act solely on strings, or numbers, etc. We impose this restriction in order</span>
+    <span class="tok-com">// to help keep things sane.</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">comparison</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// Another operator you may wish to overload is == ...</span>
+ 
+    <span class="tok-typedef">Complex</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>  <span class="tok-com">// A "complex number" like you might have learned in school.</span>
+        a<span class="tok-op">,</span> b<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-kw">operator</span> <span class="tok-op">==</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> Complex<span class="tok-op">,</span> y<span class="tok-op">:</span> Complex<span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">bool</span> <span class="tok-op">{</span>
+        <span class="tok-kw">return</span> <span class="tok-op">(</span>x<span class="tok-op">.</span>a <span class="tok-op">==</span> y<span class="tok-op">.</span>a<span class="tok-op">)</span> <span class="tok-op">&amp;&amp;</span> <span class="tok-op">(</span>x<span class="tok-op">.</span>b <span class="tok-op">==</span> y<span class="tok-op">.</span>b<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    a <span class="tok-op">:=</span> Complex<span class="tok-op">.{</span><span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">1</span><span class="tok-op">};</span>
+    b <span class="tok-op">:=</span> Complex<span class="tok-op">.{</span><span class="tok-num">2</span><span class="tok-op">,</span> <span class="tok-op">-</span><span class="tok-num">2</span><span class="tok-op">};</span>
+
+    <span class="tok-com">// Redefining this just so we can see it...!</span>
+    <span class="tok-kw">operator</span> <span class="tok-op">+</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> Complex<span class="tok-op">,</span> y<span class="tok-op">:</span> Complex<span class="tok-op">)</span> <span class="tok-op">-&gt;</span> Complex <span class="tok-op">{</span>
+        r<span class="tok-op">:</span> Complex <span class="tok-op">=</span> <span class="tok-op">---;</span>
+        r<span class="tok-op">.</span>a <span class="tok-op">=</span> x<span class="tok-op">.</span>a <span class="tok-op">+</span> y<span class="tok-op">.</span>a<span class="tok-op">;</span>
+        r<span class="tok-op">.</span>b <span class="tok-op">=</span> x<span class="tok-op">.</span>b <span class="tok-op">+</span> y<span class="tok-op">.</span>b<span class="tok-op">;</span>
+
+        <span class="tok-kw">return</span> r<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    
+    c <span class="tok-op">:=</span> a <span class="tok-op">+</span> b<span class="tok-op">;</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"c is %\n"</span><span class="tok-op">,</span> c<span class="tok-op">);</span>
+
+    d <span class="tok-op">:=</span> Complex<span class="tok-op">.{</span><span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-op">-</span><span class="tok-num">1</span><span class="tok-op">};</span>
+    e <span class="tok-op">:=</span> Complex<span class="tok-op">.{</span><span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">};</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"c == d: %\n"</span><span class="tok-op">,</span> c <span class="tok-op">==</span> d<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"c == e: %\n"</span><span class="tok-op">,</span> c <span class="tok-op">==</span> e<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"c == .{3, -1}: %\n"</span><span class="tok-op">,</span> c <span class="tok-op">==</span> <span class="tok-op">.{</span><span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-op">-</span><span class="tok-num">1</span><span class="tok-op">});</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+    <span class="tok-com">// Once you have defined ==, you can use operator !=; the compiler will look for == and negate the result:</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"c != d: %\n"</span><span class="tok-op">,</span> c <span class="tok-op">!=</span> d<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"c != e: %\n"</span><span class="tok-op">,</span> c <span class="tok-op">!=</span> e<span class="tok-op">);</span>
+
+    <span class="tok-op">{</span>
+        <span class="tok-com">// However, if you want to explicitly define !=, you can;</span>
+        <span class="tok-com">// as with += and +, the compiler will use != if it finds it, otherwise it'll use ==.</span>
+
+        <span class="tok-kw">operator</span> <span class="tok-op">!=</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> Complex<span class="tok-op">,</span> y<span class="tok-op">:</span> Complex<span class="tok-op">,</span> loc <span class="tok-op">:=</span> <span class="tok-dir">#caller_location</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">bool</span> <span class="tok-op">{</span>
+            print<span class="tok-op">(</span><span class="tok-str">"Using operator != from line %.\n"</span><span class="tok-op">,</span> loc<span class="tok-op">.</span>line_number<span class="tok-op">);</span>
+            <span class="tok-kw">return</span> <span class="tok-op">(</span>x<span class="tok-op">.</span>a <span class="tok-op">!=</span> y<span class="tok-op">.</span>a<span class="tok-op">)</span> <span class="tok-op">||</span> <span class="tok-op">(</span>x<span class="tok-op">.</span>b <span class="tok-op">!=</span> y<span class="tok-op">.</span>b<span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"c != d: %\n"</span><span class="tok-op">,</span> c <span class="tok-op">!=</span> d<span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"c != e: %\n"</span><span class="tok-op">,</span> c <span class="tok-op">!=</span> e<span class="tok-op">);</span>
+        
+        <span class="tok-com">// You probably will almost never want to explicitly define !=; for code simplicity reasons,</span>
+        <span class="tok-com">// it is better to just leave it out. There might be some strange cases in which it's faster,</span>
+        <span class="tok-com">// though, which is why we support this.</span>
+        
+        <span class="tok-com">// Note that this does not work the other way around; if you use == and it does not exist, the compiler</span>
+        <span class="tok-com">// will not search for !=. The searching only goes in one direction, from the more complex operator to the</span>
+        <span class="tok-com">// simpler one.</span>
+    <span class="tok-op">}</span>    
+<span class="tok-op">}</span>
+
+<span class="tok-def">disallowed</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// We completely disallow user-level definitions of operator '=' or '.'</span>
+    <span class="tok-com">// If you try to declare these, it's an error.</span>
+
+    <span class="tok-com">// Some people may wish to overload '=', especially if they come from a C++ sensibility where</span>
+    <span class="tok-com">// 'classes' are big and define everything done to them. But that's not how this language is intended</span>
+    <span class="tok-com">// to be used; instead, data is data, and any function you write to operate on that data is supposed</span>
+    <span class="tok-com">// to have equivalent authority as anything pre-written by anyone else.</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// So here, we prevent you from overloading '=' and '.' because these operations are very fundamental,</span>
+    <span class="tok-com">// and overloads of them in C++-style languages tend to hide surprisingly expensive operations.</span>
+    <span class="tok-com">// When reading and writing programs,</span>
+    <span class="tok-com">// we find a great deal of security in knowing that '=' is a relatively straightforward thing</span>
+    <span class="tok-com">// defined by the compiler. If you want to make something that is like assignment but does</span>
+    <span class="tok-com">// something more complex, just make that be a regular function.</span>
+
+    <span class="tok-com">// Try uncommenting these if you want to see them fail to compile.</span>
+<span class="tok-com">/*</span>
+<span class="tok-com">    operator = :: (a: *Thing, b: Thing) {</span>
+<span class="tok-com">        // This will not compile!</span>
+<span class="tok-com">    }</span>
+<span class="tok-com">*/</span>
+
+<span class="tok-com">/*</span>
+<span class="tok-com">    operator . :: (a: *Thing, b: Code) {</span>
+<span class="tok-com">        // This will not compile!</span>
+<span class="tok-com">    }</span>
+<span class="tok-com">*/</span>
+
+    <span class="tok-typedef">Thing</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        name<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">symmetric</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// So far our operators have taken the same type as both arguments.</span>
+    <span class="tok-com">// But often this is not true, for example:</span>
+    <span class="tok-com">//</span>
+
+    <span class="tok-typedef">Vector2</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        x<span class="tok-op">,</span> y<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-kw">operator</span> <span class="tok-op">*</span> <span class="tok-op">::</span> <span class="tok-op">(</span>v<span class="tok-op">:</span> Vector2<span class="tok-op">,</span> scale<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> Vector2 <span class="tok-dir">#symmetric</span> <span class="tok-op">{</span>
+        r<span class="tok-op">:</span> Vector2 <span class="tok-op">=</span> <span class="tok-op">---;</span>
+        r<span class="tok-op">.</span>x <span class="tok-op">=</span> v<span class="tok-op">.</span>x<span class="tok-op">*</span>scale<span class="tok-op">;</span>
+        r<span class="tok-op">.</span>y <span class="tok-op">=</span> v<span class="tok-op">.</span>y<span class="tok-op">*</span>scale<span class="tok-op">;</span>
+
+        <span class="tok-kw">return</span> r<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    v <span class="tok-op">:=</span> Vector2<span class="tok-op">.{</span><span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-op">-</span><span class="tok-num">1</span><span class="tok-op">};</span>
+    scale <span class="tok-op">:=</span> <span class="tok-num">3.0</span><span class="tok-op">;</span>
+    
+    a <span class="tok-op">:=</span> v<span class="tok-op">*</span>scale<span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"a is: %\n"</span><span class="tok-op">,</span> a<span class="tok-op">);</span>
+
+    <span class="tok-com">// The #symmetric directive, above, says that it is also fine to call operator *</span>
+    <span class="tok-com">// with the arguments reversed, and the same implementation applies.</span>
+    <span class="tok-com">// This helps cut down on the amount of code that would otherwise be required</span>
+    <span class="tok-com">// in a language like C++, which is good since this kind of symmetry is common.</span>
+    
+    <span class="tok-com">// #symmetric is only meaningful for procedures with two arguments.</span>
+    <span class="tok-com">// (As a result we cannot do our #caller_location trick there!)</span>
+    
+    <span class="tok-com">// Here we call with the arguments reversed:</span>
+    
+    b <span class="tok-op">:=</span> scale<span class="tok-op">*</span>v<span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"b is: %\n"</span><span class="tok-op">,</span> b<span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-def">do_not_overdo_it_by_filling_out_all_argument_possibilities</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// As we mentioned earlier, there's a history in languages like this of people going bananas</span>
+    <span class="tok-com">// and doing way too much stuff with operators, resulting in grief. We discussed the problem</span>
+    <span class="tok-com">// of defining operators that have weird inscrutable meanings; but there's another problem,</span>
+    <span class="tok-com">// which is the urge to fill out the space of parameters handled by an operator, to the</span>
+    <span class="tok-com">// point of defeating static typechecking, causing errors to take much longer to find.</span>
+
+    <span class="tok-com">// As an illustration, let's define a Matrix2 and Vector2:</span>
+
+    <span class="tok-typedef">Matrix2</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        k00<span class="tok-op">,</span> k01<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+        k10<span class="tok-op">,</span> k11<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    
+    <span class="tok-typedef">Vector2</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        x<span class="tok-op">,</span> y<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-kw">operator</span> <span class="tok-op">*</span> <span class="tok-op">::</span> <span class="tok-op">(</span><span class="tok-kw">using</span> m<span class="tok-op">:</span> Matrix2<span class="tok-op">,</span> <span class="tok-kw">using</span> v<span class="tok-op">:</span> Vector2<span class="tok-op">)</span> <span class="tok-op">-&gt;</span> Vector2 <span class="tok-op">{</span>
+        r<span class="tok-op">:</span> Vector2 <span class="tok-op">=</span> <span class="tok-op">---;</span>
+        r<span class="tok-op">.</span>x <span class="tok-op">=</span> k00<span class="tok-op">*</span>x<span class="tok-op">+</span>k01<span class="tok-op">*</span>y<span class="tok-op">;</span>
+        r<span class="tok-op">.</span>y <span class="tok-op">=</span> k10<span class="tok-op">*</span>x<span class="tok-op">+</span>k11<span class="tok-op">*</span>y<span class="tok-op">;</span>
+
+        <span class="tok-kw">return</span> r<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    M <span class="tok-op">:=</span> Matrix2<span class="tok-op">.{</span><span class="tok-num">2</span><span class="tok-op">,</span> <span class="tok-num">0</span><span class="tok-op">,</span> <span class="tok-num">0</span><span class="tok-op">,</span> <span class="tok-op">-</span><span class="tok-num">2</span><span class="tok-op">};</span>
+    v <span class="tok-op">:=</span> Vector2<span class="tok-op">.{</span><span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">1</span><span class="tok-op">};</span>
+
+    r <span class="tok-op">:=</span> M<span class="tok-op">*</span>v<span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"r is %\n"</span><span class="tok-op">,</span> r<span class="tok-op">);</span>
+
+    <span class="tok-com">// This is all fine so far. And one may fill out all the operations that make sense</span>
+    <span class="tok-com">// between matrices and vectors: Matrix2+Matrix2, Matrix2*Matrix2, Vector2*Matrix2</span>
+    <span class="tok-com">// (which, for those not familiar with linear algebra, is different from Matrix2*Vector2,</span>
+    <span class="tok-com">// so you can't use #symmetric there!)</span>
+
+    <span class="tok-com">// But sometimes, in a fit of zealotry, one comes to a point and says, "Hey, we have not</span>
+    <span class="tok-com">// defined Matrix2+Vector2, and in some vision of ideal program completeness we would;</span>
+    <span class="tok-com">// what implementation would make sense there? Oh, we could just, like, add the vector</span>
+    <span class="tok-com">// to every row; and then Vector2+Matrix2 could add to every column, and that would</span>
+    <span class="tok-com">// kind of make sense..."</span>
+
+    <span class="tok-kw">operator</span> <span class="tok-op">+</span> <span class="tok-op">::</span> <span class="tok-op">(</span><span class="tok-kw">using</span> m<span class="tok-op">:</span> Matrix2<span class="tok-op">,</span> <span class="tok-kw">using</span> v<span class="tok-op">:</span> Vector2<span class="tok-op">)</span> <span class="tok-op">-&gt;</span> Matrix2 <span class="tok-op">{</span>
+        r<span class="tok-op">:</span> Matrix2 <span class="tok-op">=</span> <span class="tok-op">---;</span>
+        r<span class="tok-op">.</span>k00 <span class="tok-op">=</span> m<span class="tok-op">.</span>k00<span class="tok-op">+</span>v<span class="tok-op">.</span>x<span class="tok-op">;</span>
+        r<span class="tok-op">.</span>k01 <span class="tok-op">=</span> m<span class="tok-op">.</span>k01<span class="tok-op">+</span>v<span class="tok-op">.</span>y<span class="tok-op">;</span>
+        r<span class="tok-op">.</span>k10 <span class="tok-op">=</span> m<span class="tok-op">.</span>k10<span class="tok-op">+</span>v<span class="tok-op">.</span>x<span class="tok-op">;</span>
+        r<span class="tok-op">.</span>k11 <span class="tok-op">=</span> m<span class="tok-op">.</span>k11<span class="tok-op">+</span>v<span class="tok-op">.</span>y<span class="tok-op">;</span>
+
+        <span class="tok-kw">return</span> r<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// And so on.</span>
+
+    <span class="tok-com">// The problem is, whereas there may be some very small number of people in the world for whom</span>
+    <span class="tok-com">// this operation actually makes sense, for most people it is useless junk, since in linear algebra</span>
+    <span class="tok-com">// this is just not a super useful operation. But what's the harm in adding it as an extra thing? </span>
+    <span class="tok-com">// There are a number of problems:</span>
+
+    <span class="tok-com">// * It makes the program bigger, taking longer to compile.</span>
+    <span class="tok-com">// * It makes the program take longer to read through and understand, and decreases the total portion</span>
+    <span class="tok-com">//       of the program that the programmer can hold in his head at once, making things harder to develop and debug.</span>
+    <span class="tok-com">// * It misleads people reading the code who are barely getting their bearings and don't really know linear algebra;</span>
+    <span class="tok-com">//       it is hard for such a person to understand what is an important operator and what is kind of weird.</span>
+
+    <span class="tok-com">// But, perhaps most importantly:</span>
+
+    <span class="tok-com">// * It defeats static typechecking, because now if a user accidentally adds a matrix to a vector, which should be</span>
+    <span class="tok-com">//       an error almost 100% of the time, now it is no longer an error, and this will make the resulting programs</span>
+    <span class="tok-com">//       much more confusing to debug. Minimizing debugging time is very important!</span>
+
+    <span class="tok-com">// If you doubt this last point, look at the history of "scripting languages", in which programs are full of bugs due to</span>
+    <span class="tok-com">// users adding strings to integers and whatnot.</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">main</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n\n--- Intro ---\n"</span><span class="tok-op">);</span>
+    intro<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n\n--- Comparison ---\n"</span><span class="tok-op">);</span>
+    comparison<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n\n--- Disallowed ---\n"</span><span class="tok-op">);</span>
+    disallowed<span class="tok-op">();</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"\n\n--- Symmetric ---\n"</span><span class="tok-op">);</span>
+    symmetric<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n\n--- Do Not Overdo It ---\n"</span><span class="tok-op">);</span>
+    do_not_overdo_it_by_filling_out_all_argument_possibilities<span class="tok-op">();</span>
+<span class="tok-op">}</span>
+
+<span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span></code></pre></div></div>
+</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/093_operator_overloading/093_operator_overloading.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/090_how_typechecking_works.html"><span class="pn-label">Previous</span>← How Typechecking Works</a></div><div><a class="next" href="../how-to/094_array_operators.html"><span class="pn-label">Next</span>Array Operators →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

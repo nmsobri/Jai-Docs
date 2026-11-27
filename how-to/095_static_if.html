@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Static If · Jai</title>
+<meta name="description" content="Of course by now you&#x27;re very familiar with the regular runtime &#x27;if&#x27; statement (especially if this is not your first programming language). Here we formally introduce #if (though you may have noticed…">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a class="active" href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>Static If</span></nav>
+<p class="kicker">Chapter 095</p>
+<h1 class="page-title">Static If</h1>
+<p class="page-intro">Of course by now you're very familiar with the regular runtime 'if' statement (especially if this is not your first programming language). Here we formally introduce #if (though you may have noticed it skulking about in earlier examples). #if is a version of 'if' that happens purely at compile-time. This is useful because we can exclude code from being compiled if it would not compile correctly given the circumstances. Whereas runtime 'if' just chooses not to execute a block (depending on the result of the condition), #if chooses not to compile that block.</p>
+<div class="chips"><span class="chip">095_static_if.jai</span><span class="chip">329 lines</span><a class="chip cat" href="../how-to/095_static_if/095_static_if.jai.html">Full source</a></div>
+<div class="literate">
+<div class="lit-code"><div class="lit-lines">lines 15–330</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">static_if</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// Because #if makes its decisions at compile-time, clearly it must evaluate</span>
+    <span class="tok-com">// its conditional expression at compile-time, which means that expression</span>
+    <span class="tok-com">// must be a constant:</span>
+
+    <span class="tok-def">UNROLL_LOOPS</span> <span class="tok-op">::</span> <span class="tok-kw">true</span><span class="tok-op">;</span>  <span class="tok-com">// Perhaps this came from a config file.</span>
+
+    <span class="tok-dir">#if</span> UNROLL_LOOPS <span class="tok-op">{</span>
+        <span class="tok-com">// A fast version of this procedure, because we are unrolling loops.</span>
+        <span class="tok-com">// Sarcasm.</span>
+        <span class="tok-def">print_stuff</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+            print<span class="tok-op">(</span><span class="tok-str">"[1] Hello.\n"</span><span class="tok-op">);</span>
+            print<span class="tok-op">(</span><span class="tok-str">"[2] Hello.\n"</span><span class="tok-op">);</span>
+            print<span class="tok-op">(</span><span class="tok-str">"[3] Hello.\n"</span><span class="tok-op">);</span>
+            print<span class="tok-op">(</span><span class="tok-str">"[4] Hello.\n"</span><span class="tok-op">);</span>
+            print<span class="tok-op">(</span><span class="tok-str">"[5] Hello.\n"</span><span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span> <span class="tok-kw">else</span> <span class="tok-op">{</span>
+        <span class="tok-def">print_stuff</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+            <span class="tok-kw">for</span> <span class="tok-num">1</span><span class="tok-op">..</span><span class="tok-num">5</span> print<span class="tok-op">(</span><span class="tok-str">"[%] Hello.\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+
+    print_stuff<span class="tok-op">();</span>
+
+    <span class="tok-com">// A dynamic condition will not work, and this includes anything not explicitly</span>
+    <span class="tok-com">// defined as a constant, even if you wrote the value directly in the program</span>
+    <span class="tok-com">// and it looks obvious.</span>
+
+    <span class="tok-com">// So that this program will compile correctly by default, we start with MISTAKE</span>
+    <span class="tok-com">// defined as a constant; swap it for the := declaration to see a compile error.</span>
+    <span class="tok-def">MISTAKE</span> <span class="tok-op">::</span> <span class="tok-kw">true</span><span class="tok-op">;</span>
+    <span class="tok-com">// MISTAKE := true;</span>
+
+    <span class="tok-dir">#if</span> MISTAKE <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"Oops!\n"</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span> <span class="tok-kw">else</span> <span class="tok-op">{</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// It is handy to know that #run executes code at compile-time and produces a constant result:</span>
+
+    <span class="tok-def">factorial</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">int</span> <span class="tok-op">{</span>
+        <span class="tok-kw">if</span> x <span class="tok-op">&lt;=</span> <span class="tok-num">1</span> <span class="tok-kw">return</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+        <span class="tok-kw">return</span> x <span class="tok-op">*</span> factorial<span class="tok-op">(</span>x<span class="tok-op">-</span><span class="tok-num">1</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-dir">#if</span> <span class="tok-dir">#run</span> factorial<span class="tok-op">(</span><span class="tok-num">5</span><span class="tok-op">)</span> <span class="tok-op">&gt;</span> <span class="tok-num">100</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"factorial() seems pretty good.\n"</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span> <span class="tok-kw">else</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"factorial() seems pretty bad.\n"</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// For a more-comprehensive discussion of what can be used in the condition clause</span>
+    <span class="tok-com">// of an #if, see 551_things_that_are_constant.jai.</span>
+
+    <span class="tok-com">// But we'll mention here that conditionals on constants are allowed:</span>
+    <span class="tok-def">TEXT</span> <span class="tok-op">::</span> <span class="tok-str">"Hello"</span><span class="tok-op">;</span>
+
+    <span class="tok-dir">#if</span> TEXT <span class="tok-op">==</span> <span class="tok-str">"Hello"</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"The program is working.\n"</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span> <span class="tok-kw">else</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"The program is not working.\n"</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">no_subscope</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// Even though #if uses braces to delineate its 'then' and 'else' blocks,</span>
+    <span class="tok-com">// these braces do not create subscopes as braces normally would.</span>
+
+    <span class="tok-com">// This is intentional, so that you can conditionally add declarations</span>
+    <span class="tok-com">// to the current scope.</span>
+
+    <span class="tok-com">// In the following example, only one declaration of 'text' gets added,</span>
+    <span class="tok-com">// but you can count on it being there. (We already used this property</span>
+    <span class="tok-com">// of #if in the print_stuff() example above, but here is a simpler</span>
+    <span class="tok-com">// example calling attention to this one thing.</span>
+
+    <span class="tok-dir">#if</span> <span class="tok-kw">true</span> <span class="tok-op">{</span>
+        text <span class="tok-op">:=</span> <span class="tok-str">"I am lying."</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span> <span class="tok-kw">else</span> <span class="tok-op">{</span>
+        text <span class="tok-op">:=</span> <span class="tok-str">"The other guy is telling the truth."</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"text is: '%'\n"</span><span class="tok-op">,</span> text<span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">cross_platform</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// One basic reason to use #if is to do different things given</span>
+    <span class="tok-com">// different configurations of your program -- Debug vs Release build,</span>
+    <span class="tok-com">// or targets for different operating systems. The compiler defines a</span>
+    <span class="tok-com">// global called OS that you can use for these purposes.</span>
+
+    <span class="tok-com">// In this example, we provide a procedure called get_computer_name(),</span>
+    <span class="tok-com">// that has the same type on every OS, so it can be can be used cross-platform;</span>
+    <span class="tok-com">// however, the details vary on each platform.</span>
+
+    <span class="tok-def">alloc_string</span> <span class="tok-op">::</span> <span class="tok-op">(</span>data<span class="tok-op">:</span> <span class="tok-op">*</span><span class="tok-kw">u8</span><span class="tok-op">,</span> bytes_excluding_zero<span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">string</span> <span class="tok-op">{</span> <span class="tok-com">// This is be useful on multiple platforms, so it's outside the #if.</span>
+        count <span class="tok-op">:=</span> bytes_excluding_zero<span class="tok-op">;</span>
+        <span class="tok-kw">assert</span><span class="tok-op">(</span>count <span class="tok-op">&gt;=</span> <span class="tok-num">0</span><span class="tok-op">);</span>
+
+        s<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">;</span>
+        s<span class="tok-op">.</span>count <span class="tok-op">=</span> count<span class="tok-op">;</span>
+        s<span class="tok-op">.</span>data  <span class="tok-op">=</span> alloc<span class="tok-op">(</span>count<span class="tok-op">);</span>
+        memcpy<span class="tok-op">(</span>s<span class="tok-op">.</span>data<span class="tok-op">,</span> data<span class="tok-op">,</span> count<span class="tok-op">);</span>
+
+        <span class="tok-kw">return</span> s<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-dir">#if</span> OS <span class="tok-op">==</span> <span class="tok-op">.</span>WINDOWS <span class="tok-op">{</span>
+        <span class="tok-com">// Do some Windows-specific stuff that won't compile anywhere else:</span>
+        <span class="tok-def">kernel32</span> <span class="tok-op">::</span> <span class="tok-dir">#system_library</span> <span class="tok-str">"kernel32"</span><span class="tok-op">;</span>
+        <span class="tok-def">GetComputerNameA</span> <span class="tok-op">::</span> <span class="tok-op">(</span>lpBuffer<span class="tok-op">:</span> <span class="tok-op">*</span><span class="tok-kw">u8</span><span class="tok-op">,</span> nSize<span class="tok-op">:</span> <span class="tok-op">*</span><span class="tok-kw">u32</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">s32</span> <span class="tok-dir">#foreign</span> kernel32<span class="tok-op">;</span>
+
+        <span class="tok-def">get_computer_name</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>
+            buffer<span class="tok-op">:</span> <span class="tok-op">[</span><span class="tok-num">500</span><span class="tok-op">]</span> <span class="tok-kw">u8</span><span class="tok-op">;</span>
+            size<span class="tok-op">:</span> <span class="tok-kw">u32</span> <span class="tok-op">=</span> buffer<span class="tok-op">.</span>count<span class="tok-op">;</span>
+
+            success <span class="tok-op">:=</span> GetComputerNameA<span class="tok-op">(</span>buffer<span class="tok-op">.</span>data<span class="tok-op">,</span> <span class="tok-op">*</span>size<span class="tok-op">);</span>
+            <span class="tok-kw">if</span> success <span class="tok-kw">return</span> alloc_string<span class="tok-op">(</span>buffer<span class="tok-op">.</span>data<span class="tok-op">,</span> size<span class="tok-op">);</span>
+
+            <span class="tok-kw">return</span> copy_string<span class="tok-op">(</span><span class="tok-str">"unknown"</span><span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span> <span class="tok-kw">else</span> <span class="tok-dir">#if</span> OS <span class="tok-op">==</span> <span class="tok-op">.</span>LINUX <span class="tok-op">||</span> OS <span class="tok-op">==</span> <span class="tok-op">.</span>MACOS <span class="tok-op">{</span>
+        <span class="tok-com">// Do some Unix-specific stuff that won't compile anywhere else:</span>
+        <span class="tok-def">libc</span>   <span class="tok-op">::</span> <span class="tok-dir">#system_library</span> <span class="tok-str">"libc"</span><span class="tok-op">;</span>
+        <span class="tok-def">gethostname</span> <span class="tok-op">::</span> <span class="tok-op">(</span>name<span class="tok-op">:</span> <span class="tok-op">*</span><span class="tok-kw">s8</span><span class="tok-op">,</span> namelen<span class="tok-op">:</span> <span class="tok-kw">u64</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">s32</span> <span class="tok-dir">#foreign</span> libc<span class="tok-op">;</span>
+
+        <span class="tok-def">get_computer_name</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>
+            buffer<span class="tok-op">:</span> <span class="tok-op">[</span><span class="tok-num">500</span><span class="tok-op">]</span> <span class="tok-kw">u8</span><span class="tok-op">;</span>
+
+            result <span class="tok-op">:=</span> gethostname<span class="tok-op">(</span><span class="tok-kw">cast</span><span class="tok-op">(*</span><span class="tok-kw">s8</span><span class="tok-op">)</span> buffer<span class="tok-op">.</span>data<span class="tok-op">,</span> buffer<span class="tok-op">.</span>count<span class="tok-op">);</span>
+            <span class="tok-kw">if</span> result <span class="tok-op">!=</span> <span class="tok-num">0</span> <span class="tok-kw">return</span> copy_string<span class="tok-op">(</span><span class="tok-str">"unknown"</span><span class="tok-op">);</span>
+
+            <span class="tok-kw">return</span> alloc_string<span class="tok-op">(</span>buffer<span class="tok-op">.</span>data<span class="tok-op">,</span> c_style_strlen<span class="tok-op">(</span>buffer<span class="tok-op">.</span>data<span class="tok-op">));</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span> <span class="tok-kw">else</span> <span class="tok-op">{</span>
+        <span class="tok-com">// Fall back to some other thing.</span>
+
+        <span class="tok-def">get_computer_name</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>
+            <span class="tok-kw">return</span> copy_string<span class="tok-op">(</span><span class="tok-str">"unknown"</span><span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// Having done this, we can call get_computer_name() anywhere:</span>
+
+    name <span class="tok-op">:=</span> get_computer_name<span class="tok-op">();</span>
+    <span class="tok-kw">defer</span> free<span class="tok-op">(</span>name<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"The computer name is: '%'\n"</span><span class="tok-op">,</span> name<span class="tok-op">);</span>
+
+    <span class="tok-com">// You'll notice that above we did a chain of #if/else.</span>
+    <span class="tok-com">// You may be wondering if you can do #if x == { ... }.</span>
+    <span class="tok-com">// At this time, that's not supported, but it may be in the future.</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">interior_must_parse</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// #if in this language was vaguely modeled after #if from the C language, in that</span>
+    <span class="tok-com">// it serves approximately the same purpose. The behavior is pretty different, though.</span>
+    <span class="tok-com">// Here, #if is not a preprocessor directive -- there is no built-in preprocessor!</span>
+    <span class="tok-com">// Accordingly, the contents of the 'then' and 'else' blocks must parse at all times.</span>
+    <span class="tok-com">// This is good in some ways, because it avoids certain classes of code rot that can</span>
+    <span class="tok-com">// take effect in C programs when the contents of some #if are not compiled for</span>
+    <span class="tok-com">// a long time. The downside is that you don't have the same degree of syntactic</span>
+    <span class="tok-com">// freedom in terms of the way #if works with macros. But macros are pretty powerful,</span>
+    <span class="tok-com">// so the goal is to ensure that in the long run this method of doing #if is made</span>
+    <span class="tok-com">// to be clearly superior.</span>
+
+    <span class="tok-def">BOOLEAN</span> <span class="tok-op">::</span> <span class="tok-kw">false</span><span class="tok-op">;</span>
+
+    <span class="tok-dir">#if</span> BOOLEAN <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"Hello, Sailor!\n"</span>
+
+        <span class="tok-com">// The body of this #if will cause a parse error if you delete the following );</span>
+        <span class="tok-com">// that has been placed here just to keep it in well-parsing condition:</span>
+
+        <span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// So when we said above that #if chooses not to compile code in whichever</span>
+    <span class="tok-com">// block is rejected, what we really meant is that the code does not survive</span>
+    <span class="tok-com">// beyond the parsing phase -- the identifiers do not need to be defined,</span>
+    <span class="tok-com">// it is not typechecked, and no runnable code is generated. (Rejecting code inside #if</span>
+    <span class="tok-com">// is pretty cheap, in terms of CPU usage, compared to building it all the way</span>
+    <span class="tok-com">// into executable code.)</span>
+
+    <span class="tok-dir">#if</span> <span class="tok-kw">false</span> <span class="tok-op">{</span>
+        <span class="tok-com">// This is fine:</span>
+        this_identifier_does_not_exist <span class="tok-op">=</span> <span class="tok-num">42</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-def">other_places</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// So far we have only shown #if working inside the imperative scopes in procedures.</span>
+    <span class="tok-com">// But it works in global and file scopes, and in other places too.</span>
+
+    <span class="tok-com">// For example, inside enums:</span>
+
+    <span class="tok-def">ENABLE_EXTRA_SPELLS</span> <span class="tok-op">::</span> <span class="tok-kw">true</span><span class="tok-op">;</span>
+
+    <span class="tok-typedef">Spells</span> <span class="tok-op">::</span> <span class="tok-kw">enum</span> <span class="tok-op">{</span>
+        REZROV<span class="tok-op">;</span>
+        AIMFIZ<span class="tok-op">;</span>
+        BOZBAR<span class="tok-op">;</span>
+        GNUSTO<span class="tok-op">;</span>
+
+        <span class="tok-dir">#if</span> ENABLE_EXTRA_SPELLS <span class="tok-op">{</span>
+            BLORPLE<span class="tok-op">;</span>
+            GASPAR<span class="tok-op">;</span>
+            GIRGOL<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+
+    highest <span class="tok-op">:=</span> enum_highest_value<span class="tok-op">(</span>Spells<span class="tok-op">);</span>
+    <span class="tok-kw">for</span> <span class="tok-num">0</span><span class="tok-op">..</span>highest <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"[%] %\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">,</span> <span class="tok-kw">cast</span><span class="tok-op">(</span>Spells<span class="tok-op">)</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// And inside structs:</span>
+
+    <span class="tok-typedef">Spell_Info</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        name<span class="tok-op">:</span>   <span class="tok-kw">string</span><span class="tok-op">;</span>
+        caster<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">;</span>
+
+        <span class="tok-dir">#if</span> ENABLE_EXTRA_SPELLS  spell_mana_juice <span class="tok-op">:=</span> <span class="tok-num">69105.0</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+
+    info<span class="tok-op">:</span> Spell_Info<span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"info: %\n"</span><span class="tok-op">,</span> info<span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">nesting</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// Of course you can nest #if inside other compile-time stuff, for example, other #ifs:</span>
+
+    <span class="tok-def">X</span> <span class="tok-op">::</span> <span class="tok-num">5</span><span class="tok-op">;</span>
+    <span class="tok-dir">#if</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>X<span class="tok-op">)</span> <span class="tok-op">==</span> <span class="tok-kw">s64</span> <span class="tok-op">{</span>
+        <span class="tok-dir">#if</span> X <span class="tok-op">&amp;</span> <span class="tok-num">1</span> <span class="tok-op">{</span>
+            <span class="tok-dir">#if</span> X <span class="tok-op">&gt;</span> <span class="tok-num">3</span> <span class="tok-op">{</span>
+                print<span class="tok-op">(</span><span class="tok-str">"X passes the tests, and its value is: %\n"</span><span class="tok-op">,</span> X<span class="tok-op">);</span>
+            <span class="tok-op">}</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">static_ifx</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// #if only works at statement level.</span>
+    <span class="tok-com">// But if you want to make static decisions at an expression level,</span>
+    <span class="tok-com">// there is #ifx, corresponding to the dynamic construct 'ifx'.</span>
+    <span class="tok-com">// The reason we have a separate keyword for this (as with dynamic if/ifx)</span>
+    <span class="tok-com">// is because the expression version introduces a new constraint that the</span>
+    <span class="tok-com">// compiler needs to clearly know the expression value of each block, and</span>
+    <span class="tok-com">// the types of these two expressions must typecheck correctly against</span>
+    <span class="tok-com">// each other to determine the type of the #ifx expression as a whole.</span>
+
+    <span class="tok-com">// When you use #ifx there's a little bit of extra gunk, in that currently</span>
+    <span class="tok-com">// you need a semicolon after the 'then' block if there is an 'else' block</span>
+    <span class="tok-com">// (this may change in the future):</span>
+    name <span class="tok-op">:=</span> <span class="tok-dir">#ifx</span> OS <span class="tok-op">==</span> <span class="tok-op">.</span>WINDOWS <span class="tok-kw">then</span> <span class="tok-str">"Micros~1 Windows"</span> <span class="tok-kw">else</span> <span class="tok-str">"Linux is from 1991, it's for boomers."</span><span class="tok-op">;</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"name is: %\n"</span><span class="tok-op">,</span> name<span class="tok-op">);</span>
+
+    <span class="tok-com">// Why? It vaguely has to do with the way the expression value of each block</span>
+    <span class="tok-com">// is determined: As with many 'functional' languages, it's just the last</span>
+    <span class="tok-com">// value in the block. (We could have introduced some keyword that's like 'return'</span>
+    <span class="tok-com">// but different, but this did not necessarily seem worth it). So you can</span>
+    <span class="tok-com">// have your blocks be long sequences of statements with a value at the end:</span>
+    value <span class="tok-op">:=</span> <span class="tok-dir">#ifx</span> OS <span class="tok-op">==</span> <span class="tok-op">.</span>WINDOWS <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"I am deciding what number to return.\n"</span><span class="tok-op">);</span>
+        k <span class="tok-op">:=</span> <span class="tok-num">2</span><span class="tok-op">;</span>
+        k <span class="tok-op">*=</span> <span class="tok-num">3</span><span class="tok-op">;</span>
+        k <span class="tok-op">*=</span> <span class="tok-num">7</span><span class="tok-op">;</span>
+        k<span class="tok-op">;</span>
+    <span class="tok-op">}</span> <span class="tok-kw">else</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"I am maybe deciding what number to return.\n"</span><span class="tok-op">);</span>
+        <span class="tok-dir">#if</span> OS <span class="tok-op">==</span> <span class="tok-op">.</span>LINUX print<span class="tok-op">(</span><span class="tok-str">"Audio doesn't work.\n"</span><span class="tok-op">);</span>
+        <span class="tok-num">16309</span><span class="tok-op">;</span> <span class="tok-com">// You have to learn why things work on a starship.</span>
+    <span class="tok-op">}</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"... The resulting value is: %\n"</span><span class="tok-op">,</span> value<span class="tok-op">);</span>
+
+    <span class="tok-com">// Yeah, this is maybe a little weird, and we will revisit it at some point.</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">main</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"--- Static If ---\n"</span><span class="tok-op">);</span>
+    static_if<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"--- No Subscope ---\n"</span><span class="tok-op">);</span>
+    no_subscope<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"--- Cross-Platform ---\n"</span><span class="tok-op">);</span>
+    cross_platform<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"--- Interior Must Parse ---\n"</span><span class="tok-op">);</span>
+    interior_must_parse<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"--- Other Places---\n"</span><span class="tok-op">);</span>
+    other_places<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"--- Nesting ---\n"</span><span class="tok-op">);</span>
+    nesting<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"--- Static Ifx ---\n"</span><span class="tok-op">);</span>
+    static_ifx<span class="tok-op">();</span>
+<span class="tok-op">}</span>
+
+<span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span></code></pre></div></div>
+</div>
+<div class="callout">This chapter is primarily source code. Use the full-source link above to read it with line numbers.</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/095_static_if/095_static_if.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/094_array_operators.html"><span class="pn-label">Previous</span>← Array Operators</a></div><div><a class="next" href="../how-to/100_polymorphic_procedures.html"><span class="pn-label">Next</span>Polymorphic Procedures →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

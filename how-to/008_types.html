@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Types · Jai</title>
+<meta name="description" content="In many old-style imperative programming languages, like C or Fortran, well, you declare variables, and those variables are declared to be of specific types. And those types, themselves, are…">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a class="active" href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>Types</span></nav>
+<p class="kicker">Chapter 008</p>
+<h1 class="page-title">Types</h1>
+<p class="page-intro">In many old-style imperative programming languages, like C or Fortran, well, you declare variables, and those variables are declared to be of specific types. And those types, themselves, are something fundamentally different than the variables. In many of these languages, types even have their own namespace. So, for example, in C, you can have a variable of type int64_t, a 64-bit integer: int64_t x = 7; But you can't use int64_t as a value: type_t y = int64_t; // Not valid C!!! On the other hand, in most 'functional' languages, you can do this. Functional languages like to make a big deal about types being 'first-class', which means that you can use …</p>
+<div class="chips"><span class="chip">008_types.jai</span><span class="chip">324 lines</span><a class="chip cat" href="../how-to/008_types/008_types.jai.html">Full source</a></div>
+<div class="literate">
+<div class="lit-prose"><p>Historically, that's been the split: in 'functional' languages, you can use types freely; in imperative languages, types are very special and restricted.</p>
+<p>But that's just a historical artifact. In reality, there's nothing preventing types from being first-class in an imperative language. It just takes a little more work and planning on the part of the compiler author, and, usually people don't do that work because first-class types are not a traditional part of these languages' feature sets.</p>
+<p>But there's an unfortunate thing about first-class types being associated with functional languages: historically, functional languages perform poorly compared to imperative languages, and this performance difference is only becoming starker as the CPU keeps getting further away from main memory, as measured in clock cycles.</p>
+<p>So there's a certain class of language features that programmers think of as being "functional language features", and with that association, think of them as carrying the associated performance penalties. But for many good features this isn't true; the association is mostly an accident of history.</p>
+<p>In this language, we have first-class types. You can do the things with a type that you would with any other value.</p></div>
+<div class="lit-code"><div class="lit-lines">lines 46–88</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">basic_type_stuff</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+
+    a<span class="tok-op">:</span> <span class="tok-kw">Type</span><span class="tok-op">;</span>  <span class="tok-com">// a is of type Type!</span>
+
+    a <span class="tok-op">=</span> <span class="tok-kw">float64</span><span class="tok-op">;</span>  <span class="tok-com">// a has the value float64.</span>
+
+
+    b<span class="tok-op">:</span> <span class="tok-kw">Type</span> <span class="tok-op">=</span> <span class="tok-kw">int</span><span class="tok-op">;</span>
+
+    <span class="tok-com">// b is of type Type and has the value int.</span>
+
+    <span class="tok-com">// Print these. The print function knows how to print types.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"a is %\n"</span><span class="tok-op">,</span> a<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"b is %\n"</span><span class="tok-op">,</span> b<span class="tok-op">);</span>
+
+
+    <span class="tok-com">// Let's define a struct and use its Type as a value:</span>
+
+    <span class="tok-typedef">Vector3</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        x<span class="tok-op">,</span> y<span class="tok-op">,</span> z<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    c<span class="tok-op">:</span> <span class="tok-kw">Type</span> <span class="tok-op">=</span> Vector3<span class="tok-op">;</span>
+
+    d <span class="tok-op">:=</span> c<span class="tok-op">;</span>  <span class="tok-com">// Assign the value of c to d.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"The value of d is: %\n"</span><span class="tok-op">,</span> d<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"The type of d is %. (This will be Type. We know that!)\n"</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>d<span class="tok-op">));</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// You can use type_of to refer to the type of some other variable, and use that to</span>
+    <span class="tok-com">// declare new variables:</span>
+
+    e <span class="tok-op">:=</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>b<span class="tok-op">);</span>   <span class="tok-com">// The value of e is now Type. The type is also Type!</span>
+    print<span class="tok-op">(</span><span class="tok-str">"e is of type %, value %\n"</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>e<span class="tok-op">),</span> e<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>If you aren't used to this, it seems like a neat trick. But, like, why would you ever want to do this in a serious program?</p>
+<p>There are all kinds of reasons.</p>
+<p>One common pattern is to have some hierarchy of data structures, with a type tag that tells you which sub-type you are dealing with. In a langauge like C, you would normally achieve this by defining some enums, one for each subtype, and setting and checking those enums at appropriate times. But here, if you want, you can just use the type directly:</p></div>
+<div class="lit-code"><div class="lit-lines">lines 104–150</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-typedef">Document</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>      <span class="tok-com">// This is the base; other things will be kinds of documents.</span>
+    type<span class="tok-op">:</span>     <span class="tok-kw">Type</span><span class="tok-op">;</span>       <span class="tok-com">// This is the type tag that lets us know what we are dealing with.</span>
+    filename<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">;</span>     <span class="tok-com">// Data common to all Documents.</span>
+<span class="tok-op">}</span>
+
+<span class="tok-typedef">Video_File</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+    <span class="tok-com">// We put a Document at the start of our struct, which makes it easy to find.</span>
+    <span class="tok-com">// 'using' pulls in the names from Document so they can be used as if they were members of Video_File;</span>
+    <span class="tok-com">// #as means we can implicitly cast from Video_File to Document.</span>
+    <span class="tok-com">// These will be covered in more detail later on.</span>
+    <span class="tok-dir">#as</span> <span class="tok-kw">using</span> base<span class="tok-op">:</span> Document<span class="tok-op">;</span>
+
+    duration<span class="tok-op">:</span>           <span class="tok-kw">float</span><span class="tok-op">;</span>
+    width<span class="tok-op">,</span> height<span class="tok-op">:</span>      <span class="tok-kw">int</span><span class="tok-op">;</span>
+    frames_per_second<span class="tok-op">:</span>  <span class="tok-kw">u16</span><span class="tok-op">;</span>
+    number_of_channels<span class="tok-op">:</span> <span class="tok-kw">u8</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-typedef">Audio_File</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+    <span class="tok-dir">#as</span> <span class="tok-kw">using</span> base<span class="tok-op">:</span> Document<span class="tok-op">;</span>  <span class="tok-com">// We have a Document at the start of our struct, just like with Video_File.</span>
+
+    duration<span class="tok-op">:</span>      <span class="tok-kw">float</span><span class="tok-op">;</span>
+    sampling_rate<span class="tok-op">:</span> <span class="tok-kw">u32</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">report</span> <span class="tok-op">::</span> <span class="tok-op">(</span>d<span class="tok-op">:</span> Document<span class="tok-op">)</span> <span class="tok-op">{</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Document type %, filename '%'.\n"</span><span class="tok-op">,</span> d<span class="tok-op">.</span>type<span class="tok-op">,</span> d<span class="tok-op">.</span>filename<span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">type_stuff_part_2</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    v<span class="tok-op">:</span> Video_File<span class="tok-op">;</span>
+    v<span class="tok-op">.</span>type              <span class="tok-op">=</span> Video_File<span class="tok-op">;</span>
+    v<span class="tok-op">.</span>filename          <span class="tok-op">=</span> <span class="tok-str">"im_on_a_boat.fmv"</span><span class="tok-op">;</span>
+    v<span class="tok-op">.</span>frames_per_second <span class="tok-op">=</span> <span class="tok-num">30</span><span class="tok-op">;</span>  <span class="tok-com">// In reality video frame rates are too messed up to fit into an integer, sadly.</span>
+
+    a<span class="tok-op">:</span> Audio_File<span class="tok-op">;</span>
+    a<span class="tok-op">.</span>type          <span class="tok-op">=</span> Audio_File<span class="tok-op">;</span>
+    a<span class="tok-op">.</span>filename      <span class="tok-op">=</span> <span class="tok-str">"i_threw_it_on_the_ground.wav"</span><span class="tok-op">;</span>
+    a<span class="tok-op">.</span>sampling_rate <span class="tok-op">=</span> <span class="tok-num">44100</span><span class="tok-op">;</span>
+
+    <span class="tok-com">// We can pass either of these things to a function that takes a Document,</span>
+    <span class="tok-com">// and that function can reason about the type, just as with other members.</span>
+
+    report<span class="tok-op">(</span>v<span class="tok-op">);</span>
+    report<span class="tok-op">(</span>a<span class="tok-op">);</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>If a Type is constant (in other words, known at compile time), you can declare other variables of that Type.</p>
+<p>In general, the kinds of things you would do with 'generics' in C++ or similar languages, we just do with constant Type variables. So we don't really need a separate system or sub-language for managing generics; it's the same programming language and just works the same way.</p></div>
+<div class="lit-code"><div class="lit-lines">lines 165–297</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">type_stuff_part_3</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-def">T</span> <span class="tok-op">::</span> <span class="tok-kw">s32</span><span class="tok-op">;</span>
+
+    <span class="tok-com">// T is now a constant, of type Type, of value s32.</span>
+
+    a<span class="tok-op">:</span> T <span class="tok-op">=</span> <span class="tok-num">7</span><span class="tok-op">;</span>
+    b<span class="tok-op">:</span> T <span class="tok-op">=</span> <span class="tok-num">9</span><span class="tok-op">;</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"a * b = %\n"</span><span class="tok-op">,</span> a<span class="tok-op">*</span>b<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"size_of(T) is %\n"</span><span class="tok-op">,</span> <span class="tok-kw">size_of</span><span class="tok-op">(</span>T<span class="tok-op">));</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// You can declare functions that take Types as parameters, and</span>
+    <span class="tok-com">// do stuff with them. If those Types are constant, you can declare</span>
+    <span class="tok-com">// variables internally to the function.</span>
+
+    <span class="tok-def">multiplier</span> <span class="tok-op">::</span> <span class="tok-op">(</span><span class="tok-typevar">$T</span><span class="tok-op">:</span> <span class="tok-kw">Type</span><span class="tok-op">)</span> <span class="tok-op">{</span>  <span class="tok-com">// The $ means we must know the value of T, at compile time, to call the procedure.</span>
+        a<span class="tok-op">:</span> T <span class="tok-op">=</span> <span class="tok-num">7</span><span class="tok-op">;</span>
+        b<span class="tok-op">:</span> T <span class="tok-op">=</span> <span class="tok-num">9</span><span class="tok-op">;</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"multiplier says, for type %, a * b = %\n"</span><span class="tok-op">,</span> T<span class="tok-op">,</span> a<span class="tok-op">*</span>b<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    multiplier<span class="tok-op">(</span><span class="tok-kw">u8</span><span class="tok-op">);</span>
+    multiplier<span class="tok-op">(</span><span class="tok-kw">float</span><span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// Constant types can be used very casually. For example, we can make</span>
+    <span class="tok-com">// a function that returns one of the Document types we declared above,</span>
+    <span class="tok-com">// so long as the type is known at compile time:</span>
+
+    <span class="tok-def">make_document</span> <span class="tok-op">::</span> <span class="tok-op">(</span><span class="tok-typevar">$T</span><span class="tok-op">:</span> <span class="tok-kw">Type</span><span class="tok-op">,</span> name<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> T <span class="tok-op">{</span>  <span class="tok-com">// Return a Document of the type that was passed.</span>
+        doc<span class="tok-op">:</span> T<span class="tok-op">;</span>
+        doc<span class="tok-op">.</span>type     <span class="tok-op">=</span> T<span class="tok-op">;</span>
+        doc<span class="tok-op">.</span>filename <span class="tok-op">=</span> name<span class="tok-op">;</span>
+
+        <span class="tok-kw">return</span> doc<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    vid <span class="tok-op">:=</span> make_document<span class="tok-op">(</span>Video_File<span class="tok-op">,</span> <span class="tok-str">"always_be_closing.mp4"</span><span class="tok-op">);</span>
+    aud <span class="tok-op">:=</span> make_document<span class="tok-op">(</span>Audio_File<span class="tok-op">,</span> <span class="tok-str">"apple_pie_from_scratch.wav"</span><span class="tok-op">);</span>
+
+    report<span class="tok-op">(</span>vid<span class="tok-op">);</span>
+    report<span class="tok-op">(</span>aud<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// That version of make_document seems a little too simple to bother with,</span>
+    <span class="tok-com">// but we can do a slightly-more involved version that allocates the result</span>
+    <span class="tok-com">// on the heap, returning a pointer to T:</span>
+
+    <span class="tok-def">heap_document</span> <span class="tok-op">::</span> <span class="tok-op">(</span><span class="tok-typevar">$T</span><span class="tok-op">:</span> <span class="tok-kw">Type</span><span class="tok-op">,</span> name<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-op">*</span>T <span class="tok-op">{</span>  <span class="tok-com">// Return a pointer to a heap-allocated Document of the appropriate type.</span>
+        doc<span class="tok-op">:</span> <span class="tok-op">*</span>T <span class="tok-op">=</span> alloc<span class="tok-op">(</span><span class="tok-kw">size_of</span><span class="tok-op">(</span>T<span class="tok-op">));</span>  <span class="tok-com">// alloc returns us a pointer to a series of contiguous bytes allocated on the heap.</span>
+        doc<span class="tok-op">.</span>type     <span class="tok-op">=</span> T<span class="tok-op">;</span>
+        doc<span class="tok-op">.</span>filename <span class="tok-op">=</span> name<span class="tok-op">;</span>
+
+        <span class="tok-kw">return</span> doc<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// Note that in heap_document, we are using T both in a constant way (size_of tells us the size at compile time),</span>
+    <span class="tok-com">// and in a nonconstant way (we are setting the non-constant variable 'type' to T.) In this language both</span>
+    <span class="tok-com">// kinds of usage flow together without friction.</span>
+
+    heap_vid <span class="tok-op">:=</span> heap_document<span class="tok-op">(</span>Video_File<span class="tok-op">,</span> <span class="tok-str">"blow_up_the_moon.mp4"</span><span class="tok-op">);</span>
+    heap_aud <span class="tok-op">:=</span> heap_document<span class="tok-op">(</span>Audio_File<span class="tok-op">,</span> <span class="tok-str">"some_summers_they_drop_like_flys.wav"</span><span class="tok-op">);</span>
+
+    <span class="tok-kw">defer</span> free<span class="tok-op">(</span>heap_vid<span class="tok-op">);</span>
+    <span class="tok-kw">defer</span> free<span class="tok-op">(</span>heap_aud<span class="tok-op">);</span>
+
+    report<span class="tok-op">(</span>heap_vid<span class="tok-op">.*);</span>
+    report<span class="tok-op">(</span>heap_aud<span class="tok-op">.*);</span>
+
+    <span class="tok-com">// 'report' is kind of a boring function, and we have called it a lot.</span>
+    <span class="tok-com">// One thing we might want to do, given a base type like Document, is cast it</span>
+    <span class="tok-com">// to the specific type and get the members back out. For example:</span>
+
+    <span class="tok-def">full_report</span> <span class="tok-op">::</span> <span class="tok-op">(</span>doc<span class="tok-op">:</span> <span class="tok-op">*</span>Document<span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-kw">if</span> doc<span class="tok-op">.</span>type <span class="tok-op">==</span> <span class="tok-op">{</span>
+          case Video_File<span class="tok-op">;</span>
+            vid <span class="tok-op">:=</span> <span class="tok-kw">cast</span><span class="tok-op">(*</span>Video_File<span class="tok-op">)</span> doc<span class="tok-op">;</span>
+            print<span class="tok-op">(</span><span class="tok-str">"'%' is a video, % seconds long. Its resolution is %x%, % channels, and it runs at % frames per second.\n"</span><span class="tok-op">,</span>
+                  vid<span class="tok-op">.</span>filename<span class="tok-op">,</span> vid<span class="tok-op">.</span>duration<span class="tok-op">,</span> vid<span class="tok-op">.</span>width<span class="tok-op">,</span> vid<span class="tok-op">.</span>height<span class="tok-op">,</span> vid<span class="tok-op">.</span>number_of_channels<span class="tok-op">,</span> vid<span class="tok-op">.</span>frames_per_second<span class="tok-op">);</span>
+          case Audio_File<span class="tok-op">;</span>
+            aud <span class="tok-op">:=</span> <span class="tok-kw">cast</span><span class="tok-op">(*</span>Audio_File<span class="tok-op">)</span> doc<span class="tok-op">;</span>
+            print<span class="tok-op">(</span><span class="tok-str">"'%' is an audio, % seconds long, sampled at % Hz.\n"</span><span class="tok-op">,</span>
+                  aud<span class="tok-op">.</span>filename<span class="tok-op">,</span> aud<span class="tok-op">.</span>duration<span class="tok-op">,</span> aud<span class="tok-op">.</span>sampling_rate<span class="tok-op">);</span>
+          case<span class="tok-op">;</span>
+            print<span class="tok-op">(</span><span class="tok-str">"Error: Document of invalid type!\n"</span><span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// (This was a special form of 'if' statement we just used, and we haven't even covered</span>
+    <span class="tok-com">// basic 'if' statements in detail yet; we'll get to it!)</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    heap_vid<span class="tok-op">.</span>width  <span class="tok-op">=</span> <span class="tok-num">800</span><span class="tok-op">;</span>
+    heap_vid<span class="tok-op">.</span>height <span class="tok-op">=</span> <span class="tok-num">600</span><span class="tok-op">;</span>
+    heap_vid<span class="tok-op">.</span>number_of_channels <span class="tok-op">=</span> <span class="tok-num">4</span><span class="tok-op">;</span>
+    heap_vid<span class="tok-op">.</span>duration <span class="tok-op">=</span> <span class="tok-num">133.3</span><span class="tok-op">;</span>
+    heap_vid<span class="tok-op">.</span>frames_per_second <span class="tok-op">=</span> <span class="tok-num">30</span><span class="tok-op">;</span>
+
+    full_report<span class="tok-op">(</span>heap_vid<span class="tok-op">);</span>
+
+    heap_aud<span class="tok-op">.</span>duration <span class="tok-op">=</span> <span class="tok-num">192.5</span><span class="tok-op">;</span>
+    heap_aud<span class="tok-op">.</span>sampling_rate <span class="tok-op">=</span> <span class="tok-num">44100</span><span class="tok-op">;</span>
+
+    full_report<span class="tok-op">(</span>heap_aud<span class="tok-op">);</span>
+
+
+    <span class="tok-com">// Because Types are first class, we don't actually need to use a special</span>
+    <span class="tok-com">// function to initialize the Type field. We were just doing that to make</span>
+    <span class="tok-com">// things clear. In fact, as discussed in 006_structs.jai, you can initialize</span>
+    <span class="tok-com">// the 'type' field of the base struct from the derived struct, so that nobody</span>
+    <span class="tok-com">// has to worry about it. Example:</span>
+
+    <span class="tok-typedef">Executable_File</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        <span class="tok-dir">#as</span> <span class="tok-kw">using</span> base<span class="tok-op">:</span> Document<span class="tok-op">;</span>
+
+        base<span class="tok-op">.</span>type <span class="tok-op">=</span> Executable_File<span class="tok-op">;</span>  <span class="tok-com">// Just set it here, so we don't forget!</span>
+
+        is_a_rootkit <span class="tok-op">:=</span> <span class="tok-kw">false</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    exe<span class="tok-op">:</span> Executable_File<span class="tok-op">;</span>
+    exe<span class="tok-op">.</span>is_a_rootkit <span class="tok-op">=</span> <span class="tok-kw">true</span><span class="tok-op">;</span>
+
+    report<span class="tok-op">(</span>exe<span class="tok-op">);</span>  <span class="tok-com">// report will tell us that this is an Executable_File, even though we didn't explicitly set that. It happened in the struct's initializer.</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>One disadvantage to tagging structs with Type instead of an enum is that with an enum you can control size easily, and pack things to be small. A Type right now is 8 bytes (we will explore, eventually, making them 4 bytes or smaller). You could automate enum generation from Types using compile-time execution, though.</p>
+<p>You can also access run-time type information for all types, in a way that is simpler and much easier than in older-style imperative languages. See 020_type_info for more details.</p></div>
+<div class="lit-code"><div class="lit-lines">lines 310–325</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">main</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    basic_type_stuff<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    type_stuff_part_2<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    type_stuff_part_3<span class="tok-op">();</span>
+<span class="tok-op">}</span>
+
+
+
+<span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span></code></pre></div></div>
+</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/008_types/008_types.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/007_struct_literals.html"><span class="pn-label">Previous</span>← Struct Literals</a></div><div><a class="next" href="../how-to/010_calling_procedures.html"><span class="pn-label">Next</span>Calling Procedures →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

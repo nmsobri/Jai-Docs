@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Getting Started · Jai</title>
+<meta name="description" content="How to install the Jai compiler from the distribution and compile your first program.">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="active" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>Reference</h2><ul><li><a class="active" href="../reference/getting-started.html">Getting Started</a></li><li><a href="../reference/compiler.html">Compiler &amp; CLI</a></li><li><a href="../reference/changelog.html">Changelog</a></li><li><a href="../reference/editor-support.html">Editor Support</a></li><li><a href="../reference/distribution.html">Distribution Layout</a></li></ul><h2>Elsewhere</h2><ul><li><a href="../how-to/index.html">How-To Book</a></li><li><a href="../stdlib/index.html">Standard Library</a></li><li><a href="../examples/index.html">Examples</a></li><li><a href="../search.html">Search</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<p class="kicker">Reference · Setup</p>
+<h1 class="page-title">Getting Started</h1>
+<p class="page-intro">The distribution is a self-contained tree. Put the compiler on your PATH, then compile a program from the folder that contains it.</p>
+<h2>Compile your first program</h2>
+<div class="md-code"><div class="md-code-lang">shell</div><pre><code>jai how_to<span class="tok-op">/</span><span class="tok-num">001_</span>first<span class="tok-op">.</span>jai
+<span class="tok-op">./</span><span class="tok-num">001_</span>first</code></pre></div>
+<p>The compiler writes an executable next to the source by default. Use <code>-output_path</code> or a build metaprogram to control where outputs go. See <a href="../how-to/001_first.html">Your First Program</a> for the language tour.</p>
+<div class="callout"><b>macOS note.</b> If a downloaded compiler refuses to run because of quarantine, remove the attribute with <code>xattr -dr com.apple.quarantine bin</code> (the distribution includes <code>macos_de-quarantine.sh</code> for this).</div>
+<h2>Distribution README</h2>
+<div class="prose"><p>The compiler executables are in the 'bin' subfolder. On Windows, this is jai.exe; on Linux, it is jai-linux.  For convenience you may want to put these into your path. There is no installer; you should just be able to use the unpacked file tree as-is.</p>
+<p>Long-term we'd like to be able to make a compiler that works without any installation prerequisites. But today's operating system vendors seem to be trying as hard as they can to make this impossible. Right now, in order to compile on Windows, you need to have installed on your machine at least one Windows SDK (which is how we link to stuff like kernel32, user32, etc) and one Visual C++ Redistributable (which has various C-related libraries). If you compile C++ programs on your computer, you probably already have these. If you don't, you can run both of the programs in the redist folder (winsdksetup.exe requires a live internet connection).</p>
+<p>If you're on Linux, you have your usual Linux dependency installation concerns that vary for each distribution. The binaries are currently built for Ubuntu 18.04 so if your distribution is not Ubuntu-compatible you may need a container for now. Long-term we will be shipping Linux binaries that do not have any distribution-related dependencies.</p>
+<p>On MacOS, you need libpthreads to compile many programs. This doens't come by default on newer MacOS systems, apparently; you can get it by installing Xcode through the App Store (but apparently a command-line install doesn't work).</p>
+<p>Here are some subfolders in the distribution:</p>
+<p>how_to:   This is a step-by-step introduction to how things work in this language,</p>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code>       and why they are the way they are<span class="tok-op">.</span> It's not yet complete<span class="tok-op">,</span> but there
+       should be enough here to give you a good start<span class="tok-op">.</span> One expectation is that
+       answering peoples' questions about how things work<span class="tok-op">,</span> early in the beta<span class="tok-op">,</span>
+       will provide guidance about what material goes best in the how_to<span class="tok-op">.</span>
+       Each of these is an individual program that you can compile and <span class="tok-kw">run</span><span class="tok-op">.</span>
+       The goal is to make them all nice<span class="tok-op">,</span> so that we could eventually publish
+       them in the form of a nice book<span class="tok-op">.</span></code></pre></div>
+<p>modules:  These are like libraries in C/C++, but we call them modules</p>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code>       in order to avoid ambiguity<span class="tok-op">,</span> as you may be linking precompiled
+       libraries from other languages<span class="tok-op">,</span> and those behave very differently<span class="tok-op">.</span>
+       Modules in <span class="tok-kw">this</span> language are always built from source<span class="tok-op">,</span> in full<span class="tok-op">,</span>
+       every time you compile your program<span class="tok-op">.</span> This avoids you having to
+       worry about managing precompiled libraries<span class="tok-op">,</span> ensuring all the libraries
+       you use are built in a compatible way<span class="tok-op">,</span> worrying about incremental
+       <span class="tok-kw">build</span> bugs<span class="tok-op">,</span> and so forth<span class="tok-op">.</span> Most of the modules in <span class="tok-kw">this</span> folder
+       are regularly used and should be in working order<span class="tok-op">,</span> but some
+       might not be<span class="tok-op">.</span> You can look in <span class="tok-kw">this</span> folder to see some <span class="tok-kw">code</span>
+       that you might use to help you get started making programs fast<span class="tok-op">.</span>
+
+       When you see an <span class="tok-dir">#import</span> statement in <span class="tok-kw">any</span> of the programs<span class="tok-op">,</span>
+       <span class="tok-kw">it</span> is pulling a <span class="tok-kw">module</span> out of <span class="tok-kw">this</span> folder<span class="tok-op">.</span></code></pre></div>
+<p>examples: These are some larger programs, written by various people, that</p>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code>       you can also browse through to see how things go<span class="tok-op">.</span></code></pre></div>
+<p>A substantial amount of the code here wasn't written by me, and I haven't vetted much of it, so I don't warrant that everything here is a good example of how to do things. But, my hope is that people can at least look through this code to see how various features work, as we build up the documentation.</p>
+<p>How to build the examples:</p>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code>invaders<span class="tok-op">:</span>
+
+    cd invaders
+    jai first<span class="tok-op">.</span>jai
+    invaders<span class="tok-op">.</span>exe        <span class="tok-op">(</span>your working directory has to be invaders<span class="tok-op">,</span>
+                         or <span class="tok-kw">it</span> won't find its files<span class="tok-op">).</span>
+
+codex_view<span class="tok-op">:</span>
+
+    cd codex_view
+    jai <span class="tok-kw">build</span><span class="tok-op">.</span>jai
+    <span class="tok-kw">run</span><span class="tok-op">/</span>codex_view
+    click 'Browse' and pick sokoban<span class="tok-op">.</span>codex or codex_view<span class="tok-op">.</span>codex<span class="tok-op">,</span> or drag
+        and drop one of these files onto the window<span class="tok-op">.</span>
+
+
+system_info<span class="tok-op">:</span>
+
+    cd system_info
+    jai system_info<span class="tok-op">.</span>jai
+    system_info<span class="tok-op">.</span>exe
+
+
+d3d11_example<span class="tok-op">:</span>
+
+    cd ic_tests
+    jai d3d11_example<span class="tok-op">.</span>jai
+    d3d11_example</code></pre></div>
+<p>There are also a few modules that have examples:</p>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code>Simp <span class="tok-op">(</span>a simple graphics drawing <span class="tok-kw">module</span><span class="tok-op">):</span>
+
+    cd modules<span class="tok-op">/</span>Simp<span class="tok-op">/</span>examples
+    jai example<span class="tok-op">.</span>jai
+    example
+    
+GetRect <span class="tok-op">(</span>a simple UI <span class="tok-kw">module</span><span class="tok-op">):</span>
+
+    cd modules<span class="tok-op">/</span>GetRect<span class="tok-op">/</span>examples
+    jai example<span class="tok-op">.</span>jai
+    example
+
+Input <span class="tok-op">(</span>a <span class="tok-kw">module</span> <span class="tok-kw">for</span> window input events<span class="tok-op">):</span>
+
+    cd modules<span class="tok-op">/</span>Input<span class="tok-op">/</span>examples
+    jai input_test<span class="tok-op">.</span>jai
+    input_test
+
+d3d12 <span class="tok-op">(</span>an interface <span class="tok-kw">module</span> <span class="tok-kw">for</span> Direct3D <span class="tok-num">12</span><span class="tok-op">):</span>
+
+    cd modules<span class="tok-op">/</span>d3d12<span class="tok-op">/</span>examples
+    jai example<span class="tok-op">.</span>jai
+    example</code></pre></div>
+<p>There are more examples available that are not covered here, both in jai/examples and in jai/modules/*.  However, some of these create DLL messes where you will have to find the appropriate DLLs and put them into the right folder in order to run. Eventually we will fix this, but in the meantime I apologize for the inconvenience.</p>
+<p>You can send bug reports to language@thekla.com and hopefully they will be addressed quickly. There are other places you can get quick help or talk with people (such as the Discord channel), and sometimes bug reports are picked up there, but this is inconsistent; the email is the official channel.</p>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code>Jonathan Blow
+May <span class="tok-num">30</span><span class="tok-op">,</span> <span class="tok-num">2022</span></code></pre></div></div>
+<h2>Compiler executables</h2>
+<div class="prose"><p>jai.exe is the executable for Windows.</p>
+<p>jai-linux is the executable for Linux. (Tested on Ubuntu 18.04).</p>
+<p>Use jai -version to see what version it is... or jai -help to see all the command-line options.</p></div>
+<div class="section-rule"></div>
+<p>Next: <a href="../how-to/index.html">read the how-to book</a>, browse the <a href="../stdlib/index.html">standard library</a>, or check the <a href="../reference/compiler.html">compiler command line</a>.</p>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

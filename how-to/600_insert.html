@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>#insert · Jai</title>
+<meta name="description" content="The #insert directive lets you insert compile-time-generated code, or code that has been represented as data in some other way. You can represent the code either as a string or as the syntax tree…">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a class="active" href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>#insert</span></nav>
+<p class="kicker">Chapter 600</p>
+<h1 class="page-title">#insert</h1>
+<p class="page-intro">The #insert directive lets you insert compile-time-generated code, or code that has been represented as data in some other way. You can represent the code either as a string or as the syntax tree nodes that are defined in modules/Compiler/Compiler.jai (the same nodes you would see when watching your program from a metaprogram). insert takes a single argument, like this:</p>
+<div class="chips"><span class="chip">600_insert.jai</span><span class="chip">464 lines</span><a class="chip cat" href="../how-to/600_insert/600_insert.jai.html">Full source</a></div>
+<div class="literate">
+<div class="lit-code"><div class="lit-lines">lines 1–2</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span></code></pre></div></div>
+<div class="lit-code"><div class="lit-lines">lines 14–25</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">some_procedure</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    x <span class="tok-op">:=</span> <span class="tok-num">3</span><span class="tok-op">;</span>
+
+    <span class="tok-dir">#insert</span> <span class="tok-str">"x *= x;"</span><span class="tok-op">;</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"x is: %\n"</span><span class="tok-op">,</span> x<span class="tok-op">);</span>
+
+    <span class="tok-com">// x will be 9 when printed!</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"x is: %\n"</span><span class="tok-op">,</span> x<span class="tok-op">);</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>Above, we inserted some code, was represented as a string, that modified the original value of x.</p>
+<p>That looks pretty dumb, and in this case there was no reason not to just put the x *= x in there directly. But the nice thing about #insert is that you can generate the strings dynamically. Here's a slightly-less-useless example:</p></div>
+<div class="lit-code"><div class="lit-lines">lines 34–81</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">bookender</span> <span class="tok-op">::</span> <span class="tok-op">(</span><span class="tok-typevar">$preamble</span><span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">,</span> <span class="tok-typevar">$body</span><span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">,</span> <span class="tok-typevar">$postamble</span><span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">,</span> n<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-com">// preamble, body, and postamble are known at compile-time because of the $s,</span>
+    <span class="tok-com">// so we can #insert them. This leaves us with just n, which tells us how much</span>
+    <span class="tok-com">// to loop.</span>
+    <span class="tok-dir">#insert</span> preamble<span class="tok-op">;</span>
+
+    <span class="tok-kw">for</span> <span class="tok-num">1</span><span class="tok-op">..</span>n <span class="tok-op">{</span>
+        <span class="tok-dir">#insert</span> body<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-dir">#insert</span> postamble<span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-def">bookender_example</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// When inserting code, it is often nice to use #string so you don't have to worry too much</span>
+    <span class="tok-com">// about escaping quotes and backslashes and whatever else.</span>
+
+    <span class="tok-def">preamble</span> <span class="tok-op">::</span> <span class="tok-dir">#string</span> DONE
+<span class="tok-str">        counter := 0;</span>
+<span class="tok-str">        print("We are about to begin!\n");</span>
+<span class="tok-str">    DONE</span>
+
+    <span class="tok-def">body</span> <span class="tok-op">::</span> <span class="tok-dir">#string</span> DONE
+<span class="tok-str">        print("    ... one iteration! Incrementing!\n");</span>
+<span class="tok-str">        counter += 1;</span>
+<span class="tok-str">    DONE</span>
+
+    <span class="tok-def">postamble</span> <span class="tok-op">::</span> <span class="tok-dir">#string</span> DONE
+<span class="tok-str">        print("We are done! counter is: %.\n", counter);</span>
+<span class="tok-str">    DONE</span>
+
+
+    bookender<span class="tok-op">(</span>preamble<span class="tok-op">,</span> body<span class="tok-op">,</span> postamble<span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// Let's re-use the same preamble and postamble, but</span>
+    <span class="tok-com">// a different body.</span>
+
+    <span class="tok-def">other_body</span> <span class="tok-op">::</span> <span class="tok-dir">#string</span> DONE
+<span class="tok-str">        print("    ... iteration? Squaring and adding 1!\n");</span>
+<span class="tok-str">        counter = (counter * counter) + 1;</span>
+<span class="tok-str">    DONE</span>
+
+    bookender<span class="tok-op">(</span>preamble<span class="tok-op">,</span> other_body<span class="tok-op">,</span> postamble<span class="tok-op">,</span> <span class="tok-num">7</span><span class="tok-op">);</span>
+
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>#insert works inside struct definitions, and even inside the global scope if you want to put it there. Here we can make a struct that generates default values for its array, and those values go into the struct's initializer:</p></div>
+<div class="lit-code"><div class="lit-lines">lines 87–131</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">generate_assignments</span> <span class="tok-op">::</span> <span class="tok-op">(</span>name<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">,</span> N<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>
+    builder<span class="tok-op">:</span> String_Builder<span class="tok-op">;</span>  <span class="tok-com">// We will use this to concatenate a potentially big string.</span>
+
+    <span class="tok-kw">for</span> <span class="tok-num">0</span><span class="tok-op">..</span>N<span class="tok-op">-</span><span class="tok-num">1</span> <span class="tok-op">{</span>
+        print_to_builder<span class="tok-op">(*</span>builder<span class="tok-op">,</span> <span class="tok-str">"%[%] = %;\n"</span><span class="tok-op">,</span> name<span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">,</span> xx <span class="tok-op">(</span><span class="tok-kw">it</span><span class="tok-op">*</span><span class="tok-kw">it</span><span class="tok-op">));</span>
+    <span class="tok-op">}</span>
+
+    result <span class="tok-op">:=</span> builder_to_string<span class="tok-op">(*</span>builder<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"generate_assignments('%', %) outputted this:\n%\n"</span><span class="tok-op">,</span> name<span class="tok-op">,</span> N<span class="tok-op">,</span> result<span class="tok-op">);</span>
+
+    <span class="tok-kw">return</span> result<span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-typedef">Holder</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">(</span>N<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    floats<span class="tok-op">:</span> <span class="tok-op">[</span>N<span class="tok-op">]</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+
+    <span class="tok-dir">#insert</span> <span class="tok-dir">#run</span> generate_assignments<span class="tok-op">(</span><span class="tok-str">"floats"</span><span class="tok-op">,</span> N<span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-def">holder_example</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    holder<span class="tok-op">:</span> Holder<span class="tok-op">(</span><span class="tok-num">5</span><span class="tok-op">);</span>
+
+    <span class="tok-kw">for</span> <span class="tok-num">0</span><span class="tok-op">..</span>holder<span class="tok-op">.</span>N<span class="tok-op">-</span><span class="tok-num">1</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"holder.floats[%] == %\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">,</span> holder<span class="tok-op">.</span>floats<span class="tok-op">[</span><span class="tok-kw">it</span><span class="tok-op">]);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// Instead of generating float assignments for a Holder,</span>
+    <span class="tok-com">// let's use the same generator here to make an array of a different length</span>
+    <span class="tok-com">// in this procedure, on the stack, and it has a different name and a</span>
+    <span class="tok-com">// different type! generate_assigments uses an auto-cast, so we</span>
+    <span class="tok-com">// can pass integers, or whatever!</span>
+
+    <span class="tok-def">ITEMS</span> <span class="tok-op">::</span> <span class="tok-num">7</span><span class="tok-op">;</span>
+    ting_tanglers<span class="tok-op">:</span> <span class="tok-op">[</span>ITEMS<span class="tok-op">]</span> <span class="tok-kw">u16</span><span class="tok-op">;</span>
+
+    <span class="tok-dir">#insert</span> <span class="tok-dir">#run</span> generate_assignments<span class="tok-op">(</span><span class="tok-str">"ting_tanglers"</span><span class="tok-op">,</span> ITEMS<span class="tok-op">);</span>
+
+    <span class="tok-kw">for</span> <span class="tok-num">0</span><span class="tok-op">..</span>ITEMS<span class="tok-op">-</span><span class="tok-num">1</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"ting_tanglers[%] == %\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">,</span> ting_tanglers<span class="tok-op">[</span><span class="tok-kw">it</span><span class="tok-op">]);</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>That seems like a funky example, but here's a more-applicable one that is schematically just like Holder above: We can make an N-dimensional square matrix whose default value is the identity. Note that this matrix does not have a 'constructor' as you'd have in a language like C++; the elements just get written in its initializer, which does not require code to be run at runtime. (The matrix's default value is representable in static readonly memory, and any instance of the matrix can be initialized with a single memcpy, for example.)</p></div>
+<div class="lit-code"><div class="lit-lines">lines 142–171</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-typedef">Matrix</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">(</span>N<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    elements<span class="tok-op">:</span> <span class="tok-op">[</span>N<span class="tok-op">*</span>N<span class="tok-op">]</span> <span class="tok-kw">float</span><span class="tok-op">;</span>          <span class="tok-com">// These will be initialized to 0.</span>
+
+    <span class="tok-dir">#insert</span> <span class="tok-dir">#run</span> set_diagonals_to_1<span class="tok-op">(</span>N<span class="tok-op">);</span>  <span class="tok-com">// Setting diagonal elements to 1 makes this the identity matrix.</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">set_diagonals_to_1</span> <span class="tok-op">::</span> <span class="tok-op">(</span>N<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>
+    builder<span class="tok-op">:</span> String_Builder<span class="tok-op">;</span>
+
+    <span class="tok-kw">for</span> <span class="tok-num">0</span><span class="tok-op">..</span>N<span class="tok-op">-</span><span class="tok-num">1</span> <span class="tok-op">{</span>
+        print_to_builder<span class="tok-op">(*</span>builder<span class="tok-op">,</span> <span class="tok-str">"elements[%] = 1;\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">*</span>N<span class="tok-op">+</span><span class="tok-kw">it</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-kw">return</span> builder_to_string<span class="tok-op">(*</span>builder<span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">matrix_example</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    m<span class="tok-op">:</span> Matrix<span class="tok-op">(</span><span class="tok-num">5</span><span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"The matrix contains:\n"</span><span class="tok-op">);</span>
+    <span class="tok-kw">for</span> j<span class="tok-op">:</span> <span class="tok-num">0</span><span class="tok-op">..</span><span class="tok-num">4</span> <span class="tok-op">{</span>
+        <span class="tok-kw">for</span> i<span class="tok-op">:</span> <span class="tok-num">0</span><span class="tok-op">..</span><span class="tok-num">4</span> <span class="tok-op">{</span>
+            print<span class="tok-op">(</span><span class="tok-str">"%  "</span><span class="tok-op">,</span> m<span class="tok-op">.</span>elements<span class="tok-op">[</span>j<span class="tok-op">*</span><span class="tok-num">5</span><span class="tok-op">+</span>i<span class="tok-op">]);</span>
+        <span class="tok-op">}</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>So far we have been using #insert in structs just to set values, but you can do some pretty wacky stuff. Here we'll generate a struct type just given an array of types and names:</p></div>
+<div class="lit-code"><div class="lit-lines">lines 176–254</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-typedef">Container</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">(</span>s<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-dir">#insert</span> s<span class="tok-op">;</span>  <span class="tok-com">// Whatever we pass as s is the body of the struct ... and that's all!</span>
+<span class="tok-op">}</span>
+
+<span class="tok-typedef">Name_And_Type</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>  <span class="tok-com">// This is going to hold the bindings we want to use to make a struct.</span>
+    name<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">;</span>
+    type<span class="tok-op">:</span> <span class="tok-kw">Type</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">container_example</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-def">make_bindings</span> <span class="tok-op">::</span> <span class="tok-op">(</span>array<span class="tok-op">:</span> <span class="tok-op">[]</span> Name_And_Type<span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>
+        builder<span class="tok-op">:</span> String_Builder<span class="tok-op">;</span>
+
+        <span class="tok-kw">for</span> array  print_to_builder<span class="tok-op">(*</span>builder<span class="tok-op">,</span> <span class="tok-str">"%: %;\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">.</span>name<span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">.</span>type<span class="tok-op">);</span>
+
+        <span class="tok-kw">return</span> builder_to_string<span class="tok-op">(*</span>builder<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+
+    <span class="tok-def">fill_array</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">-&gt;</span> <span class="tok-op">[]</span> Name_And_Type <span class="tok-op">{</span>
+        array<span class="tok-op">:</span> <span class="tok-op">[..]</span> Name_And_Type<span class="tok-op">;</span>
+
+        x <span class="tok-op">:=</span> array_add<span class="tok-op">(*</span>array<span class="tok-op">);</span>
+        x<span class="tok-op">.</span>name <span class="tok-op">=</span> <span class="tok-str">"hello"</span><span class="tok-op">;</span>
+        x<span class="tok-op">.</span>type <span class="tok-op">=</span> <span class="tok-kw">string</span><span class="tok-op">;</span>
+
+        x <span class="tok-op">=</span> array_add<span class="tok-op">(*</span>array<span class="tok-op">);</span>
+        x<span class="tok-op">.</span>name <span class="tok-op">=</span> <span class="tok-str">"sailor"</span><span class="tok-op">;</span>
+        x<span class="tok-op">.</span>type <span class="tok-op">=</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+
+        x <span class="tok-op">=</span> array_add<span class="tok-op">(*</span>array<span class="tok-op">);</span>
+        x<span class="tok-op">.</span>name <span class="tok-op">=</span> <span class="tok-str">"whatever"</span><span class="tok-op">;</span>
+        x<span class="tok-op">.</span>type <span class="tok-op">=</span> <span class="tok-op">*[</span><span class="tok-num">17</span><span class="tok-op">]</span> <span class="tok-op">**</span><span class="tok-kw">void</span><span class="tok-op">;</span>
+
+        <span class="tok-kw">return</span> array<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-def">string_1</span>  <span class="tok-op">::</span> <span class="tok-dir">#run</span> make_bindings<span class="tok-op">(</span>fill_array<span class="tok-op">());</span>
+    container_1<span class="tok-op">:</span> Container<span class="tok-op">(</span>string_1<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"container_1 is: %\n"</span><span class="tok-op">,</span> container_1<span class="tok-op">);</span>
+
+    <span class="tok-com">// Since these are strings, we can goof around;</span>
+    <span class="tok-com">// for example, let's change each name so that they</span>
+    <span class="tok-com">// are capitalized, except for 'e' and 'o':</span>
+
+    <span class="tok-def">kinda_capitalize</span> <span class="tok-op">::</span> <span class="tok-op">(</span>a<span class="tok-op">:</span> <span class="tok-op">[]</span> Name_And_Type<span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-op">[]</span> Name_And_Type <span class="tok-op">{</span>
+        <span class="tok-def">kinda_capitalize</span> <span class="tok-op">::</span> <span class="tok-op">(</span>s<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>
+            t <span class="tok-op">:=</span> copy_string<span class="tok-op">(</span>s<span class="tok-op">);</span>
+
+            <span class="tok-kw">for</span> i<span class="tok-op">:</span> <span class="tok-num">0</span><span class="tok-op">..</span>t<span class="tok-op">.</span>count<span class="tok-op">-</span><span class="tok-num">1</span> <span class="tok-op">{</span>
+                c <span class="tok-op">:=</span> t<span class="tok-op">[</span>i<span class="tok-op">];</span>
+                <span class="tok-kw">if</span> c <span class="tok-op">==</span> <span class="tok-dir">#char</span> <span class="tok-str">"o"</span> <span class="tok-kw">continue</span><span class="tok-op">;</span>
+                <span class="tok-kw">if</span> c <span class="tok-op">==</span> <span class="tok-dir">#char</span> <span class="tok-str">"e"</span> <span class="tok-kw">continue</span><span class="tok-op">;</span>
+
+                <span class="tok-kw">if</span> <span class="tok-op">(</span>c <span class="tok-op">&gt;=</span> <span class="tok-dir">#char</span> <span class="tok-str">"a"</span><span class="tok-op">)</span> <span class="tok-op">&amp;&amp;</span> <span class="tok-op">(</span>c <span class="tok-op">&lt;=</span> <span class="tok-dir">#char</span> <span class="tok-str">"z"</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+                    c <span class="tok-op">-=</span> <span class="tok-num">32</span><span class="tok-op">;</span>  <span class="tok-com">// Lower-case!</span>
+                <span class="tok-op">}</span>
+
+                t<span class="tok-op">[</span>i<span class="tok-op">]</span> <span class="tok-op">=</span> c<span class="tok-op">;</span>
+            <span class="tok-op">}</span>
+
+            <span class="tok-kw">return</span> t<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+
+        <span class="tok-kw">for</span> <span class="tok-op">*</span> a <span class="tok-op">{</span>
+            <span class="tok-kw">it</span><span class="tok-op">.</span>name <span class="tok-op">=</span> kinda_capitalize<span class="tok-op">(</span><span class="tok-kw">it</span><span class="tok-op">.</span>name<span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+
+        <span class="tok-kw">return</span> a<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-def">string_2</span>  <span class="tok-op">::</span> <span class="tok-dir">#run</span> make_bindings<span class="tok-op">(</span>kinda_capitalize<span class="tok-op">(</span>fill_array<span class="tok-op">()));</span>
+    container_2<span class="tok-op">:</span> Container<span class="tok-op">(</span>string_2<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"container_2 is: %\n"</span><span class="tok-op">,</span> container_2<span class="tok-op">);</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>#insert's argument has to be known to the compiler at compile-time! You can't #insert code at runtime, because this is a statically-typed language where all code is resolved at compile-time.</p>
+<p>Uncommenting the following procedure will generate an error, because it's trying to insert a runtime argument. (Try it!)</p>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">uncomment_me</span> <span class="tok-op">::</span> <span class="tok-op">(</span>s<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-dir">#insert</span> s<span class="tok-op">;</span></code></pre></div>
+<p>}</p>
+<p>#insert can operate on Code that is already represented as a tree, in memory -- in the same format that you see the code from the message loop of a metaprogram. Not quite all the features are in place for easy manipulation of the Code type, but it's coming soon.</p>
+<p>Here we use a macro to do some code N times, with the majority of the executions of the Code argument happening in an unrolled body, to minimize loop overhead:</p></div>
+<div class="lit-code"><div class="lit-lines">lines 279–305</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">loop_unroll</span> <span class="tok-op">::</span> <span class="tok-op">(</span>n<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">,</span> <span class="tok-kw">code</span><span class="tok-op">:</span> Code<span class="tok-op">)</span> <span class="tok-dir">#expand</span> <span class="tok-op">{</span>
+    <span class="tok-def">UNROLL_SIZE</span> <span class="tok-op">::</span> <span class="tok-num">4</span><span class="tok-op">;</span>
+
+    big_loops   <span class="tok-op">:=</span> n <span class="tok-op">/</span> UNROLL_SIZE<span class="tok-op">;</span>
+    small_loops <span class="tok-op">:=</span> n <span class="tok-op">%</span> UNROLL_SIZE<span class="tok-op">;</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"[unroll]:\n"</span><span class="tok-op">);</span>
+    <span class="tok-kw">for</span> <span class="tok-num">1</span><span class="tok-op">..</span>big_loops <span class="tok-op">{</span>
+        <span class="tok-com">// We just paste the code in 4 times, so that we have no overhead between the iterations.</span>
+        <span class="tok-dir">#insert</span> <span class="tok-kw">code</span><span class="tok-op">;</span>
+        <span class="tok-dir">#insert</span> <span class="tok-kw">code</span><span class="tok-op">;</span>
+        <span class="tok-dir">#insert</span> <span class="tok-kw">code</span><span class="tok-op">;</span>
+        <span class="tok-dir">#insert</span> <span class="tok-kw">code</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"[remainder]:\n"</span><span class="tok-op">);</span>
+    <span class="tok-kw">for</span> <span class="tok-num">1</span><span class="tok-op">..</span>small_loops <span class="tok-op">{</span>
+        <span class="tok-dir">#insert</span> <span class="tok-kw">code</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">unroll_example</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    x <span class="tok-op">:=</span> <span class="tok-num">3</span><span class="tok-op">;</span>
+    loop_unroll<span class="tok-op">(</span><span class="tok-num">9</span><span class="tok-op">,</span> <span class="tok-dir">#code</span> <span class="tok-op">{</span> x <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span> print<span class="tok-op">(</span><span class="tok-str">"x is now %.\n"</span><span class="tok-op">,</span> x<span class="tok-op">);</span> <span class="tok-op">});</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>Show #insert in polymorphic structs and procedures.</p>
+<p>So far, we've just been using #insert at the statement level, but you can use it at the expression level also:</p></div>
+<div class="lit-code"><div class="lit-lines">lines 312–465</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">expression_inserts</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-def">factorial</span> <span class="tok-op">::</span> <span class="tok-op">(</span>n<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">int</span> <span class="tok-op">{</span>
+        <span class="tok-kw">if</span> n <span class="tok-op">&lt;=</span> <span class="tok-num">1</span> <span class="tok-kw">return</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+        <span class="tok-kw">return</span> n <span class="tok-op">*</span> factorial<span class="tok-op">(</span>n<span class="tok-op">-</span><span class="tok-num">1</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-def">a</span> <span class="tok-op">::</span> <span class="tok-str">"factorial(7);"</span><span class="tok-op">;</span>  <span class="tok-com">// But the expression has to parse with a semicolon as a statement on its own; this is kinda a weird thing that we will probably change.</span>
+
+    x <span class="tok-op">:=</span> <span class="tok-num">1</span> <span class="tok-op">-</span> <span class="tok-dir">#insert</span> a<span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"x = %\n"</span><span class="tok-op">,</span> x<span class="tok-op">);</span>
+
+
+    <span class="tok-com">// I heard you like #insert, so I put an #insert in your #insert:</span>
+
+    <span class="tok-def">b</span> <span class="tok-op">::</span> <span class="tok-str">"factorial(#insert argument);"</span><span class="tok-op">;</span>
+
+    <span class="tok-def">argument</span> <span class="tok-op">::</span> <span class="tok-str">"5;"</span><span class="tok-op">;</span>
+
+    x <span class="tok-op">=</span> <span class="tok-num">1</span> <span class="tok-op">+</span> <span class="tok-dir">#insert</span> b<span class="tok-op">;</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"x = %\n"</span><span class="tok-op">,</span> x<span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">multi_line_inserts</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// When using #insert at a statement level, you can insert strings that contain</span>
+    <span class="tok-com">// several statements, as we did above.</span>
+
+    <span class="tok-com">// But when you try to use #insert as an expression, only one expression can be</span>
+    <span class="tok-com">// in the string (otherwise, where would the other ones go?), and that expression</span>
+    <span class="tok-com">// has to be a thing that you could normally use as an expression.</span>
+
+    <span class="tok-com">// We can insert a string containing multiple statements:</span>
+    <span class="tok-def">multi_string</span> <span class="tok-op">::</span> <span class="tok-str">"a := 7; b := 5;"</span><span class="tok-op">;</span>
+    <span class="tok-dir">#insert</span> multi_string<span class="tok-op">;</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"a is %, b is %\n"</span><span class="tok-op">,</span> a<span class="tok-op">,</span> b<span class="tok-op">);</span>
+
+    <span class="tok-com">// But you can't #insert multiple statements at an expression level:</span>
+    <span class="tok-def">multi_expression</span> <span class="tok-op">::</span> <span class="tok-str">"7; 3; 5;"</span><span class="tok-op">;</span>
+
+    <span class="tok-com">// If you uncomment the assignment below, it is an error.</span>
+    <span class="tok-com">// x := #insert multi_expression;</span>
+    <span class="tok-com">// print("x is: %\n", x);</span>
+
+    <span class="tok-com">// Neither can you #insert a non-expression as an expression.</span>
+    <span class="tok-com">// For example:</span>
+
+    <span class="tok-def">decl</span> <span class="tok-op">::</span> <span class="tok-str">"y := 123.4;"</span><span class="tok-op">;</span>
+
+    <span class="tok-com">// We can insert decl at statement level as usual:</span>
+
+    <span class="tok-dir">#insert</span> decl<span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"y is: %\n"</span><span class="tok-op">,</span> y<span class="tok-op">);</span>
+
+    <span class="tok-com">// ... but, if you uncomment this assignment to z, it is an error!</span>
+    <span class="tok-com">// z := 1 + #insert decl;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">short_form</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    x <span class="tok-op">:=</span> <span class="tok-num">3</span><span class="tok-op">;</span>
+
+    <span class="tok-com">// There is a short-form "syntactic sugar" for #insert combined with #run.</span>
+
+    <span class="tok-com">// Suppose you want to say this:</span>
+
+    <span class="tok-def">make_the_string</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>  <span class="tok-com">// make_the_string needs to be before the following #insert, otherwise it would be blocked from looking up 'string', sigh!</span>
+        <span class="tok-kw">return</span> <span class="tok-str">"x *= x;"</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-dir">#insert</span> <span class="tok-dir">#run</span> make_the_string<span class="tok-op">();</span>
+
+    <span class="tok-com">// That's fine, but maybe you'd like it to be shorter; also, there can in some</span>
+    <span class="tok-com">// cases be a problem with looking up the result of make_the_string(), if</span>
+    <span class="tok-com">// other #inserts are happening in the same scope (because, for example,</span>
+    <span class="tok-com">// those #inserts might add overloads of make_the_string, which could potentially</span>
+    <span class="tok-com">// change the result of that procedure call! This is an area of the language</span>
+    <span class="tok-com">// we will be experimenting with in the future.)</span>
+
+    <span class="tok-com">// To eliminate the need for a name lookup, you can write the procedure in a</span>
+    <span class="tok-com">// nameless way, like this:</span>
+
+    <span class="tok-dir">#insert</span> <span class="tok-dir">#run</span> <span class="tok-op">()</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>
+        <span class="tok-kw">return</span> <span class="tok-str">"x *= x;"</span><span class="tok-op">;</span>
+    <span class="tok-op">}();</span>
+
+    <span class="tok-com">// This looks a little messy, though. There's a lot of punctuation. The }() looks</span>
+    <span class="tok-com">// weird, but it means, take this procedure expression and invoke it with no arguments --</span>
+    <span class="tok-com">// it is the same as saying f(), but with the anonymous procedure where f would go.</span>
+
+    <span class="tok-com">// There is a special short form of #insert that lets us remove some of the punctuation:</span>
+
+    <span class="tok-dir">#insert</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>
+        <span class="tok-kw">return</span> <span class="tok-str">"x *= x;"</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// This is exactly equivalent to the previous version. It just says, here's a procedure body</span>
+    <span class="tok-com">// that returns a string, we don't need to write arguments because there aren't any, and</span>
+    <span class="tok-com">// we don't need to explicitly call it because you know we want to do that. Just run this</span>
+    <span class="tok-com">// code and give me the string.</span>
+
+    <span class="tok-com">// Of course if you are just inserting a literal string like we have shown here, there is</span>
+    <span class="tok-com">// no reason to put the code, but, the idea is that you use the code to generate a string</span>
+    <span class="tok-com">// that is not known in advance.</span>
+
+
+    <span class="tok-com">// You can also use this short form with Code:</span>
+
+    <span class="tok-dir">#insert</span> <span class="tok-op">-&gt;</span> Code <span class="tok-op">{</span>
+        <span class="tok-kw">return</span> <span class="tok-dir">#code</span> x <span class="tok-op">=</span> <span class="tok-op">(</span>x <span class="tok-op">*</span> <span class="tok-num">10</span><span class="tok-op">)</span> <span class="tok-op">+</span> <span class="tok-num">3495</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"short_form leaves x at %\n"</span><span class="tok-op">,</span> x<span class="tok-op">);</span>
+    <span class="tok-kw">assert</span><span class="tok-op">(</span>x <span class="tok-op">==</span> <span class="tok-num">69105</span><span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-def">main</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    some_procedure<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    bookender_example<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    holder_example<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    matrix_example<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    container_example<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    unroll_example<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    expression_inserts<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    multi_line_inserts<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    short_form<span class="tok-op">();</span>
+<span class="tok-op">}</span></code></pre></div></div>
+</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/600_insert/600_insert.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/560_no_reset.html"><span class="pn-label">Previous</span>← #no_reset</a></div><div><a class="next" href="../how-to/630_compiler_get_nodes.html"><span class="pn-label">Next</span>Compiler Get Nodes →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

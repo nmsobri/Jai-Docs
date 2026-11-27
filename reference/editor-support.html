@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Editor Support · Jai</title>
+<meta name="description" content="Visual Studio natvis visualizers for Jai, and how to install them.">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="active" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>Reference</h2><ul><li><a href="../reference/getting-started.html">Getting Started</a></li><li><a href="../reference/compiler.html">Compiler &amp; CLI</a></li><li><a href="../reference/changelog.html">Changelog</a></li><li><a class="active" href="../reference/editor-support.html">Editor Support</a></li><li><a href="../reference/distribution.html">Distribution Layout</a></li></ul><h2>Elsewhere</h2><ul><li><a href="../how-to/index.html">How-To Book</a></li><li><a href="../stdlib/index.html">Standard Library</a></li><li><a href="../examples/index.html">Examples</a></li><li><a href="../search.html">Search</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<p class="kicker">Reference · editor_support/</p>
+<h1 class="page-title">Editor Support</h1>
+<p class="page-intro">The distribution currently ships debugger visualizers for Microsoft Visual Studio. They make Jai arrays, strings, Type_Infos, and some Math types readable in the watch window.</p>
+<div class="prose"><p>Here we have a natvis file for Microsoft Visual Studio, which you can use to make debugging a bit nicer.</p>
+<p>Instructions for how to install or customize a natvis file are available here: <a href="https://docs.microsoft.com/en-us/visualstudio/debugger/create-custom-views-of-native-objects">https://docs.microsoft.com/en-us/visualstudio/debugger/create-custom-views-of-native-objects</a></p>
+<p>The short instructions for using this natvis file are:</p>
+<ol><li>Copy jai.natvis and jai.natstepfilter to "%USERPROFILE%\Documents\Visual Studio 2022\Visualizers" or whatever the equivalent is for your version of Visual Studio.</li><li>When compiling your project, pass -natvis as a parameter to the jai compiler.  For example, "jai first.jai -natvis"</li></ol>
+<p>If you've done this correctly, when you debug in Visual Studio you should see nicer views in the watch window for arrays, strings, Type_Infos and some Math module types.</p></div>
+<h2>Files</h2>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>Size</th></tr></thead><tbody><tr><td><a href="../assets/editor_support/msvc/README.txt">msvc/README.txt</a></td><td>801 B</td></tr><tr><td><a href="../assets/editor_support/msvc/jai.natstepfilter">msvc/jai.natstepfilter</a></td><td>557 B</td></tr><tr><td><a href="../assets/editor_support/msvc/jai.natvis">msvc/jai.natvis</a></td><td>7.0 KB</td></tr></tbody></table></div>
+<div class="callout"><b>Using natvis.</b> Copy <code>jai.natvis</code> and <code>jai.natstepfilter</code> into your Visual Studio visualizers folder, then compile with <code>jai first.jai -natvis</code>. The files are included in this site under <code>assets/editor_support/</code> as well as in the distribution.</div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

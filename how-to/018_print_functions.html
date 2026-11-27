@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Print Functions · Jai</title>
+<meta name="description" content="So far you&#x27;ve seen us use the &#x27;print&#x27; function a bunch of times. &#x27;print&#x27; is one of a small family of functions that are used to output or format strings.">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a class="active" href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>Print Functions</span></nav>
+<p class="kicker">Chapter 018</p>
+<h1 class="page-title">Print Functions</h1>
+<p class="page-intro">So far you've seen us use the 'print' function a bunch of times. 'print' is one of a small family of functions that are used to output or format strings.</p>
+<div class="chips"><span class="chip">018_print_functions.jai</span><span class="chip">570 lines</span><a class="chip cat" href="../how-to/018_print_functions/018_print_functions.jai.html">Full source</a></div>
+<div class="literate">
+<div class="lit-code"><div class="lit-lines">lines 1–571</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">the_basic_functions</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// So far you've seen us use the 'print' function a bunch of times. 'print' is one of a small family</span>
+    <span class="tok-com">// of functions that are used to output or format strings.</span>
+
+    <span class="tok-com">// 'print' is defined in modules/Basic, and is a good thing to call</span>
+    <span class="tok-com">// if you want to write strings directly to the standard output or console:</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// print :: (format_string: string, args: .. Any) -&gt; bytes_printed: s64;</span>
+
+    value <span class="tok-op">:=</span> <span class="tok-num">69105</span><span class="tok-op">;</span>
+    bytes_printed <span class="tok-op">:=</span> print<span class="tok-op">(</span><span class="tok-str">"This is a string where we print the value %.\n"</span><span class="tok-op">,</span> value<span class="tok-op">);</span>
+
+    <span class="tok-com">// Suppose that instead of printing a string, you just want to create a string,</span>
+    <span class="tok-com">// that you can write to a file, store somewhere in memory, or whatever else.</span>
+    <span class="tok-com">// Then you can call 'sprint'. It makes the same string as print would,</span>
+    <span class="tok-com">// but returns it back to you instead of outputting it. The memory for this string</span>
+    <span class="tok-com">// is allocated using context.allocator.</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// sprint :: (format_string: string, args: .. Any) -&gt; string;</span>
+
+    sprint_result <span class="tok-op">:=</span> sprint<span class="tok-op">(</span><span class="tok-str">"This is like calling print (which outputted % bytes), but without outputting the string)."</span><span class="tok-op">,</span> bytes_printed<span class="tok-op">);</span>
+
+    <span class="tok-com">// Because we have this string in memory, we can do stuff like modify it in a silly way;</span>
+    <span class="tok-com">// let's replace all spaces with underscores:</span>
+    <span class="tok-kw">for</span> i<span class="tok-op">:</span> <span class="tok-num">0</span><span class="tok-op">..</span>sprint_result<span class="tok-op">.</span>count <span class="tok-op">-</span> <span class="tok-num">1</span> <span class="tok-op">{</span>
+        <span class="tok-kw">if</span> sprint_result<span class="tok-op">[</span>i<span class="tok-op">]</span> <span class="tok-op">==</span> <span class="tok-dir">#char</span> <span class="tok-str">" "</span>  sprint_result<span class="tok-op">[</span>i<span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-dir">#char</span> <span class="tok-str">"_"</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"sprint_result is: %\n"</span><span class="tok-op">,</span> sprint_result<span class="tok-op">);</span>
+    
+    <span class="tok-kw">defer</span> free<span class="tok-op">(</span>sprint_result<span class="tok-op">);</span>  <span class="tok-com">// Make sure we free this string before we return; otherwise it's a leak!</span>
+
+    <span class="tok-com">// Maybe you want to sprint, but want to fire-and-forget without having to think</span>
+    <span class="tok-com">// about freeing the memory. Then you can use 'tprint', which is just like 'sprint'</span>
+    <span class="tok-com">// except that the memory for the string is allocated from Temporary_Storage.</span>
+    <span class="tok-com">// (Temporary storage was covered in 012_temporary_storage.jai).</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// tprint :: (format_string: string, args: .. Any) -&gt; string;</span>
+
+    tprint_result <span class="tok-op">:=</span> tprint<span class="tok-op">(</span><span class="tok-str">"The last string we created was '%'."</span><span class="tok-op">,</span> sprint_result<span class="tok-op">);</span>
+
+    <span class="tok-com">// Let's modify tprint_result in another silly way.</span>
+    <span class="tok-kw">for</span> i<span class="tok-op">:</span> <span class="tok-num">0</span><span class="tok-op">..</span>tprint_result<span class="tok-op">.</span>count <span class="tok-op">-</span> <span class="tok-num">1</span> <span class="tok-op">{</span>
+        <span class="tok-kw">if</span> tprint_result<span class="tok-op">[</span>i<span class="tok-op">]</span> <span class="tok-op">==</span> <span class="tok-dir">#char</span> <span class="tok-str">"s"</span>  tprint_result<span class="tok-op">[</span>i<span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-dir">#char</span> <span class="tok-str">"S"</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// Because this is a demo, and we want the result to be visual, we'll use print to output it.</span>
+    <span class="tok-com">// But, in a real program you might do a lot of other things with it.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"%\n"</span><span class="tok-op">,</span> tprint_result<span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">building_your_own</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+
+    <span class="tok-com">// If you want to build your own print function that does something different, but</span>
+    <span class="tok-com">// that uses the underlying machinery of print(), you can pass a String_Builder as</span>
+    <span class="tok-com">// the first argument (which calls a different overload of print());</span>
+    <span class="tok-com">// later, call builder_to_string to get the output:</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// print :: (builder:  *String_Builder, format_string: string, args: .. Any) -&gt; bool;</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// builder_to_string :: (builder: *String_Builder, allocator := context.allocator, extra_bytes_to_prepend := 0, do_reset := true) -&gt; string;</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// The String_Builder is a data structure that represents a string as a series of buckets of memory,</span>
+    <span class="tok-com">// so that you can make potentially very long strings without having to take penalties of</span>
+    <span class="tok-com">// copying the data to expand it.</span>
+    <span class="tok-com">//</span>
+    <span class="tok-def">reversed_sprint</span> <span class="tok-op">::</span> <span class="tok-op">(</span>format_string<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">,</span> args<span class="tok-op">:</span> <span class="tok-op">..</span> <span class="tok-kw">Any</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>
+        builder<span class="tok-op">:</span> String_Builder<span class="tok-op">;</span>
+
+        print<span class="tok-op">(*</span>builder<span class="tok-op">,</span> format_string<span class="tok-op">,</span> <span class="tok-op">..</span>args<span class="tok-op">);</span>
+
+        <span class="tok-com">// This is a silly example because we could have just called sprint then reversed it,</span>
+        <span class="tok-com">// but, this is just to show that you have other options.</span>
+        s <span class="tok-op">:=</span> builder_to_string<span class="tok-op">(*</span>builder<span class="tok-op">);</span>
+
+        <span class="tok-com">// Reverse the string.</span>
+        <span class="tok-kw">for</span> i<span class="tok-op">:</span> <span class="tok-num">0</span><span class="tok-op">..</span>s<span class="tok-op">.</span>count<span class="tok-op">/</span><span class="tok-num">2</span><span class="tok-op">-</span><span class="tok-num">1</span> <span class="tok-op">{</span>
+            Swap<span class="tok-op">(*</span>s<span class="tok-op">[</span>i<span class="tok-op">],</span> <span class="tok-op">*</span>s<span class="tok-op">[</span>s<span class="tok-op">.</span>count<span class="tok-op">-</span><span class="tok-num">1</span><span class="tok-op">-</span>i<span class="tok-op">]);</span>
+        <span class="tok-op">}</span>
+
+        <span class="tok-kw">return</span> s<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    value <span class="tok-op">:=</span> <span class="tok-num">12345</span><span class="tok-op">;</span>
+    reversed <span class="tok-op">:=</span> reversed_sprint<span class="tok-op">(</span><span class="tok-str">"This is a test of Reverse Printing! (For value %.)"</span><span class="tok-op">,</span> value<span class="tok-op">);</span>
+
+    <span class="tok-com">// We have the value in memory, so we could do whatever we want with it, but,</span>
+    <span class="tok-com">// because this is a simple demo, we'll just output the result:</span>
+    print<span class="tok-op">(</span><span class="tok-str">"reversed_print yielded '%'.\n"</span><span class="tok-op">,</span> reversed<span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">formatting</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// The first argument to one of these print functions is the format string,</span>
+    <span class="tok-com">// which contains whatever you know in advance about what you want to print,</span>
+    <span class="tok-com">// along with markers for places to insert the things that you only know at runtime.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"The address in memory of 'building_your_own' is 0x%.\n"</span><span class="tok-op">,</span> <span class="tok-kw">cast</span><span class="tok-op">(*</span><span class="tok-kw">void</span><span class="tok-op">)</span> building_your_own<span class="tok-op">);</span>  <span class="tok-com">// The % says where to put the address of this procedure, which we don't know at compile-time! Cast to *void so we don't get the 'procedure' part.</span>
+
+    <span class="tok-com">// Every % in the format string will advance you to the next argument in the sequence,</span>
+    <span class="tok-com">// starting with the first argument after the format string:</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"The sequence is: % % % % %\n"</span><span class="tok-op">,</span> <span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">2</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-str">"Hello"</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// Sometimes you might want to refer to values out-of-order, or use a value more than once.</span>
+    <span class="tok-com">// To do this, you can put a number after the % to indicate the argument index.</span>
+    <span class="tok-com">// (There must be no whitespace or any other character between the % and the argument number).</span>
+    <span class="tok-com">// Argument 1 is the first argument after the format string:</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"The sequence is: %5 %4 %3 %2 %1\n"</span><span class="tok-op">,</span> <span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">2</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-str">"Hello"</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"The sequence is: %1 %2 %3 %4 %4 %5 %4 %4 %3 %1\n"</span><span class="tok-op">,</span> <span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">2</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-str">"Hello"</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// If, after using a numbered % indicator, you then use a % without a number,</span>
+    <span class="tok-com">// it will just pick the next argument in the sequence.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"The sequence is: %2 % % % %1 % %\n"</span><span class="tok-op">,</span> <span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">2</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-str">"Hello"</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">);</span>
+
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// Referring to arguments by index in this way is especially useful</span>
+    <span class="tok-com">// for internationalizing programs, where you might want to translate one phrase</span>
+    <span class="tok-com">// into many languages, and those language phrase things in different orders.</span>
+    <span class="tok-com">// Below, %1 goes first in English, but it goes second in Japanese.</span>
+    
+    <span class="tok-com">// We don't have to change our code to output things in different orders</span>
+    <span class="tok-com">// for different languages; we just change the strings, by swapping the</span>
+    <span class="tok-com">// program's string table from English to Japanese.</span>
+    
+    <span class="tok-def">LANGUAGES</span> <span class="tok-op">::</span> <span class="tok-kw">string</span><span class="tok-op">.[</span>
+        <span class="tok-str">"Give prize %1 to contestant %2."</span><span class="tok-op">,</span>
+        <span class="tok-str">"出場者%2に賞金%1を与えます。"</span>
+    <span class="tok-op">];</span>
+
+    <span class="tok-kw">for</span> LANGUAGES <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-kw">it</span><span class="tok-op">,</span> <span class="tok-num">8</span><span class="tok-op">,</span> <span class="tok-num">37</span><span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// Using an argument index that's out of range, or using enough % markers to go past the number</span>
+    <span class="tok-com">// of argument, or providing too many arguments for your format string, are all </span>
+    <span class="tok-com">// common kinds of errors. The default metaprogram will catch these mistakes at compile-time.</span>
+
+    <span class="tok-com">// Why do we use argument numbers instead of variables? Wouldn't it be better just to use</span>
+    <span class="tok-com">// the names of variables in the format string, like some scripting languages do?</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// For example,</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">//     print("My name is ${name}.\n");</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// This is bad for several reasons. Firstly, since this is a strongly-statically-typed programming language,</span>
+    <span class="tok-com">// all references to variables are worked out at compile time. So routines like 'print' would have to have</span>
+    <span class="tok-com">// an extra layer of complication that processes strings, extracts the variable names, and invisibly</span>
+    <span class="tok-com">// inserts them into some array of things you need to print.</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// That would work ... until you decided to refactor your program, and change the name of the variable.</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// What's the problem with that, you might say? The name inside the string is right there, it's obvious!</span>
+    <span class="tok-com">// Well, you might miss it, or you might accidentally change the word 'name' in some string that didn't</span>
+    <span class="tok-com">// refer to a variable, it was just the word 'name'! The more of these you have to fix, the more likely</span>
+    <span class="tok-com">// is this kind of mistake.</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// But in a high-end program with internationalization, these strings are not even going to be written</span>
+    <span class="tok-com">// into the program in plaintext! They will be in some data file on disk (or worse, on a database you</span>
+    <span class="tok-com">// only get to over the network or something). So now you *can't* rename your local variables</span>
+    <span class="tok-com">// without introducing some heavy scrubbing of the data. And oh, because these strings are not</span>
+    <span class="tok-com">// built into the program, you can pretty much forget what I said above about being able to preprocess</span>
+    <span class="tok-com">// these to comply with strong typechecking. Because they're not available, you couldn't do that,</span>
+    <span class="tok-com">// so, you'd be reverting to a slow and weak type system for these variables, that would somehow</span>
+    <span class="tok-com">// have to be hooked into the rest of the language semantics. It'd be a mess!</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// And since these strings are not resident in the program, how do you even know what variables</span>
+    <span class="tok-com">// are being printed? Do the types of these variables matter? Any function with print statements</span>
+    <span class="tok-com">// becomes a landmine, where people are afraid to change the name of any local variable, or its type,</span>
+    <span class="tok-com">// or really anything about it. The last thing you want is for people to be afraid to edit code.</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// So, yeah. This is not the way we do it. You pass the arguments explicitly, and you refer to them</span>
+    <span class="tok-com">// by index.</span>
+
+
+    <span class="tok-com">// -------------- (smooth segue) --------------</span>
+
+    <span class="tok-com">// This style of print function comes from the tradition of C. But C has you put formatting</span>
+    <span class="tok-com">// details into the string (such as, how many digits of precision to write for a floating-point number),</span>
+    <span class="tok-com">// whereas here, we don't.</span>
+
+    <span class="tok-com">// One reason is type-safety. Part of the reason you put formatting in the string in C</span>
+    <span class="tok-com">// is to communicate the type, because C has no other way of knowing the type;</span>
+    <span class="tok-com">// if you get this wrong, it can be a messy printout of a value that looks like complete trash.</span>
+    <span class="tok-com">// In this language, the print function just knows the types of all the arguments you pass,</span>
+    <span class="tok-com">// so that kind of error can't happen, and you don't need to specify the type yourself.</span>
+
+    <span class="tok-com">// Another reason we don't put format details in the string</span>
+    <span class="tok-com">// is so that you can control formatting without having to do</span>
+    <span class="tok-com">// expensive and hard-to-understand dynamic creation of the format string, like C programs</span>
+    <span class="tok-com">// sometimes have to do. Instead, you can put the formatting onto the argument value</span>
+    <span class="tok-com">// using some special format structs. Let's make an example that prints some numbers</span>
+    <span class="tok-com">// in different formats:</span>
+
+
+    <span class="tok-def">SPEEDS</span>  <span class="tok-op">::</span> <span class="tok-kw">float</span><span class="tok-op">.[</span><span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">2.25193</span><span class="tok-op">,</span> <span class="tok-num">3.0</span> <span class="tok-op">/</span> <span class="tok-num">7.0</span><span class="tok-op">,</span> <span class="tok-num">10</span> <span class="tok-op">/</span> <span class="tok-num">9.0</span><span class="tok-op">];</span>
+    <span class="tok-def">WEIGHTS</span> <span class="tok-op">::</span> <span class="tok-kw">float</span><span class="tok-op">.[</span><span class="tok-num">22</span> <span class="tok-op">/</span> <span class="tok-num">7.0</span><span class="tok-op">,</span> <span class="tok-num">0.123456</span><span class="tok-op">,</span> <span class="tok-num">9.888777</span><span class="tok-op">,</span> <span class="tok-num">0</span><span class="tok-op">];</span>
+
+    <span class="tok-def">print_numbers</span> <span class="tok-op">::</span> <span class="tok-op">(</span>digits_a<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">,</span> values_a<span class="tok-op">:</span> <span class="tok-op">[]</span> <span class="tok-kw">float</span><span class="tok-op">,</span>
+                      digits_b<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">,</span> values_b<span class="tok-op">:</span> <span class="tok-op">[]</span> <span class="tok-kw">float</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+
+        <span class="tok-kw">assert</span><span class="tok-op">(</span>values_a<span class="tok-op">.</span>count <span class="tok-op">==</span> values_b<span class="tok-op">.</span>count<span class="tok-op">);</span>
+
+        <span class="tok-def">LEADING_WIDTH</span> <span class="tok-op">::</span> <span class="tok-num">4</span><span class="tok-op">;</span>
+        <span class="tok-kw">for</span> values_a <span class="tok-op">{</span>
+            print<span class="tok-op">(</span><span class="tok-str">"%   %\n"</span><span class="tok-op">,</span> formatFloat<span class="tok-op">(</span><span class="tok-kw">it</span><span class="tok-op">,</span>                 width<span class="tok-op">=</span>LEADING_WIDTH<span class="tok-op">,</span> trailing_width<span class="tok-op">=</span>digits_a<span class="tok-op">,</span> zero_removal<span class="tok-op">=.</span>NO<span class="tok-op">),</span>
+                             formatFloat<span class="tok-op">(</span>values_b<span class="tok-op">[</span><span class="tok-kw">it_index</span><span class="tok-op">],</span> width<span class="tok-op">=</span>LEADING_WIDTH<span class="tok-op">,</span> trailing_width<span class="tok-op">=</span>digits_b<span class="tok-op">,</span> zero_removal<span class="tok-op">=.</span>NO<span class="tok-op">));</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    print_numbers<span class="tok-op">(</span><span class="tok-num">3</span><span class="tok-op">,</span> SPEEDS<span class="tok-op">,</span> <span class="tok-num">4</span><span class="tok-op">,</span> WEIGHTS<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    print_numbers<span class="tok-op">(</span><span class="tok-num">4</span><span class="tok-op">,</span> SPEEDS<span class="tok-op">,</span> <span class="tok-num">2</span><span class="tok-op">,</span> WEIGHTS<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    print_numbers<span class="tok-op">(</span><span class="tok-num">2</span><span class="tok-op">,</span> SPEEDS<span class="tok-op">,</span> <span class="tok-num">2</span><span class="tok-op">,</span> WEIGHTS<span class="tok-op">);</span>
+
+    <span class="tok-com">// On the one hand, this way of specifying formatting is more verbose than the C version,</span>
+    <span class="tok-com">// which can be very very terse. (There are ways to do this that don't require so much</span>
+    <span class="tok-com">// typing, though, as we'll see in a bit).</span>
+
+    <span class="tok-com">// But you don't have to do gross stuff to create format strings; and it gives us</span>
+    <span class="tok-com">// a lot more freedom to add many more degrees of customization to many more data types,</span>
+    <span class="tok-com">// for example, data structures.</span>
+
+    <span class="tok-com">// Here we'll make a struct and configure it a few different ways:</span>
+
+    <span class="tok-typedef">Vector5</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        x<span class="tok-op">,</span> y<span class="tok-op">,</span> z<span class="tok-op">,</span> w<span class="tok-op">,</span> q<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+        name<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">;</span>
+        sector<span class="tok-op">:</span> <span class="tok-kw">u32</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    v <span class="tok-op">:=</span> Vector5<span class="tok-op">.{</span><span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">4.44</span><span class="tok-op">,</span> <span class="tok-num">9</span><span class="tok-op">,</span> <span class="tok-op">-</span><span class="tok-num">1</span><span class="tok-op">/</span><span class="tok-num">3.0</span><span class="tok-op">,</span> <span class="tok-num">0</span><span class="tok-op">,</span> <span class="tok-str">"Sailor"</span><span class="tok-op">,</span> <span class="tok-num">777</span><span class="tok-op">};</span>
+
+    <span class="tok-com">// First we'll print v in the default way:</span>
+    print<span class="tok-op">(</span><span class="tok-str">"v is %\n"</span><span class="tok-op">,</span> v<span class="tok-op">);</span>
+
+    <span class="tok-com">// Let's print it using newlines:</span>
+    print<span class="tok-op">(</span><span class="tok-str">"v is %\n"</span><span class="tok-op">,</span> formatStruct<span class="tok-op">(</span>v<span class="tok-op">,</span> use_newlines_if_long_form<span class="tok-op">=</span><span class="tok-kw">true</span><span class="tok-op">));</span>
+
+    <span class="tok-com">// Let's print it in a more-compact form:</span>
+    print<span class="tok-op">(</span><span class="tok-str">"v is %\n"</span><span class="tok-op">,</span> formatStruct<span class="tok-op">(</span>v<span class="tok-op">,</span> use_long_form_if_more_than_this_many_members<span class="tok-op">=</span><span class="tok-num">99</span><span class="tok-op">));</span>
+
+    <span class="tok-com">// Of course we can mix-and-match many of these parameters. You can see that we</span>
+    <span class="tok-com">// chose long names for readability. Once there are a lot of different data types to print,</span>
+    <span class="tok-com">// and many different options for each data type, format strings in the C style could</span>
+    <span class="tok-com">// become unreadable messes, especially for beginners. With long names, at least it says</span>
+    <span class="tok-com">// what it is doing!</span>
+
+    <span class="tok-com">// The format* functions return Formatter data structures, defined in modules/Print.</span>
+    <span class="tok-com">// The print functions know to use Formatters as control structures and not to print them.</span>
+
+
+    <span class="tok-com">// We mentioned earlier that there's a way to do this without so much typing.</span>
+
+    <span class="tok-com">// As mentioned in how_to/011_context.jai, there is a data structure called 'context'</span>
+    <span class="tok-com">// that goes (almost) everywhere and contains many useful items.</span>
+    <span class="tok-com">// If you are using the print functions in Basic, then context contains a member</span>
+    <span class="tok-com">// called 'print_style', which contains default Formatters that are used</span>
+    <span class="tok-com">// when you didn't pass one in the actual call to print().</span>
+
+    new_context <span class="tok-op">:=</span> <span class="tok-kw">context</span><span class="tok-op">;</span>
+    push_context new_context <span class="tok-op">{</span>  <span class="tok-com">// Make a new context, so if we screw around with print formatting, the changes don't affect the rest of the program.</span>
+        format_int <span class="tok-op">:=</span> <span class="tok-op">*</span><span class="tok-kw">context</span><span class="tok-op">.</span>print_style<span class="tok-op">.</span>default_format_int<span class="tok-op">;</span>  <span class="tok-com">// Get a pointer to this so we can play with it.</span>
+
+        <span class="tok-com">// Let's make some numbers to print:</span>
+        <span class="tok-def">NUMBERS</span> <span class="tok-op">::</span> <span class="tok-kw">u32</span><span class="tok-op">.[</span><span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">69105</span><span class="tok-op">,</span> <span class="tok-num">1491625</span><span class="tok-op">];</span>
+
+        <span class="tok-com">// Let's print them in the default way:</span>
+        print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+        <span class="tok-kw">for</span> NUMBERS print<span class="tok-op">(</span><span class="tok-str">"(%)\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+
+        <span class="tok-com">// Now let's tweak the default print style:</span>
+        format_int<span class="tok-op">.</span>base <span class="tok-op">=</span> <span class="tok-num">16</span><span class="tok-op">;</span>
+
+        <span class="tok-com">// Now let's print again:</span>
+        print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+        <span class="tok-kw">for</span> NUMBERS print<span class="tok-op">(</span><span class="tok-str">"(%)\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+
+        <span class="tok-com">// Subsequent calls to print continue to use this style, til we reset it:</span>
+        print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"I like the number %.\n"</span><span class="tok-op">,</span> <span class="tok-num">333</span><span class="tok-op">);</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"I also like the number %.\n"</span><span class="tok-op">,</span> <span class="tok-op">-</span><span class="tok-num">101</span><span class="tok-op">);</span>
+
+        <span class="tok-com">// Let's change the base and print again:</span>
+        format_int<span class="tok-op">.</span>base <span class="tok-op">=</span> <span class="tok-num">2</span><span class="tok-op">;</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+        <span class="tok-kw">for</span> NUMBERS print<span class="tok-op">(</span><span class="tok-str">"(%)\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+
+        <span class="tok-com">// Reset to base 10.</span>
+        format_int<span class="tok-op">.</span>base <span class="tok-op">=</span> <span class="tok-num">10</span><span class="tok-op">;</span>
+        print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"I like the number %.\n"</span><span class="tok-op">,</span> <span class="tok-num">333</span><span class="tok-op">);</span>
+
+
+        <span class="tok-com">//</span>
+        <span class="tok-com">// This way of controlling formatting also means you can control</span>
+        <span class="tok-com">// formatting of code you didn't write, and don't want to edit</span>
+        <span class="tok-com">// (so long as that code doesn't override the formatting!)</span>
+        <span class="tok-com">//</span>
+        <span class="tok-com">// We'll simulate this by calling a procedure at the bottom of the file.</span>
+        <span class="tok-com">// Pretend we don't want to edit 'vector_printer', or can't edit it!</span>
+        <span class="tok-com">//</span>
+
+        format_float <span class="tok-op">:=</span> <span class="tok-op">*</span><span class="tok-kw">context</span><span class="tok-op">.</span>print_style<span class="tok-op">.</span>default_format_float<span class="tok-op">;</span>  <span class="tok-com">// Get a pointer to this so we can play with it.</span>
+
+        <span class="tok-com">// Print with defaults.</span>
+        vector_printer<span class="tok-op">(</span>v<span class="tok-op">);</span>
+
+        <span class="tok-com">// Mess with formatting some:</span>
+        format_int<span class="tok-op">.</span>base <span class="tok-op">=</span> <span class="tok-num">36</span><span class="tok-op">;</span>
+        format_float<span class="tok-op">.</span>zero_removal <span class="tok-op">=</span> <span class="tok-op">.</span>ONE_ZERO_AFTER_DECIMAL<span class="tok-op">;</span>
+        format_float<span class="tok-op">.</span>trailing_width <span class="tok-op">=</span> <span class="tok-num">2</span><span class="tok-op">;</span>
+
+        <span class="tok-com">// Call again, this code where we cannot edit the format string,</span>
+        <span class="tok-com">// to print something different:</span>
+        vector_printer<span class="tok-op">(</span>v<span class="tok-op">);</span>
+
+        <span class="tok-com">// trailing_width plus zero_removal leaves weird spaces in the output right now.</span>
+        <span class="tok-com">// We will want to specify a nice way for these options to combine!</span>
+    <span class="tok-op">}</span>
+
+<span class="tok-op">}</span>
+
+<span class="tok-def">escapes</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// We use % to indicate pulling an argument from the argument list,</span>
+    <span class="tok-com">// as discussed above. But this means % is a control character inside</span>
+    <span class="tok-com">// our printed strings. What if we just want to output a string</span>
+    <span class="tok-com">// containing the actual character % inside it? We can use \%,</span>
+    <span class="tok-com">// which means to output a single % character.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"Everything is on sale for 50\% off!\n"</span><span class="tok-op">);</span>  <span class="tok-com">// Use \% to indicate one actual % in the string.</span>
+
+    <span class="tok-com">// "But wait," says someone in the audience who has a clear view of</span>
+    <span class="tok-com">// compilers, "the backslash codes are part of string parsing,</span>
+    <span class="tok-com">// so they are already processed long before the string gets to print().</span>
+    <span class="tok-com">// How does this work??"</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// The answer is that \% gets translated into secret ASCII code 0x1f.</span>
+    <span class="tok-com">// When print() sees secret ASCII code 0x1f, it outputs a %. It's</span>
+    <span class="tok-com">// like a little wormhole connecting these two systems together.</span>
+
+    <span class="tok-def">string_a</span> <span class="tok-op">::</span> <span class="tok-str">"\% is my favorite character."</span><span class="tok-op">;</span>
+    <span class="tok-def">string_b</span> <span class="tok-op">::</span> <span class="tok-str">"\x1f is my favorite character too!!"</span><span class="tok-op">;</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"The ASCII value of string_a[0] is: %\n"</span><span class="tok-op">,</span> formatInt<span class="tok-op">(</span>string_a<span class="tok-op">[</span><span class="tok-num">0</span><span class="tok-op">],</span> base<span class="tok-op">=</span><span class="tok-num">16</span><span class="tok-op">));</span>
+    print<span class="tok-op">(</span><span class="tok-str">"The ASCII value of string_b[0] is: %\n"</span><span class="tok-op">,</span> formatInt<span class="tok-op">(</span>string_b<span class="tok-op">[</span><span class="tok-num">0</span><span class="tok-op">],</span> base<span class="tok-op">=</span><span class="tok-num">16</span><span class="tok-op">));</span>
+
+
+    <span class="tok-com">// Because these are escape codes representing %, we can use them as format strings,</span>
+    <span class="tok-com">// and supply no arguments, and this is all correct:</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"string_b is on the next line:\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span>string_b<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    
+    <span class="tok-com">// Originally, we used %% instead of \%.</span>
+    <span class="tok-com">// But this leads to a mess of % signs in some cases. The \% seems clearer,</span>
+    <span class="tok-com">// so at some point we will probably deprecate %%.</span>
+    <span class="tok-com">// There is one advantage that %% currently holds over \%, which is, #string</span>
+    <span class="tok-com">// directives do not translate backslash codes, so you can't do \%</span>
+    <span class="tok-com">// inside #string. But we will at some point enhance #string so that </span>
+    <span class="tok-com">// you can parse subsets of escape codes if you want. In the meantime, you</span>
+    <span class="tok-com">// can always put a single %, to parse an argument, and have that argument</span>
+    <span class="tok-com">// be the string "%". This seems silly, and maybe it is, but it gets the job done!</span>
+
+
+
+    <span class="tok-com">// Sometimes you want to print multiple things next to each other</span>
+    <span class="tok-com">// without spaces in between. In the future, when we deprecate %%,</span>
+    <span class="tok-com">// you will just be able to do this by stacking as many % in a row</span>
+    <span class="tok-com">// as you want. But for now, you have to work around this, either by</span>
+    <span class="tok-com">// using explicit argument numbers:</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"My favorite fruit is %1%2.\n"</span><span class="tok-op">,</span> <span class="tok-str">"Melon"</span><span class="tok-op">,</span> <span class="tok-str">"Berry"</span><span class="tok-op">);</span>  <span class="tok-com">// We want to say %%, but have to say %1%2 instead.</span>
+
+    <span class="tok-com">// Or by using %0, which means "give me the next argument from the</span>
+    <span class="tok-com">// argument list". %0 means exactly the same thing as a lone % character;</span>
+    <span class="tok-com">// the only purpose is to avoid making a %% if you don't want one.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"My favorite fruit is %0%.\n"</span><span class="tok-op">,</span> <span class="tok-str">"Juice"</span><span class="tok-op">,</span> <span class="tok-str">"Berry"</span><span class="tok-op">);</span>  <span class="tok-com">// We want to say %%, but have to say %0% instead.</span>
+
+    <span class="tok-com">// We're getting into weird corner cases here, but there's one more</span>
+    <span class="tok-com">// tweaky format escape: %00</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// You use %00 when you want to reference an argument number,</span>
+    <span class="tok-com">// but another number follows immediately in the format string.</span>
+    <span class="tok-com">// %00 just collapses to the empty string, allowing you</span>
+    <span class="tok-com">// to put a barrier between the argument index and later digits:</span>
+
+    name  <span class="tok-op">:=</span> <span class="tok-str">"Takahashi"</span><span class="tok-op">;</span>
+    dummy <span class="tok-op">:=</span> <span class="tok-str">""</span><span class="tok-op">;</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"My favorite rapper is %2%0069.\n"</span><span class="tok-op">,</span> dummy<span class="tok-op">,</span> name<span class="tok-op">);</span>  <span class="tok-com">// We want to skip 'dummy' here, because this gives us a reason to say %2.</span>
+
+    <span class="tok-com">// In that example above, we wanted to print name followed by 69,</span>
+    <span class="tok-com">// but then the format string would be:</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">//     "My favorite rapper is %69.\n"</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// But that says to use argument 69, a very incorrect argument index!</span>
+    <span class="tok-com">// So we could use %00 to break between the % and the 69:</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">//     "My favorite rapper is %%0069.\n"</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// But now we made %%! To fix this, we could use %0 or the argument index</span>
+    <span class="tok-com">// for the first %. But we can't use %0, because we don't want argument 1,</span>
+    <span class="tok-com">// we want argument 2. So we use the argument index:</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">//     "My favorite rapper is %2%0069.\n"</span>
+    <span class="tok-com">//</span>
+
+    <span class="tok-com">// Any time a %00 is seen, it will turn into the empty string, so if you</span>
+    <span class="tok-com">// are dynamically generating format strings, don't put a leading zero</span>
+    <span class="tok-com">// on your argument indices!</span>
+
+
+    <span class="tok-com">// -------------- (smooth segue) --------------</span>
+
+
+    <span class="tok-com">// Or, as you might do in C, you can put your strings together from smaller pieces</span>
+    <span class="tok-com">// to get around these problems. In some cases you might prefer that</span>
+    <span class="tok-com">// to using %\%, %00, and so forth,</span>
+    <span class="tok-com">// but these features were implemented so that you don't have to do multi-step</span>
+    <span class="tok-com">// string composition and take the potentially greater runtime performance impact.</span>
+
+    <span class="tok-com">// Instead of putting the number in the format string, we can just insert it</span>
+    <span class="tok-com">// as an extra argument:</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"My favorite rapper is %2%.\n"</span><span class="tok-op">,</span> dummy<span class="tok-op">,</span> name<span class="tok-op">,</span> <span class="tok-num">69</span><span class="tok-op">);</span>  <span class="tok-com">// We're adding the 69 dynamically, even though it "should" be static.</span>
+
+
+
+
+
+    <span class="tok-com">// When 'print' scans through the format string to find a % into which to insert an argument,</span>
+    <span class="tok-com">// this does only apply to the format string, not the output strings. So any % in an output</span>
+    <span class="tok-com">// string does not need to be escaped and does not contribute to argument pushing:</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"The available discounts are: %.\n"</span><span class="tok-op">,</span> <span class="tok-str">"10%, 25%, 50%, 80%"</span><span class="tok-op">);</span>  <span class="tok-com">// The % in the format string means to insert the first argument. The % characters in that argument are just % characters.</span>
+
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// In most examples so far, the format string has been a constant, but, it's worth reminding</span>
+    <span class="tok-com">// again that it can be a variable (as it also was in the contestant/prize example).</span>
+
+    <span class="tok-com">// If the format string is a variable, keep in mind that any % in there is going to refer to an argument!</span>
+
+    <span class="tok-def">sequence</span> <span class="tok-op">::</span> <span class="tok-kw">string</span><span class="tok-op">.[</span>
+        <span class="tok-str">"I got invited to a surprise party"</span><span class="tok-op">,</span>
+        <span class="tok-str">"The party was far away in Florida"</span><span class="tok-op">,</span>
+        <span class="tok-str">"A friend loaned me an airplane"</span><span class="tok-op">,</span>
+        <span class="tok-str">"The airplane was a Boeing 737 MAX"</span><span class="tok-op">,</span>
+        <span class="tok-str">"I'd packed my parachute well that morning"</span>
+    <span class="tok-op">];</span>
+
+    <span class="tok-kw">for</span> sequence <span class="tok-op">{</span>
+        format<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">;</span>
+
+        <span class="tok-kw">if</span> <span class="tok-kw">it_index</span> <span class="tok-op">&amp;</span> <span class="tok-num">1</span>  format <span class="tok-op">=</span> <span class="tok-str">"Unfortunately, %!!!\n"</span><span class="tok-op">;</span>
+        <span class="tok-kw">else</span>             format <span class="tok-op">=</span> <span class="tok-str">"Fortunately,   %.\n"</span><span class="tok-op">;</span>
+
+        print<span class="tok-op">(</span>format<span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>  <span class="tok-com">// The format string is dynamically chosen on each loop iteration.</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">lower_level_than_print</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// The print functions involve a substantial number of lines of code</span>
+    <span class="tok-com">// in order to do that argument parsing and so forth. But sometimes,</span>
+    <span class="tok-com">// for low-level programs, or programs or modules where you don't want to take</span>
+    <span class="tok-com">// dependencies on unnecessary routines like Basic, there are some</span>
+    <span class="tok-com">// simpler routines you can call that are built into Runtime_Support,</span>
+    <span class="tok-com">// which gets compiled into all programs.</span>
+
+    <span class="tok-com">// These routines are very simple, because the code for them is very small:</span>
+
+    <span class="tok-com">// If you want to write a string to the standard output, verbatim, without</span>
+    <span class="tok-com">// any kind of substitution, you can call:</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// write_string  :: (s: string);</span>
+    <span class="tok-com">//</span>
+
+    write_string<span class="tok-op">(</span><span class="tok-str">"This is a call to write_string!\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// Because just writing one string is often insufficient, because in the absence</span>
+    <span class="tok-com">// of string formatting you'd want to output multiple strings in a row, there's</span>
+    <span class="tok-com">// a varargs version:</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// write_strings :: (strings: .. string);</span>
+    <span class="tok-com">//</span>
+
+    write_strings<span class="tok-op">(</span><span class="tok-str">"This is "</span><span class="tok-op">,</span> <span class="tok-str">"a call to "</span><span class="tok-op">,</span> <span class="tok-str">"write_strings"</span><span class="tok-op">,</span> <span class="tok-str">"!"</span><span class="tok-op">,</span> <span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// If you want to write an s64 to the standard output (or any number that can</span>
+    <span class="tok-com">// cast to s64!), you can call:</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// write_number :: (n: s64);</span>
+    <span class="tok-com">//</span>
+
+    write_number<span class="tok-op">(</span><span class="tok-num">42</span><span class="tok-op">);</span>      <span class="tok-com">// Note that we didn't put a newline here, so there won't be one in the output.</span>
+    write_number<span class="tok-op">(-</span><span class="tok-num">69105</span><span class="tok-op">);</span>
+
+    write_string<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// You can make any of these functions write to the standard error channel instead:</span>
+
+    write_number<span class="tok-op">(</span><span class="tok-num">101</span><span class="tok-op">,</span> to_standard_error<span class="tok-op">=</span><span class="tok-kw">true</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// You can read modules/Runtime_Support.jai to see the definitions of these.</span>
+    
+    
+    <span class="tok-com">// If these routines do not suit your fancy, but you want something low-level that</span>
+    <span class="tok-com">// doesn't have the code weight or runtime overhead of print(), you can always</span>
+    <span class="tok-com">// implement your own routine using operating-system primitives.</span>
+
+    <span class="tok-com">// Many modern programmers dismiss this option, but, often it is much better</span>
+    <span class="tok-com">// to do this than to take on a big dependency just to do something simple.</span>
+
+    <span class="tok-com">// That said, probably most programs will use Basic for other things, so,</span>
+    <span class="tok-com">// it's really not that bad in this case.</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">main</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    print<span class="tok-op">(</span><span class="tok-str">"----- The Basic Functions -----\n"</span><span class="tok-op">);</span>
+    the_basic_functions<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"----- Building Your Own -----\n"</span><span class="tok-op">);</span>
+    building_your_own<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"----- Formatting -----\n"</span><span class="tok-op">);</span>
+    formatting<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"----- Escapes -----\n"</span><span class="tok-op">);</span>
+    escapes<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"----- Lower Level than Print -----\n"</span><span class="tok-op">);</span>
+    lower_level_than_print<span class="tok-op">();</span>
+<span class="tok-op">}</span>
+
+<span class="tok-dir">#scope_file</span>
+
+<span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span>
+
+<span class="tok-def">vector_printer</span> <span class="tok-op">::</span> <span class="tok-op">(</span><span class="tok-kw">using</span> v<span class="tok-op">:</span> <span class="tok-typevar">$T</span><span class="tok-op">)</span> <span class="tok-op">{</span>  <span class="tok-com">// Just used $T because the declaration of Vector5 is local to the procedure; we can't reference it here.</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Vector5 named '%'.\n"</span><span class="tok-op">,</span> name<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Sector %.\n"</span><span class="tok-op">,</span> sector<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Coordinates (%, %, %, %, %).\n"</span><span class="tok-op">,</span> x<span class="tok-op">,</span> y<span class="tok-op">,</span> z<span class="tok-op">,</span> w<span class="tok-op">,</span> q<span class="tok-op">);</span>
+<span class="tok-op">}</span></code></pre></div></div>
+</div>
+<div class="callout">This chapter is primarily source code. Use the full-source link above to read it with line numbers.</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/018_print_functions/018_print_functions.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/015_array_literals.html"><span class="pn-label">Previous</span>← Array Literals</a></div><div><a class="next" href="../how-to/019_looping.html"><span class="pn-label">Next</span>Looping →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

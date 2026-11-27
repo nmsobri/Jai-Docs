@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Temporary Storage · Jai</title>
+<meta name="description" content="One common service provided by most modern &quot;high-level&quot; languages is automatic memory management, usually in the form of garbage collection. The idea is that it&#x27;s tedious and error-prone for…">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a class="active" href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>Temporary Storage</span></nav>
+<p class="kicker">Chapter 012</p>
+<h1 class="page-title">Temporary Storage</h1>
+<p class="page-intro">One common service provided by most modern "high-level" languages is automatic memory management, usually in the form of garbage collection. The idea is that it's tedious and error-prone for programmers to control memory manually as they did in C, so the programming language should handle this, and the programmer should not have to think about it. Unfortunately, the consequences of this kind of system, in terms of runtime performance, have proven to be quite steep, over and over again. And this is only getting worse as CPU development continues, and the penalty for randomly accessing out-of-cache memory continues to grow. …</p>
+<div class="chips"><span class="chip">012_temporary_storage.jai</span><span class="chip">258 lines</span><a class="chip cat" href="../how-to/012_temporary_storage/012_temporary_storage.jai.html">Full source</a></div>
+<div class="literate">
+<div class="lit-prose"><p>Sometimes people create systems in garbage-collected languages, find there are performance problems, and then try to fix the problems. They look for advice on how to fix the problems, and that advice is usually along the lines of, "allocate less", "pool your objects" and so forth. In other words, in order to get your garbage-collected system to run efficiently, you need to manually think about memory management -- which is the duty the GC was supposed to relieve you of -- so now most of the GC's purported benefit has been nullified. But to make things worse, the GC is in charge of memory and therefore will still create intermittent performance stalls -- you can never completely control it or understand what it's doing. And if you want to use 3rd party libraries, forget about it, it's very likely those guys were not very careful with regard to allocation, because that is the whole point of that programming language!</p>
+<p>On the other hand, in languages like C, managing memory really is a pain sometimes. Things that are easy in a GC'd language become more of a chore. For example, if you just want to write a function that returns a string, in a GC'd language, you construct the string, you return it, the caller uses it, it might hold onto the string for a long time, or just a few lines of code, and then it just forgets about it. And some time after the caller forgets the string, the GC will reclaim the memory.</p>
+<p>In C, you can't do this, because some part of the program has to take responsibility for the memory: if it isn't manually freed, it will never be freed, and that is a problem in many cases. So if you write a function that returns a string, maybe you allocate the resulting memory with malloc, and return that, and the caller needs to know that it was allocated with malloc, and needs to remember to free the memory at some later time.</p>
+<p>This can lead to more complications, and can make your program slower than it should be: for example, malloc is a pretty slow function on average, and it can be very slow if it needs to request new pages of memory from the operating system. But if your string-creating function magically knew that the caller only needed the string for a few lines of code, and wasn't going to store it anywhere long-term, it could <em>almost</em> just store the string on the stack -- but there's no general way to know this, and even if there were, the logic of the C stack prevents this from quite happening. So your functions end up being slower than they 'should' be, and this is the source of many claims that GC'd languages are faster than C (even though they really aren't, even taking malloc slowness into consideration).</p>
+<p>In this language we have a convention that helps make your programs faster, by drastically reducing calls to malloc, and that substantially reduces the amount of effort you put into managing memory, because many allocations are freed automatically in a way like would happen with a garbage collector -- but here, there is no performance cost and the way it works is very easy to understand.</p>
+<p>That facility is called Temporary_Storage. This data structure lives in the Context. There are support routines in Basic that operate on this. The goal is to let you do things without worrying about memory. For example:</p></div>
+<div class="lit-code"><div class="lit-lines">lines 63–80</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">get_filename</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>
+    <span class="tok-com">// tprint is a version of print that uses Temporary_Storage to allocate its result.</span>
+    <span class="tok-kw">return</span> tprint<span class="tok-op">(</span><span class="tok-str">"/usr/hello/sailor/%_lmnop.dat"</span><span class="tok-op">,</span> x<span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">do_filenames</span> <span class="tok-op">::</span> <span class="tok-op">(</span>base_number<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    name1 <span class="tok-op">:=</span> get_filename<span class="tok-op">(</span>base_number<span class="tok-op">);</span>
+    name2 <span class="tok-op">:=</span> get_filename<span class="tok-op">(</span>base_number<span class="tok-op">*</span><span class="tok-num">100</span><span class="tok-op">+</span><span class="tok-num">1</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// Do some stuff with the filenames... write files, read files, whatever.</span>
+    <span class="tok-com">// Here because we are being dumb, we will just print them.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"name1: %\n"</span><span class="tok-op">,</span> name1<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"name2: %\n"</span><span class="tok-op">,</span> name2<span class="tok-op">);</span>
+
+    <span class="tok-com">// We do not worry about who owns this memory -- we just fire and forget!</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>How is this memory from tprint allocated? It's a linear allocator, the fastest kind. There's a pointer to the start of free memory. If enough free memory is available to service your request, we just advance the pointer and return the result. If there's not enough free memory, we ask the OS for more RAM, but because Temporary_Storage is expected to be for small-to-medium-sized allocations, we don't expect this to happen very often (and if we want, we can pre-allocate all the memory and lock it down so that the OS is never consulted.)</p>
+<p>The way linear allocators work, you can't free individual items. In this case we don't want to free individual items: we don't want to think about it at all, that's the point! So, when does the memory get freed? It happens when your program calls Basic/reset_temporary_storage(). When does this happen? Whenever you want, but many programs have a natural time at which it is best to call this: for example, interactive programs like games or phone applications tend to run in a loop, drawing one frame for each iteration of the loop; you can call reset_temporary_storage at the end of each frame, and this makes a clear boundary that you know temporarily-allocated memory cannot cross: at the end of the loop, it's all gone.</p>
+<p>A typical game loop looks like:</p>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code>  <span class="tok-kw">while</span> <span class="tok-kw">true</span> <span class="tok-op">{</span>
+      input<span class="tok-op">();</span>
+      simulate<span class="tok-op">();</span>
+      render<span class="tok-op">();</span>
+  <span class="tok-op">}</span></code></pre></div>
+<p>You can reset Temporary_Storage at the beginning or end of the loop:</p>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code>  <span class="tok-kw">while</span> <span class="tok-kw">true</span> <span class="tok-op">{</span>
+      input<span class="tok-op">();</span>
+      simulate<span class="tok-op">();</span>
+      render<span class="tok-op">();</span>
+
+      reset_temporary_storage<span class="tok-op">();</span>
+  <span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-code"><div class="lit-lines">lines 120–142</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">my_interactive_program</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+
+    index <span class="tok-op">:=</span> <span class="tok-num">5</span><span class="tok-op">;</span>
+    <span class="tok-kw">while</span> <span class="tok-kw">true</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+        
+        print<span class="tok-op">(</span><span class="tok-str">"[%] At start of loop, Temporary_Storage uses % bytes.\n"</span><span class="tok-op">,</span> index<span class="tok-op">,</span> <span class="tok-kw">context</span><span class="tok-op">.</span>temporary_storage<span class="tok-op">.</span>total_bytes_occupied<span class="tok-op">);</span>
+        <span class="tok-com">// Let's pretend this is a spiffy interactive program that does cool stuff,</span>
+        <span class="tok-com">// but really, here we just call do_filenames.</span>
+        do_filenames<span class="tok-op">(</span>index<span class="tok-op">);</span>
+        index <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+        
+        <span class="tok-com">// Here at the end of the loop, we reset the temporary storage.</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"[%] At end of loop, Temporary_Storage uses % bytes.\n"</span><span class="tok-op">,</span> index<span class="tok-op">,</span> <span class="tok-kw">context</span><span class="tok-op">.</span>temporary_storage<span class="tok-op">.</span>total_bytes_occupied<span class="tok-op">);</span>
+        reset_temporary_storage<span class="tok-op">();</span>
+
+        <span class="tok-kw">if</span> index <span class="tok-op">==</span> <span class="tok-num">10</span> <span class="tok-kw">break</span><span class="tok-op">;</span>  <span class="tok-com">// Let's pretend the user selected "Quit" or something.</span>
+    <span class="tok-op">}</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>You might say, hey, in C we had this builtin function called alloca, and could allocate things quickly that way! Well, that's true, but it's very limited because you can't return something allocated with alloca: you can only operate on that memory locally! You couldn't write the get_filename routine we have above.</p>
+<p>Certainly in a language like C you could create a facility like Temporary_Storage that you use within your own program. But, the power of having it built into a language is that it becomes a commonly-understood convention, and modules written by other people will use it.</p>
+<p>modules/Basic defines a function 'temporary_alloc' that is just like 'alloc' but uses Temporary_Storage. And in fact there is an Allocator, 'temp', that you can use just like any other allocator, as discussed in 011_context.jai.</p>
+<p>This can be used very easily with data structures that take allocators.</p></div>
+<div class="lit-code"><div class="lit-lines">lines 163–171</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">make_array</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-op">[..]</span> <span class="tok-kw">int</span> <span class="tok-op">{</span>
+    result<span class="tok-op">:</span> <span class="tok-op">[..]</span> <span class="tok-kw">int</span><span class="tok-op">;</span>
+    result<span class="tok-op">.</span>allocator <span class="tok-op">=</span> temp<span class="tok-op">;</span>  <span class="tok-com">// Use the temporary allocator! We don't need to set allocator_data in this case, as it's ignored.</span>
+
+    <span class="tok-kw">for</span> <span class="tok-num">1</span><span class="tok-op">..</span>x array_add<span class="tok-op">(*</span>result<span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+
+    <span class="tok-kw">return</span> result<span class="tok-op">;</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>So, just like we returned a dynamically-allocated string before, now we returned an array that required allocation.</p>
+<p>We can use it and just fire and forget, again:</p></div>
+<div class="lit-code"><div class="lit-lines">lines 179–188</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">use_arrays</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    a <span class="tok-op">:=</span> make_array<span class="tok-op">(</span><span class="tok-num">10</span><span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"a is:\n"</span><span class="tok-op">);</span>
+    <span class="tok-kw">for</span> a print<span class="tok-op">(</span><span class="tok-str">"  %"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"!!!\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// We don't care about a's memory at the usage site.</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>This opens the door to doing lots of functional-programming-ish things with greater ease. For example, passing the result of one allocating function to another, calling routines like map:</p></div>
+<div class="lit-code"><div class="lit-lines">lines 194–215</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">square</span> <span class="tok-op">::</span> x <span class="tok-op">=&gt;</span> x<span class="tok-op">*</span>x<span class="tok-op">;</span>
+
+<span class="tok-def">map</span> <span class="tok-op">::</span> <span class="tok-op">(</span>array<span class="tok-op">:</span> <span class="tok-op">[]</span> <span class="tok-typevar">$T</span><span class="tok-op">,</span> f<span class="tok-op">:</span> <span class="tok-op">(</span>T<span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-typevar">$R</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-op">[]</span> R <span class="tok-op">{</span>
+    result<span class="tok-op">:</span> <span class="tok-op">[..]</span> R<span class="tok-op">;</span>
+
+    <span class="tok-com">// This map is hardcoded to return more temporary storage!</span>
+    <span class="tok-com">// We could specify this with an optional parameter if we wanted to.</span>
+    result<span class="tok-op">.</span>allocator <span class="tok-op">=</span> temp<span class="tok-op">;</span>
+    
+    <span class="tok-kw">for</span> array array_add<span class="tok-op">(*</span>result<span class="tok-op">,</span> f<span class="tok-op">(</span><span class="tok-kw">it</span><span class="tok-op">));</span>
+
+    <span class="tok-kw">return</span> result<span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">wacky_stuff</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    a <span class="tok-op">:=</span> map<span class="tok-op">(</span>make_array<span class="tok-op">(</span><span class="tok-num">5</span><span class="tok-op">),</span> square<span class="tok-op">);</span>  <span class="tok-com">// We just pass the result of make_array to map, then drop it on the floor.</span>
+
+    names <span class="tok-op">:=</span> map<span class="tok-op">(</span>a<span class="tok-op">,</span> get_filename<span class="tok-op">);</span>
+
+    <span class="tok-kw">for</span> names print<span class="tok-op">(</span><span class="tok-str">"filename: '%'\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>Because temp is just a regular allocator, you can set it as context.allocator for entire subtrees of your program if you want. So someone can have a binary-tree-creation module, and you set it to use temporary storage, call it to make a tree, and just fuhgeddaboudit.</p>
+<p>Because Temporary_Storage is in the Context, there's a separate storage space per thread, so you don't have to synchronize, so it is fast!</p>
+<p>Temporary_Storage is of course not useful for all situations. If you want your data to live beyond the current frame, or be seen by a separate thread that doesn't re-join before you reset the memory, then Temporary_Storage is inappropriate for that job. But by far the majority of allocations in a program are short-lived, so this is a great way to make them cost almost nothing and require almost no mental effort.</p>
+<p>This is just our setup code. Not much more to see here!</p></div>
+<div class="lit-code"><div class="lit-lines">lines 232–247</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">main</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    my_interactive_program<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    use_arrays<span class="tok-op">();</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    wacky_stuff<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span></code></pre></div></div>
+<div class="lit-prose"><p>There's more to talk about with Temporary_Storage, but maybe there's such a thing as Too Many Details At Once. We will hopefully have an Advanced Temporary Storage discussion later on.</p>
+<p>If you're curious, the struct for Temporary_Storage is defined in modules/Preload. There are a number of routines to manipulate it in modules/Basic. Unlike some other programming languages, it's not required for you to use the routines in Basic -- if you want them to work differently, you can write and use your own versions. The thing that actually provides interoperability with modules and such is the actual data definition of Temporary_Storage, not the functions that operate on it.</p></div>
+</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/012_temporary_storage/012_temporary_storage.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/011_context.html"><span class="pn-label">Previous</span>← Context</a></div><div><a class="next" href="../how-to/013_enums.html"><span class="pn-label">Next</span>Enums →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

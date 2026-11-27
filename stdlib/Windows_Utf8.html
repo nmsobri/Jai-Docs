@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Windows Utf8 · Jai</title>
+<meta name="description" content="UTF-8 helpers for the Windows API.">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="" href="../how-to/index.html">How-To</a><a class="active" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>Standard Library</h2><ul><li><a href="../stdlib/index.html">All modules</a></li></ul><h2>Categories</h2><ul><li><a href="../stdlib/index.html#cat-core-runtime">Core &amp; Runtime <span class="side-count">16</span></a></li><li><a href="../stdlib/index.html#cat-data-structures-algorithms">Data Structures &amp; Algorithms <span class="side-count">12</span></a></li><li><a href="../stdlib/index.html#cat-strings-text">Strings &amp; Text <span class="side-count">2</span></a></li><li><a href="../stdlib/index.html#cat-files-io-networking">Files, IO &amp; Networking <span class="side-count">10</span></a></li><li><a href="../stdlib/index.html#cat-math-geometry">Math &amp; Geometry <span class="side-count">5</span></a></li><li><a href="../stdlib/index.html#cat-graphics-gpu">Graphics &amp; GPU <span class="side-count">25</span></a></li><li><a href="../stdlib/index.html#cat-audio-media">Audio &amp; Media <span class="side-count">5</span></a></li><li><a href="../stdlib/index.html#cat-platform-apis">Platform APIs <span class="side-count">15</span></a></li><li><a href="../stdlib/index.html#cat-input-windowing">Input &amp; Windowing <span class="side-count">6</span></a></li><li><a href="../stdlib/index.html#cat-concurrency">Concurrency <span class="side-count">3</span></a></li><li><a href="../stdlib/index.html#cat-compression-hashing-encoding">Compression, Hashing &amp; Encoding <span class="side-count">7</span></a></li><li><a href="../stdlib/index.html#cat-tooling-metaprogramming">Tooling &amp; Metaprogramming <span class="side-count">26</span></a></li></ul><h2>Platform APIs</h2><ul><li><a href="../stdlib/Android.html">Android</a></li><li><a href="../stdlib/Clipboard.html">Clipboard</a></li><li><a href="../stdlib/Icon.html">Icon</a></li><li><a href="../stdlib/Linux.html">Linux</a></li><li><a href="../stdlib/macos.html">macOS</a></li><li><a href="../stdlib/Objective_C.html">Objective C</a></li><li><a href="../stdlib/POSIX.html">POSIX</a></li><li><a href="../stdlib/POSIX_old.html">POSIX (legacy)</a></li><li><a href="../stdlib/Process.html">Process</a></li><li><a href="../stdlib/System.html">System</a></li><li><a href="../stdlib/Windows.html">Windows</a></li><li><a href="../stdlib/Windows_Registry.html">Windows Registry</a></li><li><a href="../stdlib/Windows_Resources.html">Windows Resources</a></li><li><a class="active" href="../stdlib/Windows_Utf8.html">Windows Utf8</a></li><li><a href="../stdlib/X11.html">X11</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../stdlib/index.html">Stdlib</a><span class="sep">/</span><span>Windows Utf8</span></nav>
+<p class="kicker">Module · Platform APIs</p>
+<h1 class="page-title">Windows Utf8</h1>
+<p class="page-intro">UTF-8 helpers for the Windows API.</p>
+<div class="chips"><span class="chip">module: Windows_Utf8</span><span class="chip">1 file</span><span class="chip">92 lines</span><span class="chip cat">9 declarations</span></div>
+<div class="module-stats"><span><b>4</b> procedures</span><span><b>0</b> types</span><span><b>0</b> globals</span><span><b>5</b> constants</span></div>
+<h2 id="api">API</h2>
+<div class="api-toolbar"><input type="search" data-decl-filter placeholder="Filter Windows Utf8 declarations by name or signature…" aria-label="Filter declarations"><span class="count-note" data-decl-count>4 API declarations</span></div>
+<div class="decl-group" data-kind="procedure">
+<h2 id="procedures">Procedures <span class="count-note">4</span></h2>
+<div class="decl" id="d-utf8_to_wide-procedure" data-search="utf8_to_wide procedure Windows_Utf8 utf8_to_wide :: (utf8: string) -&gt; (result_data: *u16, success: bool, result_length_in_bytes: s32)"><div class="decl-head"><span class="badge proc">procedure</span><span class="decl-name"><a href="#d-utf8_to_wide-procedure">utf8_to_wide</a></span></div><div class="decl-sig"><code><span class="tok-def">utf8_to_wide</span> <span class="tok-op">::</span> <span class="tok-op">(</span>utf8<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-op">(</span>result_data<span class="tok-op">:</span> <span class="tok-op">*</span><span class="tok-kw">u16</span><span class="tok-op">,</span> success<span class="tok-op">:</span> <span class="tok-kw">bool</span><span class="tok-op">,</span> result_length_in_bytes<span class="tok-op">:</span> <span class="tok-kw">s32</span><span class="tok-op">)</span></code></div><div class="decl-meta"><a href="../stdlib/Windows_Utf8/Windows_Utf8.jai.html#L9">Windows_Utf8.jai:9</a></div></div><div class="decl" id="d-utf8_to_wide_new-procedure" data-search="utf8_to_wide_new procedure Windows_Utf8 utf8_to_wide_new :: (utf8: string) -&gt; (result_data: *u16, success: bool, result_length_in_bytes: s32) #deprecated &quot;Just use utf8_to_wide() now; this name was temporary as a way to ensure code is updated.&quot; Windows wide / utf8 conversions."><div class="decl-head"><span class="badge proc">procedure</span><span class="decl-name"><a href="#d-utf8_to_wide_new-procedure">utf8_to_wide_new</a></span></div><div class="decl-sig"><code><span class="tok-def">utf8_to_wide_new</span> <span class="tok-op">::</span> <span class="tok-op">(</span>utf8<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-op">(</span>result_data<span class="tok-op">:</span> <span class="tok-op">*</span><span class="tok-kw">u16</span><span class="tok-op">,</span> success<span class="tok-op">:</span> <span class="tok-kw">bool</span><span class="tok-op">,</span> result_length_in_bytes<span class="tok-op">:</span> <span class="tok-kw">s32</span><span class="tok-op">)</span> <span class="tok-dir">#deprecated</span> <span class="tok-str">"Just use utf8_to_wide() now; this name was temporary as a way to ensure code is updated."</span></code></div><div class="decl-doc prose"><p>Windows wide / utf8 conversions.</p></div><div class="decl-meta"><a href="../stdlib/Windows_Utf8/Windows_Utf8.jai.html#L4">Windows_Utf8.jai:4</a></div></div><div class="decl" id="d-wide_to_utf8-procedure" data-search="wide_to_utf8 procedure Windows_Utf8 wide_to_utf8 :: (data: *u16, length : s32 = -1) -&gt; (result: string, success: bool)"><div class="decl-head"><span class="badge proc">procedure</span><span class="decl-name"><a href="#d-wide_to_utf8-procedure">wide_to_utf8</a></span></div><div class="decl-sig"><code><span class="tok-def">wide_to_utf8</span> <span class="tok-op">::</span> <span class="tok-op">(</span>data<span class="tok-op">:</span> <span class="tok-op">*</span><span class="tok-kw">u16</span><span class="tok-op">,</span> length <span class="tok-op">:</span> <span class="tok-kw">s32</span> <span class="tok-op">=</span> <span class="tok-op">-</span><span class="tok-num">1</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-op">(</span>result<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">,</span> success<span class="tok-op">:</span> <span class="tok-kw">bool</span><span class="tok-op">)</span></code></div><div class="decl-meta"><a href="../stdlib/Windows_Utf8/Windows_Utf8.jai.html#L37">Windows_Utf8.jai:37</a></div></div><div class="decl" id="d-wide_to_utf8_new-procedure" data-search="wide_to_utf8_new procedure Windows_Utf8 wide_to_utf8_new :: (data: *u16, length : s32 = -1) -&gt; (result: string, success: bool) #deprecated &quot;Just use wide_to_utf8() now; this name was temporary as a way to ensure code is updated.&quot;"><div class="decl-head"><span class="badge proc">procedure</span><span class="decl-name"><a href="#d-wide_to_utf8_new-procedure">wide_to_utf8_new</a></span></div><div class="decl-sig"><code><span class="tok-def">wide_to_utf8_new</span> <span class="tok-op">::</span> <span class="tok-op">(</span>data<span class="tok-op">:</span> <span class="tok-op">*</span><span class="tok-kw">u16</span><span class="tok-op">,</span> length <span class="tok-op">:</span> <span class="tok-kw">s32</span> <span class="tok-op">=</span> <span class="tok-op">-</span><span class="tok-num">1</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-op">(</span>result<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">,</span> success<span class="tok-op">:</span> <span class="tok-kw">bool</span><span class="tok-op">)</span> <span class="tok-dir">#deprecated</span> <span class="tok-str">"Just use wide_to_utf8() now; this name was temporary as a way to ensure code is updated."</span></code></div><div class="decl-meta"><a href="../stdlib/Windows_Utf8/Windows_Utf8.jai.html#L32">Windows_Utf8.jai:32</a></div></div>
+</div>
+<h2 id="constants">Constants <span class="count-note">5</span></h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Declaration</th><th>Source</th></tr></thead><tbody><tr><td><code>Basic</code></td><td><code>Basic :: #import "Basic"</code></td><td><a href="../stdlib/Windows_Utf8/Windows_Utf8.jai.html#L79">Windows_Utf8.jai:79</a></td></tr><tr><td><code>CP_UTF8</code></td><td><code>CP_UTF8 :: 65001</code></td><td><a href="../stdlib/Windows_Utf8/Windows_Utf8.jai.html#L87">Windows_Utf8.jai:87</a></td></tr><tr><td><code>kernel32</code></td><td><code>kernel32 :: #system_library "kernel32"</code></td><td><a href="../stdlib/Windows_Utf8/Windows_Utf8.jai.html#L85">Windows_Utf8.jai:85</a></td></tr><tr><td><code>MultiByteToWideChar</code></td><td><code>MultiByteToWideChar :: (CodePage: u32, dwFlags: s32, lpMultiByteStr: *u8, cbMultiByte: s32, lpWideCharStr: *u16, cchWideChar: s32) -&gt; s32 #foreign …</code></td><td><a href="../stdlib/Windows_Utf8/Windows_Utf8.jai.html#L91">Windows_Utf8.jai:91</a></td></tr><tr><td><code>WideCharToMultiByte</code></td><td><code>WideCharToMultiByte :: (CodePage: u32, dwFlags: s32, lpWideCharStr: *u16, cchWideChar: s32, lpMultiByteStr: *u8, cbMultiByte: s32, lpDefaultChar: *…</code></td><td><a href="../stdlib/Windows_Utf8/Windows_Utf8.jai.html#L89">Windows_Utf8.jai:89</a></td></tr></tbody></table></div>
+<h2 id="files">Files</h2>
+<div class="table-wrap"><table class="file-table"><thead><tr><th>File</th><th>Lines</th><th>Size</th></tr></thead><tbody><tr><td><a href="../stdlib/Windows_Utf8/Windows_Utf8.jai.html">Windows_Utf8.jai</a></td><td class="num">92</td><td class="num">3.9 KB</td></tr></tbody></table></div>
+<h2 id="imports">Imports</h2>
+<div class="table-wrap"><table><thead><tr><th>Kind</th><th>Path</th><th>File</th></tr></thead><tbody><tr><td><code>#import</code></td><td><a href="../stdlib/Basic.html">Basic</a></td><td>Windows_Utf8.jai:79</td></tr></tbody></table></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

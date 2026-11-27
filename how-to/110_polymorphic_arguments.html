@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Polymorphic Arguments · Jai</title>
+<meta name="description" content="In 100_polymorphic_procedures, we showed that procedures can be polymorphed when you call them. But this isn&#x27;t the only occasion when that can happen -- a procedure can be polymorphed when it&#x27;s a…">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a class="active" href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>Polymorphic Arguments</span></nav>
+<p class="kicker">Chapter 110</p>
+<h1 class="page-title">Polymorphic Arguments</h1>
+<p class="page-intro">In 100_polymorphic_procedures, we showed that procedures can be polymorphed when you call them. But this isn't the only occasion when that can happen -- a procedure can be polymorphed when it's a parameter to another procedure.</p>
+<div class="chips"><span class="chip">110_polymorphic_arguments.jai</span><span class="chip">246 lines</span><a class="chip cat" href="../how-to/110_polymorphic_arguments/110_polymorphic_arguments.jai.html">Full source</a></div>
+<div class="literate">
+<div class="lit-code"><div class="lit-lines">lines 1–247</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">polymorphic_arguments</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// In 100_polymorphic_procedures, we showed that procedures can be polymorphed when you call them.</span>
+    <span class="tok-com">// But this isn't the only occasion when that can happen -- a procedure can be polymorphed when</span>
+    <span class="tok-com">// it's a parameter to another procedure.</span>
+
+    <span class="tok-com">// Here's a simple example of polymorphing this way:</span>
+
+    <span class="tok-def">apply_float</span> <span class="tok-op">::</span> <span class="tok-op">(</span>f<span class="tok-op">:</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">float</span><span class="tok-op">,</span> x<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">,</span> count<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">float</span> <span class="tok-op">{</span>
+        <span class="tok-com">// apply the function f to x, count times.</span>
+
+        <span class="tok-kw">for</span> <span class="tok-num">1</span><span class="tok-op">..</span>count x <span class="tok-op">=</span> f<span class="tok-op">(</span>x<span class="tok-op">);</span>
+        <span class="tok-kw">return</span> x<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+
+    <span class="tok-def">square</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-typevar">$T</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> T <span class="tok-op">{</span>
+        <span class="tok-dir">#run</span> print<span class="tok-op">(</span><span class="tok-str">"Now polymorphing square_poly for T = %.\n"</span><span class="tok-op">,</span> T<span class="tok-op">);</span>
+
+        <span class="tok-kw">return</span> x<span class="tok-op">*</span>x<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    a <span class="tok-op">:=</span> apply_float<span class="tok-op">(</span>square<span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"a is %, of type %\n"</span><span class="tok-op">,</span> a<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>a<span class="tok-op">));</span>
+
+    <span class="tok-com">// We can re-polymorph 'square' by passing it as another type:</span>
+
+    <span class="tok-def">apply_s64</span> <span class="tok-op">::</span> <span class="tok-op">(</span>f<span class="tok-op">:</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">s64</span><span class="tok-op">,</span> x<span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">,</span> count<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">s64</span> <span class="tok-op">{</span>
+        <span class="tok-kw">for</span> <span class="tok-num">1</span><span class="tok-op">..</span>count x <span class="tok-op">=</span> f<span class="tok-op">(</span>x<span class="tok-op">);</span>
+        <span class="tok-kw">return</span> x<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    b <span class="tok-op">:=</span> apply_s64<span class="tok-op">(</span>square<span class="tok-op">,</span> <span class="tok-num">4</span><span class="tok-op">,</span> <span class="tok-num">4</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"b is %, of type %\n"</span><span class="tok-op">,</span> b<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>b<span class="tok-op">));</span>
+
+
+    <span class="tok-com">// In principle you could polymorph procedures during any Match operation</span>
+    <span class="tok-com">// performed by the compiler. But for simplicity and robustness reasons, right now,</span>
+    <span class="tok-com">// we limit this to passing polymorphic procedures as arguments only. (But we will</span>
+    <span class="tok-com">// probably lift this limitation in the future).</span>
+
+
+    <span class="tok-com">// Our apply_* functions above were suspiciously specific, made just for this example.</span>
+    <span class="tok-com">// If you want to write polymorphic things, maybe you'd have a polymorphic apply:</span>
+
+    <span class="tok-def">apply1</span> <span class="tok-op">::</span> <span class="tok-op">(</span>f<span class="tok-op">:</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-typevar">$X</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> X<span class="tok-op">,</span> x<span class="tok-op">:</span> X<span class="tok-op">,</span> count<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> X <span class="tok-op">{</span>
+        <span class="tok-kw">for</span> <span class="tok-num">1</span><span class="tok-op">..</span>count x <span class="tok-op">=</span> f<span class="tok-op">(</span>x<span class="tok-op">);</span>
+        <span class="tok-kw">return</span> x<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// This is a perfectly valid thing to do, but if you try to call this</span>
+    <span class="tok-com">// with our polymorphic version of square, there is nothing to determine</span>
+    <span class="tok-com">// the type, anywhere, and that's an error!</span>
+
+    <span class="tok-com">// Uncomment this to see the error.</span>
+
+    <span class="tok-com">// c := apply1(square, 3, 3);</span>
+
+    <span class="tok-com">// In this particular case, though, we are passing an argument with a concrete type</span>
+    <span class="tok-com">// for X; it's just the 2nd argument, which didn't have the $ in front of it.</span>
+    <span class="tok-com">// If we change 'apply' around, we can make it work in this case, though if the user</span>
+    <span class="tok-com">// is not expecting the type to be determined by the 2nd argument, it may be unintuitive:</span>
+
+    <span class="tok-def">apply2</span> <span class="tok-op">::</span> <span class="tok-op">(</span>f<span class="tok-op">:</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> X<span class="tok-op">)</span> <span class="tok-op">-&gt;</span> X<span class="tok-op">,</span> x<span class="tok-op">:</span> <span class="tok-typevar">$X</span><span class="tok-op">,</span> count<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> X <span class="tok-op">{</span>  <span class="tok-com">// Like apply1, but with the $ in a different place.</span>
+        <span class="tok-kw">for</span> <span class="tok-num">1</span><span class="tok-op">..</span>count x <span class="tok-op">=</span> f<span class="tok-op">(</span>x<span class="tok-op">);</span>
+        <span class="tok-kw">return</span> x<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    c <span class="tok-op">:=</span> apply2<span class="tok-op">(</span>square<span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"c is %, of type %.\n"</span><span class="tok-op">,</span> c<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>c<span class="tok-op">));</span>
+
+
+    <span class="tok-com">// These examples were a little bit contrived. Much more common is a Lisp-style</span>
+    <span class="tok-com">// iteration, applying a function to every element of an array:</span>
+
+    <span class="tok-def">map</span> <span class="tok-op">::</span> <span class="tok-op">(</span>array<span class="tok-op">:</span> <span class="tok-op">[]</span> <span class="tok-typevar">$T</span><span class="tok-op">,</span> f<span class="tok-op">:</span> <span class="tok-op">(</span>T<span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-typevar">$S</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-op">[..]</span> S <span class="tok-op">{</span>
+        results<span class="tok-op">:</span> <span class="tok-op">[..]</span> S<span class="tok-op">;</span>
+
+        <span class="tok-kw">for</span> array array_add<span class="tok-op">(*</span>results<span class="tok-op">,</span> f<span class="tok-op">(</span><span class="tok-kw">it</span><span class="tok-op">));</span>
+
+        <span class="tok-kw">return</span> results<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-def">fruits</span> <span class="tok-op">::</span> <span class="tok-kw">string</span><span class="tok-op">.[</span><span class="tok-str">"Lemonberry"</span><span class="tok-op">,</span> <span class="tok-str">"Mangoberry"</span><span class="tok-op">,</span> <span class="tok-str">"Nectarineberry"</span><span class="tok-op">,</span> <span class="tok-str">"Orangeberry"</span><span class="tok-op">];</span>
+
+    <span class="tok-com">// We can map the same array through different functions. Because our declaration</span>
+    <span class="tok-com">// of 'map' allows f to return a type S that is different from T, then as long</span>
+    <span class="tok-com">// as the compiler can solve for S, we are fine:</span>
+    <span class="tok-def">to_upper</span> <span class="tok-op">::</span> <span class="tok-op">(</span>s<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>
+        copy <span class="tok-op">:=</span> Basic<span class="tok-op">.</span>copy_string<span class="tok-op">(</span>s<span class="tok-op">);</span>
+        String<span class="tok-op">.</span>to_upper_in_place<span class="tok-op">(</span>copy<span class="tok-op">);</span>  <span class="tok-com">// This is a destructive in-place routine.</span>
+        <span class="tok-kw">return</span> copy<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-def">cut</span> <span class="tok-op">::</span> <span class="tok-op">(</span>s<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>
+        t <span class="tok-op">:=</span> s<span class="tok-op">;</span>
+        <span class="tok-kw">if</span> t<span class="tok-op">.</span>count <span class="tok-op">&gt;</span> <span class="tok-num">6</span>  t<span class="tok-op">.</span>count <span class="tok-op">-=</span> <span class="tok-num">6</span><span class="tok-op">;</span>
+        <span class="tok-kw">return</span> t<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    uppers <span class="tok-op">:=</span> map<span class="tok-op">(</span>fruits<span class="tok-op">,</span> to_upper<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"uppers is %\n"</span><span class="tok-op">,</span> uppers<span class="tok-op">);</span>
+
+    cuts <span class="tok-op">:=</span> map<span class="tok-op">(</span>fruits<span class="tok-op">,</span> cut<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"cuts is %\n"</span><span class="tok-op">,</span> cuts<span class="tok-op">);</span>
+
+    cut_uppers <span class="tok-op">:=</span> map<span class="tok-op">(</span>map<span class="tok-op">(</span>fruits<span class="tok-op">,</span> to_upper<span class="tok-op">),</span> cut<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"cut_uppers is %\n"</span><span class="tok-op">,</span> cut_uppers<span class="tok-op">);</span>
+
+    counts <span class="tok-op">:=</span> map<span class="tok-op">(</span>cut_uppers<span class="tok-op">,</span> x <span class="tok-op">=&gt;</span> x<span class="tok-op">.</span>count<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"counts is %\n"</span><span class="tok-op">,</span> counts<span class="tok-op">);</span>
+
+    <span class="tok-com">// Wait, what was this last thing, the x =&gt; x.count?</span>
+
+    <span class="tok-com">// This is a "quick procedure", which is a convenient way of declaring a polymorphic procedure</span>
+    <span class="tok-com">// with a syntactic shorthand convenient for passing simple functions as arguments to</span>
+    <span class="tok-com">// other functions.</span>
+
+    <span class="tok-com">// These two declarations are equivalent:</span>
+
+    <span class="tok-def">count1</span> <span class="tok-op">::</span> x <span class="tok-op">=&gt;</span> x<span class="tok-op">.</span>count<span class="tok-op">;</span>
+
+    <span class="tok-def">count2</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-typevar">$T</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-typevar">$S</span> <span class="tok-op">{</span> <span class="tok-kw">return</span> x<span class="tok-op">.</span>count<span class="tok-op">;</span> <span class="tok-op">}</span>
+
+    <span class="tok-com">// But as you can see, the first version is nicer.</span>
+
+    <span class="tok-com">// Another time you might use something like this is when sorting.</span>
+    <span class="tok-com">// Let's build a longer array:</span>
+
+    to_sort<span class="tok-op">:</span> <span class="tok-op">[..]</span> <span class="tok-kw">string</span><span class="tok-op">;</span>
+
+    array_add<span class="tok-op">(*</span>to_sort<span class="tok-op">,</span> <span class="tok-op">..</span>fruits<span class="tok-op">);</span>  <span class="tok-com">// Add all the original fruits.</span>
+    array_add<span class="tok-op">(*</span>to_sort<span class="tok-op">,</span> <span class="tok-str">"Watermelonberry"</span><span class="tok-op">,</span> <span class="tok-str">"Xanaduberry"</span><span class="tok-op">,</span> <span class="tok-str">"Yuzuberry"</span><span class="tok-op">,</span> <span class="tok-str">"Kiwiberry"</span><span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"Pre-sorted:  %\n"</span><span class="tok-op">,</span> to_sort<span class="tok-op">);</span>
+
+    <span class="tok-com">// quick_sort is a polymorphic sorting routine defined in modules/Sort.</span>
+    <span class="tok-com">// There are two versions.</span>
+    <span class="tok-com">// In the first version we'll use here, you just supply a little function</span>
+    <span class="tok-com">// that maps any individual element of your array to a number,</span>
+    <span class="tok-com">// and it will sort those numbers from lowest to highest.</span>
+    <span class="tok-com">// It operates on the array in-place:</span>
+
+    quick_sort<span class="tok-op">(</span>to_sort<span class="tok-op">,</span> x <span class="tok-op">=&gt;</span> x<span class="tok-op">.</span>count<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"Sorted #1:    %\n"</span><span class="tok-op">,</span> to_sort<span class="tok-op">);</span>
+
+    <span class="tok-com">// But, sorting just by length of the name is not necessarily so good a criterion,</span>
+    <span class="tok-com">// because some fruits have names of the same length, so we might want to have a</span>
+    <span class="tok-com">// secondary sort criterion. Here is a very hacky way to do that: we'll map each</span>
+    <span class="tok-com">// fruit to a float, the integer part of which is the same count as before, and</span>
+    <span class="tok-com">// the fractional part of which is the first byte of the name / 256:</span>
+
+    quick_sort<span class="tok-op">(</span>to_sort<span class="tok-op">,</span> x <span class="tok-op">=&gt;</span> <span class="tok-kw">cast</span><span class="tok-op">(</span><span class="tok-kw">float</span><span class="tok-op">)</span>x<span class="tok-op">.</span>count <span class="tok-op">+</span> x<span class="tok-op">[</span><span class="tok-num">0</span><span class="tok-op">]</span> <span class="tok-op">/</span> <span class="tok-num">256.0</span><span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"Sorted #2:    %\n"</span><span class="tok-op">,</span> to_sort<span class="tok-op">);</span>
+
+    <span class="tok-com">// This worked fine because quick_sort is polymorphic, it doesn't care what type</span>
+    <span class="tok-com">// the result is, so long as it can compare them!</span>
+
+    <span class="tok-com">// You can also do a C-style sort, where instead of mapping each element</span>
+    <span class="tok-com">// directly to a number, you make a function that compares any two given results.</span>
+
+    <span class="tok-com">// This is not as simple to think about, but might allow you to get more specific</span>
+    <span class="tok-com">// in some cases.</span>
+
+    <span class="tok-com">// This time we'll sort backward, so we have a different thing to print out!</span>
+
+    <span class="tok-com">// If it's a tie, tiebreak by using the first character.</span>
+    quick_sort<span class="tok-op">(</span>to_sort<span class="tok-op">,</span> <span class="tok-op">(</span>a<span class="tok-op">,</span> b<span class="tok-op">)</span> <span class="tok-op">=&gt;</span> ifx a<span class="tok-op">.</span>count <span class="tok-op">!=</span> b<span class="tok-op">.</span>count <span class="tok-kw">then</span> b<span class="tok-op">.</span>count<span class="tok-op">-</span>a<span class="tok-op">.</span>count <span class="tok-kw">else</span> b<span class="tok-op">[</span><span class="tok-num">0</span><span class="tok-op">]-</span><span class="tok-kw">cast</span><span class="tok-op">(</span><span class="tok-kw">s16</span><span class="tok-op">)</span>a<span class="tok-op">[</span><span class="tok-num">0</span><span class="tok-op">]);</span>  <span class="tok-com">// cast(s16) to force the characters signed, and into a range that won't overflow.</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Sorted #3:    %\n"</span><span class="tok-op">,</span> to_sort<span class="tok-op">);</span>
+
+
+    <span class="tok-com">// One interesting thing to note about quick procedures is that their return types</span>
+    <span class="tok-com">// get inferred from the body of the procedure -- which is something we said,</span>
+    <span class="tok-com">// in the last instalment, does not happen! This is an exception, but, it's not</span>
+    <span class="tok-com">// confusing, because quick procedures are small and simple. (Hopefully. If you</span>
+    <span class="tok-com">// make a big and complicated one, that's on you.)</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">complex_solves</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// Whenever you polymorph a procedure, an iterative solution process happens, wherein</span>
+    <span class="tok-com">// the types of all the arguments are gradually discovered. This means you can</span>
+    <span class="tok-com">// do somewhat-complex stuff in polymorphic signatures, like using type_of:</span>
+
+    <span class="tok-def">stomp</span> <span class="tok-op">::</span> <span class="tok-op">(</span>pointer<span class="tok-op">:</span> <span class="tok-op">*[]</span> <span class="tok-typevar">$T</span><span class="tok-op">,</span> other<span class="tok-op">:</span> <span class="tok-kw">type_of</span><span class="tok-op">(&lt;&lt;</span>pointer<span class="tok-op">))</span> <span class="tok-op">{</span>
+        <span class="tok-com">// T is bound to the array element type, but 'other' is required</span>
+        <span class="tok-com">// to be the type of the array pointed to by 'pointer', which</span>
+        <span class="tok-com">// sees more of 'pointer's type than T does.</span>
+
+        <span class="tok-kw">for</span> <span class="tok-op">*</span> <span class="tok-op">&lt;&lt;</span>pointer <span class="tok-op">{</span>
+            <span class="tok-com">// Replace all odd indices of the array pointed to by 'pointer'</span>
+            <span class="tok-com">// with corresponding elements of 'other'. (We'll array bounds check error</span>
+            <span class="tok-com">// if 'other' is not long enough.)</span>
+            <span class="tok-kw">if</span> <span class="tok-kw">it_index</span> <span class="tok-op">&amp;</span> <span class="tok-num">1</span> <span class="tok-op">{</span> <span class="tok-op">&lt;&lt;</span><span class="tok-kw">it</span> <span class="tok-op">=</span> other<span class="tok-op">[</span><span class="tok-kw">it_index</span><span class="tok-op">];</span> <span class="tok-op">};</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-def">map</span> <span class="tok-op">::</span> <span class="tok-op">(</span>array<span class="tok-op">:</span> <span class="tok-op">[]</span> <span class="tok-typevar">$T</span><span class="tok-op">,</span> f<span class="tok-op">:</span> <span class="tok-op">(</span>T<span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-typevar">$S</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-op">[..]</span> S <span class="tok-op">{</span>  <span class="tok-com">// This is the same 'map' from earlier.</span>
+        results<span class="tok-op">:</span> <span class="tok-op">[..]</span> S<span class="tok-op">;</span>
+        <span class="tok-kw">for</span> array array_add<span class="tok-op">(*</span>results<span class="tok-op">,</span> f<span class="tok-op">(</span><span class="tok-kw">it</span><span class="tok-op">));</span>
+        <span class="tok-kw">return</span> results<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-def">numbers</span> <span class="tok-op">::</span> <span class="tok-kw">int</span><span class="tok-op">.[</span><span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">2</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-num">4</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">,</span> <span class="tok-num">6</span><span class="tok-op">,</span> <span class="tok-num">7</span><span class="tok-op">];</span>
+
+    a <span class="tok-op">:=</span> map<span class="tok-op">(</span>numbers<span class="tok-op">,</span> x <span class="tok-op">=&gt;</span> x<span class="tok-op">*</span>x<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"a %\n"</span><span class="tok-op">,</span> a<span class="tok-op">);</span>
+
+    b <span class="tok-op">:=</span> map<span class="tok-op">(</span>numbers<span class="tok-op">,</span> x <span class="tok-op">=&gt;</span> <span class="tok-op">-</span>x<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"b %\n"</span><span class="tok-op">,</span> b<span class="tok-op">);</span>
+
+    stomp<span class="tok-op">(*</span>a<span class="tok-op">,</span> b<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"a %\n"</span><span class="tok-op">,</span> a<span class="tok-op">);</span>
+
+    <span class="tok-com">// But we get typechecking on that second argument of 'stomp', so</span>
+    <span class="tok-com">// for example, if we try to pass strings, it will not go:</span>
+
+    <span class="tok-com">// Uncomment this to see the error:</span>
+    <span class="tok-com">// stomp(*a, string.["one", "two", "three", "four", "five", "six", "seven"]);</span>
+
+
+    <span class="tok-com">// We said "iterative solution process" above, and that sounds like it could be slow.</span>
+    <span class="tok-com">// But, this process is limited to using information at the call site and in the header</span>
+    <span class="tok-com">// of the procedure being called. We aren't doing any kind of global solver process;</span>
+    <span class="tok-com">// it is tightly-constrained, and that is why we can compile much faster than</span>
+    <span class="tok-com">// a number of other languages based around type inference.</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">main</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Polymorphic arguments:\n"</span><span class="tok-op">);</span>
+    polymorphic_arguments<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Complex solves:\n"</span><span class="tok-op">);</span>
+    complex_solves<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-kw">using</span> <span class="tok-def">Basic</span> <span class="tok-op">::</span> <span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span>
+
+<span class="tok-def">String</span> <span class="tok-op">::</span> <span class="tok-dir">#import</span> <span class="tok-str">"String"</span><span class="tok-op">;</span>
+
+<span class="tok-dir">#import</span> <span class="tok-str">"Sort"</span><span class="tok-op">;</span></code></pre></div></div>
+</div>
+<div class="callout">This chapter is primarily source code. Use the full-source link above to read it with line numbers.</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/110_polymorphic_arguments/110_polymorphic_arguments.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/100_polymorphic_procedures.html"><span class="pn-label">Previous</span>← Polymorphic Procedures</a></div><div><a class="next" href="../how-to/115_auto_bakes.html"><span class="pn-label">Next</span>Auto Bakes →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

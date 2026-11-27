@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Compiler &amp; CLI · Jai</title>
+<meta name="description" content="Jai compiler command-line flags, developer options, and build configuration.">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="active" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>Reference</h2><ul><li><a href="../reference/getting-started.html">Getting Started</a></li><li><a class="active" href="../reference/compiler.html">Compiler &amp; CLI</a></li><li><a href="../reference/changelog.html">Changelog</a></li><li><a href="../reference/editor-support.html">Editor Support</a></li><li><a href="../reference/distribution.html">Distribution Layout</a></li></ul><h2>Elsewhere</h2><ul><li><a href="../how-to/index.html">How-To Book</a></li><li><a href="../stdlib/index.html">Standard Library</a></li><li><a href="../examples/index.html">Examples</a></li><li><a href="../search.html">Search</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<p class="kicker">Reference · Compiler</p>
+<h1 class="page-title">Compiler &amp; CLI</h1>
+<p class="page-intro">The compiler is driven by a default metaprogram. These are the arguments it understands before your own code takes over.</p>
+<div class="chips"><span class="chip cat">beta 0.2.009</span><span class="chip">built 6 February 2025</span><span class="chip">jai -help</span></div>
+<h2>Command-line arguments</h2>
+<p>Any argument not starting with <code>-</code>, before a lone <code>-</code>, names a file to compile. Everything after the lone <code>-</code> is passed to your program or build metaprogram.</p>
+<div class="table-wrap"><table><thead><tr><th>Flag</th><th>Argument</th><th>Description</th></tr></thead><tbody><tr><td><code>-add</code></td><td>arg</td><td>Add the string 'arg' to the target program as code. Example: -add "MY_VARIABLE :: 42";</td></tr><tr><td><code>-context_size</code></td><td>n</td><td>Set the size of #Context, in bytes (you only need this if your program has a really big context). Example: -context_size 2048</td></tr><tr><td><code>-debugger</code></td><td><span class="muted">—</span></td><td>If there is a crash in compile-time execution, drop into the interactive debugger.</td></tr><tr><td><code>-debug_for</code></td><td><span class="muted">—</span></td><td>Enable debugging of for_expansion macros. (Otherwise the debugger will never step into them to make stepping through for loops more convenient.)</td></tr><tr><td><code>-exe</code></td><td>name</td><td>Set output_executable_name on the target workspace to 'name'.</td></tr><tr><td><code>-import_dir</code></td><td>arg</td><td>Add this directory to the list of directories searched by #import. Can be used multiple times.</td></tr><tr><td><code>-llvm</code></td><td><span class="muted">—</span></td><td>Use the LLVM backend by default (unless overridden by a metaprogram). The LLVM backend is the default normally, so this isn't too useful.</td></tr><tr><td><code>-msvc_format</code></td><td><span class="muted">—</span></td><td>Use Visual Studio's message format for error messages.</td></tr><tr><td><code>-natvis</code></td><td><span class="muted">—</span></td><td>Use natvis compatible type names in debug info (array&lt;T&gt; instead of [] T, etc).</td></tr><tr><td><code>-no_backtrace_on_crash</code></td><td><span class="muted">—</span></td><td>Do not catch OS-level exceptions and print a stack trace when your program crashes. Causes less code to be imported on startup. Depending on your OS (for example, on Windows), crashes may look like silent exits.</td></tr><tr><td><code>-no_color</code></td><td><span class="muted">—</span></td><td>Disable ANSI terminal coloring in output messages.</td></tr><tr><td><code>-no_dce</code></td><td><span class="muted">—</span></td><td>Turn off dead code elimination. This is a temporary option, provided because dead code elimination is a new and potentially unstable feature. This will eventually be removed; the preferred way to turn off dead code elimination is via Build_Options.</td></tr><tr><td><code>-no_split</code></td><td><span class="muted">—</span></td><td>Disable split modules when compiling with the LLVM backend.</td></tr><tr><td><code>-no_cwd</code></td><td><span class="muted">—</span></td><td>Turn off the compiler's initial change of working directory. This is a temporary option, provided because the policy around working directories is new and is still being worked out.</td></tr><tr><td><code>-no_check</code></td><td><span class="muted">—</span></td><td>Do not import modules/Check and run it on the code. The result will be that you won't get augmented error checking for stuff like print() calls. Use this if you want to substitute your own error checking plugin, or for higher speeds in builds known to be good. due to -no_check, this does nothing.</td></tr><tr><td><code>-no_inline</code></td><td><span class="muted">—</span></td><td>Disable inlining throughout the program (useful when debugging).</td></tr><tr><td><code>-output_path</code></td><td><span class="muted">—</span></td><td>Set the path where your output files (such as the executable) will go.</td></tr><tr><td><code>-plug</code></td><td>name</td><td>Import module 'name' into the metaprogram and use it as a plugin.</td></tr><tr><td><code>-quiet</code></td><td><span class="muted">—</span></td><td>Run the compiler in quiet mode (not outputting unnecessary text).</td></tr><tr><td><code>-release</code></td><td><span class="muted">—</span></td><td>Build a release build, i.e., tell the default metaprogram to disable stack traces and enable optimizations.</td></tr><tr><td><code>-run</code></td><td>arg</td><td>Start a #run directive that parses and runs 'arg' as code. Example: -run write_string(\"Hello!\n\") (The extra backslashes are the shell's fault.)</td></tr><tr><td><code>-verbose</code></td><td><span class="muted">—</span></td><td>Output some extra information about what this metaprogram is doing.</td></tr><tr><td><code>-version</code></td><td><span class="muted">—</span></td><td>Print the version of the compiler.</td></tr><tr><td><code>-very_debug</code></td><td><span class="muted">—</span></td><td>Build a very_debug build, i.e. add more debugging facilities than usual, which will cause it to run slower but catch more problems.</td></tr><tr><td><code>-x64</code></td><td><span class="muted">—</span></td><td>Use the x64 backend by default (unless overridden by a metaprogram). and is passed to the user-level metaprogram for its own use. jai -- help</td></tr></tbody></table></div>
+<h2>Developer options</h2>
+<p>These are intentionally hidden from the main help:</p>
+<div class="md-code"><div class="md-code-lang">jai -- help</div><pre><code>Developer options: import_dir name, meta metaprogram_name, no_jobs, randomize, seed some_number, extra, chaos.</code></pre></div>
+<h2>Raw help output</h2>
+<details><summary>Show the full <code>jai -help</code> text</summary><div class="md-code"><div class="md-code-lang">text</div><pre><code>Available Command-Line Arguments:
+
+-add arg         Add the string 'arg' to the target program as code.
+                 Example: -add "MY_VARIABLE :: 42";
+-context_size n  Set the size of #Context, in bytes (you only need this if your program has a really big context).
+                 Example: -context_size 2048
+-debugger        If there is a crash in compile-time execution, drop into the interactive debugger.
+-debug_for       Enable debugging of for_expansion macros. (Otherwise the debugger will never step into them to make stepping through for loops more convenient.)
+-exe name        Set output_executable_name on the target workspace to 'name'.
+-import_dir arg  Add this directory to the list of directories searched by #import. Can be
+                     used multiple times.
+-llvm            Use the LLVM backend by default (unless overridden by a metaprogram).
+                     The LLVM backend is the default normally, so this isn't too useful.
+-msvc_format     Use Visual Studio's message format for error messages.
+-natvis          Use natvis compatible type names in debug info (array&lt;T&gt; instead of [] T, etc).
+-no_backtrace_on_crash    Do not catch OS-level exceptions and print a stack trace when your program crashes.
+                     Causes less code to be imported on startup. Depending on your OS (for example, on Windows),
+                     crashes may look like silent exits.
+-no_color        Disable ANSI terminal coloring in output messages.
+-no_dce          Turn off dead code elimination. This is a temporary option,
+                     provided because dead code elimination is a new and potentially
+                     unstable feature. This will eventually be removed; the preferred way
+                     to turn off dead code elimination is via Build_Options.
+-no_split        Disable split modules when compiling with the LLVM backend.
+-no_cwd          Turn off the compiler's initial change of working directory. This is a temporary option,
+                     provided because the policy around working directories is new and is still
+                     being worked out.
+-no_check        Do not import modules/Check and run it on the code. The result will be that you won't get
+                     augmented error checking for stuff like print() calls. Use this if you want to substitute
+                     your own error checking plugin, or for higher speeds in builds known to be good.
+-no_check_bindings Disable checking of module bindings when running modules/Check. If modules/Check is not run
+                     due to -no_check, this does nothing.
+-no_inline       Disable inlining throughout the program (useful when debugging).
+-output_path     Set the path where your output files (such as the executable) will go.
+-plug name       Import module 'name' into the metaprogram and use it as a plugin.
+-quiet           Run the compiler in quiet mode (not outputting unnecessary text).
+-release         Build a release build, i.e., tell the default metaprogram to disable stack traces and enable optimizations.
+-run arg         Start a #run directive that parses and runs 'arg' as code.
+                     Example: -run write_string(\"Hello!\n\")
+                     (The extra backslashes are the shell's fault.)
+-verbose         Output some extra information about what this metaprogram is doing.
+-version         Print the version of the compiler.
+-very_debug      Build a very_debug build, i.e. add more debugging facilities than usual, which will cause it to run slower but catch more problems.
+-x64             Use the x64 backend by default (unless overridden by a metaprogram).
+
+-                Every argument after - is ignored by the compiler itself,
+                     and is passed to the user-level metaprogram for its own use.
+
+Any argument not starting with a -, and before a - by itself, is the name of a file to compile.
+
+Example:    jai -x64 program.jai - info for -the compile_time execution
+
+There are also a few very tweaky compiler-front-end options that almost nobody
+will ever care about. To see these, do:
+
+            jai -- help
+
+And that's all.
+Unlike most contemporary compilers, we don't have a huge number of arcane arguments
+to control all kinds of minute things, that you have to spend a long time learning about.
+Our philosophy is, it's much more effective to do configuration from code, where
+you have a great deal of precise control over what's happening, options can be expressed
+as easy-to-understand data structures, and so forth. To get started, look into Build_Options
+in modules/Compiler/Compiler.jai, or look at how_to/400_workspaces.jai and
+how_to/420_command_line.jai.
+
+This text is generated by modules/Default_Metaprogram.jai, the code that starts up
+when you run the compiler. You can read the text of this file to learn how all this works
+(it's pretty simple!); you can make a copy of Default_Metaprogram and modify it
+to work however you want.
+
+
+---- Plugin 'Check' provides no help.</code></pre></div></details>
+<div class="section-rule"></div>
+<p>Build configuration is usually done in code, not with flags. See <a href="../how-to/400_workspaces.html">Workspaces</a> and <a href="../how-to/420_command_line.html">Command Line</a>, or read the <a href="../stdlib/Compiler.html">Compiler</a> and <a href="../stdlib/Default_Metaprogram.html">Default_Metaprogram</a> modules.</p>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

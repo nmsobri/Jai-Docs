@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Things That Are Constant · Jai</title>
+<meta name="description" content="This file contains a bunch of examples of things that are guaranteed to be evaluated at compile-time as constant expressions. For an explanation of why this is useful, see 550_is_constant.jai.">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a class="active" href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>Things That Are Constant</span></nav>
+<p class="kicker">Chapter 551</p>
+<h1 class="page-title">Things That Are Constant</h1>
+<p class="page-intro">This file contains a bunch of examples of things that are guaranteed to be evaluated at compile-time as constant expressions. For an explanation of why this is useful, see 550_is_constant.jai.</p>
+<div class="chips"><span class="chip">551_things_that_are_constant.jai</span><span class="chip">363 lines</span><a class="chip cat" href="../how-to/551_things_that_are_constant/551_things_that_are_constant.jai.html">Full source</a></div>
+<div class="literate">
+<div class="lit-prose"><p>Why is it important that many things are constant? Because this improves the programmer's confidence that these kinds of operations will not incur any runtime cost. There are also language-semantic reasons to know what's constant, as covered in 550.</p></div>
+<div class="lit-code"><div class="lit-lines">lines 14–15</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span></code></pre></div></div>
+<div class="lit-prose"><p>'tell' is the routine we will call a bunch of times, to tell us whether a particular kind of expression is constant or not.</p></div>
+<div class="lit-code"><div class="lit-lines">lines 19–334</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">tell</span> <span class="tok-op">::</span> <span class="tok-op">(</span><span class="tok-typevar">$$x</span><span class="tok-op">:</span> <span class="tok-typevar">$T</span><span class="tok-op">,</span> description<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">,</span> should_be_constant <span class="tok-op">:=</span> <span class="tok-kw">true</span><span class="tok-op">,</span> loc <span class="tok-op">:=</span> <span class="tok-dir">#caller_location</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-com">// The $$ before 'x' means that x is optionally constant. When this procedure is called,</span>
+    <span class="tok-com">// if x is known at compile-time (a.k.a. is constant), a special version of this procedure</span>
+    <span class="tok-com">// is baked wherein x is constant. So the constancy of that argument can propagate here</span>
+    <span class="tok-com">// into the procedure.</span>
+
+    <span class="tok-com">// For a review of how this $$ works, see how_to/150_auto_bakes.jai.</span>
+    <span class="tok-com">// The point is, we are able to report from within this procedure if the caller</span>
+    <span class="tok-com">// is giving us a constant value or not.</span>
+
+    <span class="tok-kw">if</span> <span class="tok-kw">is_constant</span><span class="tok-op">(</span>x<span class="tok-op">)</span> print<span class="tok-op">(</span><span class="tok-str">"    Constant: % (line %).\n"</span><span class="tok-op">,</span> description<span class="tok-op">,</span> loc<span class="tok-op">.</span>line_number<span class="tok-op">);</span>
+    <span class="tok-kw">else</span>              print<span class="tok-op">(</span><span class="tok-str">"NOT constant: % (line %).\n"</span><span class="tok-op">,</span> description<span class="tok-op">,</span> loc<span class="tok-op">.</span>line_number<span class="tok-op">);</span>
+
+
+    <span class="tok-com">// The argument 'should_be_constant' is here because this how_to doubles as a test for the compiler.</span>
+    <span class="tok-com">// We can assert that the constancy of x matches what the calling code declares it should be.</span>
+    <span class="tok-kw">assert</span><span class="tok-op">(</span><span class="tok-kw">is_constant</span><span class="tok-op">(</span>x<span class="tok-op">)</span> <span class="tok-op">==</span> should_be_constant<span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">main</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    tell<span class="tok-op">(</span><span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-str">"Integers"</span><span class="tok-op">);</span>
+
+    tell<span class="tok-op">(</span><span class="tok-num">5.0</span><span class="tok-op">,</span> <span class="tok-str">"Or floats, or any numbers"</span><span class="tok-op">);</span>
+
+    tell<span class="tok-op">(</span><span class="tok-num">3</span> <span class="tok-op">+</span> <span class="tok-num">2</span> <span class="tok-op">*</span> <span class="tok-num">5.0</span> <span class="tok-op">+</span> <span class="tok-op">(-</span> <span class="tok-num">3</span> <span class="tok-op">*</span> <span class="tok-num">2.2</span><span class="tok-op">),</span> <span class="tok-str">"Any unary or binary operation on constants"</span><span class="tok-op">);</span>
+
+    tell<span class="tok-op">(</span><span class="tok-kw">true</span><span class="tok-op">,</span>  <span class="tok-str">"Boolean constants"</span><span class="tok-op">);</span>
+    tell<span class="tok-op">(</span><span class="tok-kw">false</span><span class="tok-op">,</span> <span class="tok-str">"Boolean constants"</span><span class="tok-op">);</span>
+
+    tell<span class="tok-op">(</span><span class="tok-kw">cast</span><span class="tok-op">(</span><span class="tok-kw">u8</span><span class="tok-op">)</span> <span class="tok-num">42.0</span><span class="tok-op">,</span> <span class="tok-str">"A cast of a number to any other number type."</span><span class="tok-op">);</span>
+    tell<span class="tok-op">(</span><span class="tok-kw">cast</span><span class="tok-op">(</span><span class="tok-kw">float64</span><span class="tok-op">)</span> <span class="tok-op">-</span><span class="tok-num">99</span><span class="tok-op">,</span> <span class="tok-str">"A cast of a number to any other number type."</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// Anything bound to a declaration via :: is a constant, by definition.</span>
+    <span class="tok-com">// (Trying to put a non-constant on the right-hand side of :: is an error!)</span>
+
+    <span class="tok-def">A</span> <span class="tok-op">::</span> <span class="tok-op">(</span><span class="tok-num">3</span> <span class="tok-op">+</span> <span class="tok-num">4</span> <span class="tok-op">+</span> <span class="tok-num">5</span><span class="tok-op">)</span> <span class="tok-op">/</span> <span class="tok-num">6</span><span class="tok-op">;</span>
+
+    tell<span class="tok-op">(</span>A<span class="tok-op">,</span> <span class="tok-str">"Declarations that use ::"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// This works for any type, including procedures or whatever...</span>
+
+    tell<span class="tok-op">(</span>main<span class="tok-op">,</span> <span class="tok-str">"Declarations that use ::"</span><span class="tok-op">);</span>
+
+
+    <span class="tok-com">// Declarations that use := are *not* constant, even if they are obviously</span>
+    <span class="tok-com">// constant on the right-hand side! This is true even if it looks obvious</span>
+    <span class="tok-com">// to an onlooker that they "should be" constant. Why? Because we want</span>
+    <span class="tok-com">// the knowledge of what is constant to be very well-defined, and very simple</span>
+    <span class="tok-com">// and easy to understand, and not something that might surprise you in a bad way</span>
+    <span class="tok-com">// if the optimizer gets confused once your code becomes more complicated.</span>
+    <span class="tok-com">// It is solid bedrock that you can rely on. In order to make it solid,</span>
+    <span class="tok-com">// we avoid gray areas completely.</span>
+
+    B <span class="tok-op">:=</span> <span class="tok-num">5</span><span class="tok-op">;</span>
+
+    tell<span class="tok-op">(</span>B<span class="tok-op">,</span> <span class="tok-str">"Declarations that use :="</span><span class="tok-op">,</span> <span class="tok-kw">false</span><span class="tok-op">);</span>  <span class="tok-com">// This one is NOT constant!</span>
+
+
+    <span class="tok-com">// Any declaration that uses :: is constant, even if it references other declarations.</span>
+
+    <span class="tok-def">C</span> <span class="tok-op">::</span> A<span class="tok-op">;</span>
+    tell<span class="tok-op">(</span>C<span class="tok-op">,</span> <span class="tok-str">"Declarations that use ::"</span><span class="tok-op">);</span>
+
+    <span class="tok-def">D</span> <span class="tok-op">::</span> A <span class="tok-op">+</span> A <span class="tok-op">*</span> C <span class="tok-op">+</span> C<span class="tok-op">;</span>
+    tell<span class="tok-op">(</span>D<span class="tok-op">,</span> <span class="tok-str">"Declarations that use ::"</span><span class="tok-op">);</span>
+
+    <span class="tok-def">E</span> <span class="tok-op">::</span> <span class="tok-op">!(</span><span class="tok-num">5.0</span> <span class="tok-op">-</span> <span class="tok-op">(</span><span class="tok-num">2.0</span> <span class="tok-op">*</span> <span class="tok-num">2</span> <span class="tok-op">+</span> <span class="tok-num">1</span><span class="tok-op">));</span>
+    <span class="tok-kw">assert</span><span class="tok-op">(</span>E <span class="tok-op">==</span> <span class="tok-kw">true</span><span class="tok-op">);</span>
+
+    tell<span class="tok-op">(</span><span class="tok-kw">true</span> <span class="tok-op">^</span> <span class="tok-op">(</span><span class="tok-kw">false</span> <span class="tok-op">||</span> <span class="tok-op">!</span>E<span class="tok-op">),</span> <span class="tok-str">"Any unary or binary operation on constants"</span><span class="tok-op">);</span>
+
+
+    <span class="tok-def">F</span> <span class="tok-op">::</span> <span class="tok-str">"Pay Respects"</span><span class="tok-op">;</span>
+    tell<span class="tok-op">(</span><span class="tok-str">"A String"</span><span class="tok-op">,</span> <span class="tok-str">"Constant strings"</span><span class="tok-op">);</span>
+    tell<span class="tok-op">(</span>F<span class="tok-op">,</span>          <span class="tok-str">"Constant strings"</span><span class="tok-op">);</span>
+
+    tell<span class="tok-op">(</span>F<span class="tok-op">.</span>count<span class="tok-op">,</span>    <span class="tok-str">"The count field of a constant string"</span><span class="tok-op">);</span>
+    tell<span class="tok-op">(</span>F<span class="tok-op">.</span>data<span class="tok-op">,</span>     <span class="tok-str">"The data  field of a constant string"</span><span class="tok-op">);</span>
+
+    tell<span class="tok-op">(</span>F<span class="tok-op">[</span><span class="tok-num">5</span><span class="tok-op">],</span>   <span class="tok-str">"Subscripting a constant string by a constant index"</span><span class="tok-op">);</span>
+
+    <span class="tok-def">G</span> <span class="tok-op">::</span> <span class="tok-kw">s16</span><span class="tok-op">.[</span><span class="tok-num">5</span><span class="tok-op">,</span> <span class="tok-num">4</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-num">2</span><span class="tok-op">,</span> <span class="tok-num">2</span><span class="tok-op">];</span>
+    tell<span class="tok-op">(</span>G<span class="tok-op">,</span>       <span class="tok-str">"Array literals with all-constant members"</span><span class="tok-op">);</span>
+    tell<span class="tok-op">(</span>G<span class="tok-op">.</span>count<span class="tok-op">,</span> <span class="tok-str">"The count field of an array literal"</span><span class="tok-op">);</span>
+    tell<span class="tok-op">(</span>G<span class="tok-op">.</span>data<span class="tok-op">,</span>  <span class="tok-str">"The data  field of an array literal"</span><span class="tok-op">);</span>
+
+    G2 <span class="tok-op">:=</span> <span class="tok-kw">s16</span><span class="tok-op">.[</span><span class="tok-num">5</span><span class="tok-op">,</span> <span class="tok-num">4</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-num">2</span><span class="tok-op">,</span> <span class="tok-kw">cast</span><span class="tok-op">(</span><span class="tok-kw">s16</span><span class="tok-op">)</span> factorial<span class="tok-op">(</span><span class="tok-num">7</span><span class="tok-op">)];</span>
+    tell<span class="tok-op">(</span>G2<span class="tok-op">,</span>       <span class="tok-str">"If an array literal contains any non-constant member, the literal itself is non-constant"</span><span class="tok-op">,</span> <span class="tok-kw">false</span><span class="tok-op">);</span>
+    tell<span class="tok-op">(</span>G2<span class="tok-op">.</span>count<span class="tok-op">,</span> <span class="tok-str">"Though the literal itself is not constant, the type of a fixed array defines the count, so the count can be queried as a constant value in this case."</span><span class="tok-op">);</span>
+    tell<span class="tok-op">(</span>G2<span class="tok-op">.</span>data<span class="tok-op">,</span>  <span class="tok-str">"The data field of a non-constant array literal is not constant, since the memory is allocated at runtime on the stack"</span><span class="tok-op">,</span> <span class="tok-kw">false</span><span class="tok-op">);</span>
+
+    tell<span class="tok-op">(</span>G<span class="tok-op">[</span>C<span class="tok-op">],</span>   <span class="tok-str">"Subscripting a constant array by a constant index"</span><span class="tok-op">);</span>
+
+
+    tell<span class="tok-op">(</span>global_buffer<span class="tok-op">.</span>data<span class="tok-op">,</span>      <span class="tok-str">"Data field of a global fixed array."</span><span class="tok-op">);</span>
+    tell<span class="tok-op">(</span>global_buffer<span class="tok-op">.</span>data <span class="tok-op">+</span> <span class="tok-num">10</span><span class="tok-op">,</span> <span class="tok-str">"Data field of a global fixed array, plus an offset."</span><span class="tok-op">);</span>
+    tell<span class="tok-op">(</span>global_expandable<span class="tok-op">.</span>data<span class="tok-op">,</span>  <span class="tok-str">"Data field of a global non-fixed array."</span><span class="tok-op">,</span> <span class="tok-kw">false</span><span class="tok-op">);</span>
+    tell<span class="tok-op">(</span>global_array_view<span class="tok-op">.</span>data<span class="tok-op">,</span>  <span class="tok-str">"Data field of a global non-fixed array."</span><span class="tok-op">,</span> <span class="tok-kw">false</span><span class="tok-op">);</span>
+
+    tell<span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>F<span class="tok-op">),</span>    <span class="tok-str">"The result of type_of will be a constant Type"</span><span class="tok-op">);</span>
+    tell<span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>G<span class="tok-op">),</span>    <span class="tok-str">"The result of type_of will be a constant Type"</span><span class="tok-op">);</span>
+
+    <span class="tok-def">H</span> <span class="tok-op">::</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>main<span class="tok-op">);</span>
+    tell<span class="tok-op">(</span>H<span class="tok-op">,</span>             <span class="tok-str">"The result of type_of will be a constant Type"</span><span class="tok-op">);</span>
+
+    tell<span class="tok-op">(</span><span class="tok-kw">size_of</span><span class="tok-op">(</span>H<span class="tok-op">),</span>    <span class="tok-str">"The result of size_of will be a constant integer"</span><span class="tok-op">);</span>
+    tell<span class="tok-op">(</span><span class="tok-kw">size_of</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span><span class="tok-kw">s32</span><span class="tok-op">.[</span><span class="tok-num">8</span><span class="tok-op">,</span> <span class="tok-num">7</span><span class="tok-op">,</span> <span class="tok-num">6</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">])),</span>    <span class="tok-str">"The result of size_of will be a constant integer"</span><span class="tok-op">);</span>
+
+    tell<span class="tok-op">(</span><span class="tok-kw">type_info</span><span class="tok-op">(</span>Some_Struct<span class="tok-op">),</span>      <span class="tok-str">"The result of type_info"</span><span class="tok-op">);</span>
+
+    tell<span class="tok-op">(</span>initializer_of<span class="tok-op">(</span>Some_Struct<span class="tok-op">),</span> <span class="tok-str">"The result of initializer_of"</span><span class="tok-op">);</span>
+    tell<span class="tok-op">(</span><span class="tok-kw">is_constant</span><span class="tok-op">(</span>H<span class="tok-op">),</span>              <span class="tok-str">"The result of is_constant"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// The result of any #run will be a constant known at compile-time.</span>
+    tell<span class="tok-op">(</span><span class="tok-dir">#run</span> factorial<span class="tok-op">(</span><span class="tok-num">5</span><span class="tok-op">),</span> <span class="tok-str">"The output of #run"</span><span class="tok-op">);</span>
+
+
+    <span class="tok-com">//</span>
+    <span class="tok-com">// Though most other literals are constant (including array literals), some</span>
+    <span class="tok-com">// struct literals, that contain non-constant expressions, are not constant.</span>
+    <span class="tok-com">//</span>
+
+    tell<span class="tok-op">(</span>Some_Struct<span class="tok-op">.{</span><span class="tok-num">7</span><span class="tok-op">,</span> <span class="tok-num">3.3</span><span class="tok-op">,</span> <span class="tok-num">2.5</span><span class="tok-op">,</span> <span class="tok-kw">s32</span><span class="tok-op">},</span> <span class="tok-str">"A struct literal with all-constant members"</span><span class="tok-op">);</span>
+    tell<span class="tok-op">(</span>Some_Struct<span class="tok-op">.{</span>factorial<span class="tok-op">(</span><span class="tok-num">3</span><span class="tok-op">),</span> <span class="tok-num">3.3</span><span class="tok-op">,</span> <span class="tok-num">2.5</span><span class="tok-op">,</span> <span class="tok-kw">s32</span><span class="tok-op">},</span> <span class="tok-str">"A struct literal with at least one non-constant member"</span><span class="tok-op">,</span> <span class="tok-kw">false</span><span class="tok-op">);</span>
+    tell<span class="tok-op">(</span>Some_Struct<span class="tok-op">.{</span><span class="tok-dir">#run</span> factorial<span class="tok-op">(</span><span class="tok-num">3</span><span class="tok-op">),</span> <span class="tok-num">3.3</span><span class="tok-op">,</span> <span class="tok-num">2.5</span><span class="tok-op">,</span> <span class="tok-kw">s32</span><span class="tok-op">},</span> <span class="tok-str">"A struct literal with all-constant members, thanks to #run"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// Nuances of struct literals are discussed more thoroughly in</span>
+    <span class="tok-com">// 007_struct_literals.jai.</span>
+
+
+
+    <span class="tok-com">// #location() resolves to a struct literal, which is constant, regardless of whether an argument is provided:</span>
+    tell<span class="tok-op">(</span><span class="tok-dir">#location</span><span class="tok-op">(</span>A<span class="tok-op">),</span> <span class="tok-str">"#location(some_argument)"</span><span class="tok-op">);</span>
+    tell<span class="tok-op">(</span><span class="tok-dir">#location</span><span class="tok-op">(),</span>  <span class="tok-str">"#location()"</span><span class="tok-op">);</span>
+
+    <span class="tok-def">Proc</span> <span class="tok-op">::</span> <span class="tok-op">(</span><span class="tok-typevar">$x</span> <span class="tok-op">:=</span> <span class="tok-dir">#caller_location</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        tell<span class="tok-op">(</span>x<span class="tok-op">,</span> <span class="tok-str">"#caller_location, when the argument is baked."</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    Proc<span class="tok-op">();</span>
+
+    <span class="tok-com">//</span>
+    <span class="tok-com">// You can cast string literals to constant-size arrays of s8 or u8, constantly, for convenience:</span>
+    <span class="tok-com">//</span>
+
+    tell<span class="tok-op">(</span><span class="tok-kw">cast</span><span class="tok-op">([</span><span class="tok-num">5</span><span class="tok-op">]</span> <span class="tok-kw">u8</span><span class="tok-op">)</span> <span class="tok-str">"Hello"</span><span class="tok-op">,</span>  <span class="tok-str">"A string literal cast to [N] u8"</span><span class="tok-op">);</span>
+    tell<span class="tok-op">(</span><span class="tok-kw">cast</span><span class="tok-op">([</span><span class="tok-num">6</span><span class="tok-op">]</span> <span class="tok-kw">s8</span><span class="tok-op">)</span> <span class="tok-str">"Sailor"</span><span class="tok-op">,</span> <span class="tok-str">"A string literal cast to [N] s8"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// With string literals there is a bug when casting to non-fixed arrays in procedure call auto-bakes,</span>
+    <span class="tok-com">// (will hopefully be fixed soon), but it would not be constant:</span>
+    <span class="tok-com">// tell(cast([] u8) "Hello", "A string literal cast to [] u8", false);</span>
+
+    <span class="tok-com">// Dynamic strings cannot cast to arrays of fixed dimension at all; try uncommenting:</span>
+    <span class="tok-com">// string_to_cast := "Sailor";</span>
+    <span class="tok-com">// tell(cast([5] u8) string_to_cast, "A non-literal string cast to [N] u8");</span>
+
+    <span class="tok-com">//</span>
+    <span class="tok-com">// Here's some stuff about pointers:</span>
+    <span class="tok-com">//</span>
+
+    tell<span class="tok-op">(*</span>global_int<span class="tok-op">,</span>    <span class="tok-str">"The address of any global variable."</span><span class="tok-op">);</span>
+    tell<span class="tok-op">(*</span>global_buffer<span class="tok-op">,</span> <span class="tok-str">"The address of any global variable."</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// But the addresses of locals are not constant, because their location on the stack</span>
+    <span class="tok-com">// cannot be known at compile-time (indeed, it changes for different invocations of the procedure!)</span>
+    local_buffer<span class="tok-op">:</span> <span class="tok-op">[</span><span class="tok-num">100</span><span class="tok-op">]</span> <span class="tok-kw">u8</span><span class="tok-op">;</span>
+    tell<span class="tok-op">(*</span>local_buffer<span class="tok-op">,</span> <span class="tok-str">"The address of a local variable."</span><span class="tok-op">,</span> <span class="tok-kw">false</span><span class="tok-op">);</span>
+
+    tell<span class="tok-op">(</span><span class="tok-kw">cast</span><span class="tok-op">(*</span><span class="tok-kw">u8</span><span class="tok-op">)</span> <span class="tok-op">*</span>global_int<span class="tok-op">,</span> <span class="tok-str">"A constant pointer cast to another pointer type."</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// Pointers cast to integers are not constant, because the integer value of the pointer</span>
+    <span class="tok-com">// is not known at compile-time, which means the resulting integer would not be able</span>
+    <span class="tok-com">// to be folded into other numbers via mathematical operators, would not be usable</span>
+    <span class="tok-com">// as a compile-time array index, etc. You can think of moving to constant pointers</span>
+    <span class="tok-com">// as a one-way street: you can get to a constant pointer, but you can't convert back</span>
+    <span class="tok-com">// from a constant pointer to an integer.</span>
+    tell<span class="tok-op">(</span><span class="tok-kw">cast</span><span class="tok-op">(</span><span class="tok-kw">s64</span><span class="tok-op">)</span> <span class="tok-op">*</span>global_int<span class="tok-op">,</span> <span class="tok-str">"A constant pointer cast to an integer."</span><span class="tok-op">,</span> <span class="tok-kw">false</span><span class="tok-op">);</span>
+
+    <span class="tok-def">K</span> <span class="tok-op">::</span> <span class="tok-op">*</span>global_int<span class="tok-op">;</span>
+    tell<span class="tok-op">(</span>K <span class="tok-op">+</span> <span class="tok-num">2</span><span class="tok-op">,</span> <span class="tok-str">"Pointer addition or subtraction between a constant pointer and a constant integer."</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// Subtraction between two pointers is not constant, for the same reason that</span>
+    <span class="tok-com">// casting a pointer to an integer is not constant. We just don't know the</span>
+    <span class="tok-com">// numeric values of these pointers at compile-time, so we can't make a</span>
+    <span class="tok-com">// compile-time integer out of them.</span>
+    tell<span class="tok-op">(</span>K <span class="tok-op">-</span> <span class="tok-op">*</span>other_global_int<span class="tok-op">,</span> <span class="tok-str">"Subtraction between two pointers."</span><span class="tok-op">,</span> <span class="tok-kw">false</span><span class="tok-op">);</span>  <span class="tok-com">// Just not constant, because we don't know the addresses of many pointers, because the linker puts them in!</span>
+
+    <span class="tok-com">// Dereferencing or subscriping a constant pointer are *NOT* constant operations,</span>
+    <span class="tok-com">// because clearly, we might not know what is inside that memory at any particular</span>
+    <span class="tok-com">// time during runtime. There are some specific cases when we do know,</span>
+    <span class="tok-com">// for example, when the pointer came from a string literal or other readonly</span>
+    <span class="tok-com">// memory like a struct literal. But the language semantics do not track this information,</span>
+    <span class="tok-com">// and again, the point is to be maximally clear. If you want to deal with an array or struct</span>
+    <span class="tok-com">// in a constant way, just subscript or dereference them normally! If you instead</span>
+    <span class="tok-com">// acquire a constant pointer and mess around with that later, you lose some information</span>
+    <span class="tok-com">// about what is going on.</span>
+
+    <span class="tok-def">P</span> <span class="tok-op">::</span> <span class="tok-kw">cast</span><span class="tok-op">(*</span><span class="tok-kw">u8</span><span class="tok-op">)</span> <span class="tok-op">*</span>global_int<span class="tok-op">;</span>
+
+    tell<span class="tok-op">(</span>P<span class="tok-op">,</span> <span class="tok-str">"A constant pointer."</span><span class="tok-op">,</span> <span class="tok-kw">true</span><span class="tok-op">);</span>
+
+    tell<span class="tok-op">(</span>P<span class="tok-op">[</span><span class="tok-num">5</span><span class="tok-op">],</span>  <span class="tok-str">"Subscripting a constant pointer."</span><span class="tok-op">,</span> <span class="tok-kw">false</span><span class="tok-op">);</span>
+    tell<span class="tok-op">(&lt;&lt;</span> P<span class="tok-op">,</span>  <span class="tok-str">"Dereferencing a constant pointer."</span><span class="tok-op">,</span> <span class="tok-kw">false</span><span class="tok-op">);</span>
+
+
+    <span class="tok-def">L1</span> <span class="tok-op">::</span> Some_Struct<span class="tok-op">.{</span>x <span class="tok-op">=</span> <span class="tok-num">7</span><span class="tok-op">,</span> f <span class="tok-op">=</span> <span class="tok-num">1.1</span><span class="tok-op">,</span> T <span class="tok-op">=</span> <span class="tok-op">*</span><span class="tok-kw">s64</span><span class="tok-op">};</span>
+
+    <span class="tok-com">// Reading members of struct literals is not constant, at least for now,</span>
+    <span class="tok-com">// because it would just be very complicated internally to the compiler --</span>
+    <span class="tok-com">// because of default struct initialization, and the way that struct</span>
+    <span class="tok-com">// literals can be initialized piecemeal, the literal would have</span>
+    <span class="tok-com">// to be reconstructed via a fairly complicated process that may not be</span>
+    <span class="tok-com">// particularly fast. Because it's complicated, we aren't implementing it</span>
+    <span class="tok-com">// right now, but, later on we may do it.</span>
+    tell<span class="tok-op">(</span>L1<span class="tok-op">.</span>f<span class="tok-op">,</span> <span class="tok-str">"Reading members of struct literals"</span><span class="tok-op">,</span> <span class="tok-kw">false</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// For now, addresses of global struct members are not constant, because</span>
+    <span class="tok-com">// compiler implementation details make it inconvenient. The plan is to</span>
+    <span class="tok-com">// change some of the way the front end works to make this nicer and more</span>
+    <span class="tok-com">// natural. In the meantime you can emulate this by just adding an</span>
+    <span class="tok-com">// integer offset to the pointer (but don't forget that pointer math</span>
+    <span class="tok-com">// multiplies by the size of the type, so you probably want to cast</span>
+    <span class="tok-com">// to *u8 first!)</span>
+    tell<span class="tok-op">(*</span>global_some_struct<span class="tok-op">.</span>f<span class="tok-op">,</span> <span class="tok-str">"Address of a member of a global struct"</span><span class="tok-op">,</span> <span class="tok-kw">false</span><span class="tok-op">);</span>
+
+
+    <span class="tok-com">// These will be enabled later on when the constancy of global struct members</span>
+    <span class="tok-com">// is implemented:</span>
+<span class="tok-com">//    tell(*global_some_other_struct.some.g, "Address of a member of a global struct, recursively");</span>
+<span class="tok-com">//    tell(*global_some_other_struct.T, "Address of a member of a global struct (through using)");</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"@Incomplete: The address of a member of a global struct is not currently constant, but should be.\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">//</span>
+    <span class="tok-com">// The result of type_info() is constant, but dereferencing its struct members currently is not.</span>
+    <span class="tok-com">// To help with code in the short term, we evaluate two specific dereferences of type_info() as constant:</span>
+    <span class="tok-com">//</span>
+    <span class="tok-def">T</span> <span class="tok-op">::</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+    tell<span class="tok-op">(</span><span class="tok-kw">type_info</span><span class="tok-op">(</span>T<span class="tok-op">).</span>type<span class="tok-op">,</span>         <span class="tok-str">"type_info(T).type"</span><span class="tok-op">);</span>
+    tell<span class="tok-op">(</span><span class="tok-kw">type_info</span><span class="tok-op">(</span>T<span class="tok-op">).</span>runtime_size<span class="tok-op">,</span> <span class="tok-str">"type_info(T).runtime_size"</span><span class="tok-op">);</span>
+
+
+    <span class="tok-com">// Here is some other stuff about storing constants in global data that</span>
+    <span class="tok-com">// we will clean up later on for explanation purposes (@Incomplete):</span>
+    <span class="tok-com">// Verify that constant pointers stored in data segments work properly:</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-def">ADDR</span> <span class="tok-op">::</span> <span class="tok-op">*</span>global_int<span class="tok-op">;</span>
+    <span class="tok-op">&lt;&lt;</span> ADDR <span class="tok-op">=</span> <span class="tok-num">123</span><span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"global_int is %\n"</span><span class="tok-op">,</span> global_int<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"global_buffer.data is %\n"</span><span class="tok-op">,</span> global_buffer<span class="tok-op">.</span>data<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"other thing        is %\n"</span><span class="tok-op">,</span> constant_pointer_stored_globally_as_nonconstant<span class="tok-op">);</span>
+
+    <span class="tok-op">&lt;&lt;</span>constant_pointer_stored_globally_as_nonconstant <span class="tok-op">=</span> <span class="tok-num">42</span><span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"global_buffer[0] == %\n"</span><span class="tok-op">,</span> global_buffer<span class="tok-op">[</span><span class="tok-num">0</span><span class="tok-op">]);</span>  <span class="tok-com">// test</span>
+
+    <span class="tok-kw">assert</span><span class="tok-op">(</span>global_buffer<span class="tok-op">[</span><span class="tok-num">0</span><span class="tok-op">]</span> <span class="tok-op">==</span> <span class="tok-num">42</span><span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"test_pointer1 == %\n"</span><span class="tok-op">,</span> test_pointer1<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"test_pointer1[2] == %\n"</span><span class="tok-op">,</span> test_pointer1<span class="tok-op">[</span><span class="tok-num">2</span><span class="tok-op">]);</span>
+
+    <span class="tok-com">//    print("test_pointer2 == %\n", test_pointer2);</span>
+    <span class="tok-com">//    print("p[0] == %, p[1] == %\n", test_pointer2[0], test_pointer2[1]);</span>
+
+    <span class="tok-def">X</span> <span class="tok-op">::</span> <span class="tok-kw">cast</span><span class="tok-op">(*</span><span class="tok-kw">u8</span><span class="tok-op">)</span> <span class="tok-op">*</span>global_buffer<span class="tok-op">;</span>
+    <span class="tok-def">Y</span> <span class="tok-op">::</span> X <span class="tok-op">+</span> <span class="tok-num">10</span><span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"X is %\n"</span><span class="tok-op">,</span> X<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Y is %\n"</span><span class="tok-op">,</span> Y<span class="tok-op">);</span>
+    <span class="tok-op">&lt;&lt;</span> Y <span class="tok-op">=</span> <span class="tok-num">111</span><span class="tok-op">;</span>
+
+    delta <span class="tok-op">:=</span> Y <span class="tok-op">-</span> X<span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"delta == %\n"</span><span class="tok-op">,</span> delta<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"global_buffer[10] == %\n"</span><span class="tok-op">,</span> global_buffer<span class="tok-op">[</span><span class="tok-num">10</span><span class="tok-op">]);</span>
+
+
+    intY_nonconstant <span class="tok-op">:=</span> <span class="tok-kw">cast</span><span class="tok-op">(</span><span class="tok-kw">int</span><span class="tok-op">)</span> Y<span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"intY_nonconstant is %\n"</span><span class="tok-op">,</span> formatInt<span class="tok-op">(</span>intY_nonconstant<span class="tok-op">,</span> base<span class="tok-op">=</span><span class="tok-num">16</span><span class="tok-op">));</span>
+
+    <span class="tok-def">intY_constant</span> <span class="tok-op">::</span> <span class="tok-kw">cast</span><span class="tok-op">(*</span><span class="tok-kw">int</span><span class="tok-op">)</span> Y<span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"intY_constant is %\n"</span><span class="tok-op">,</span> intY_constant<span class="tok-op">);</span>
+
+
+    <span class="tok-com">// @Incomplete: Make this work.</span>
+    foozle <span class="tok-op">:=</span> <span class="tok-op">*</span>global_buffer<span class="tok-op">[</span><span class="tok-num">10</span><span class="tok-op">];</span>
+
+    barzle <span class="tok-op">:=</span> <span class="tok-op">*</span>G<span class="tok-op">[</span><span class="tok-num">3</span><span class="tok-op">];</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"*global_some_struct is %\n"</span><span class="tok-op">,</span> <span class="tok-op">*</span>global_some_struct<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"*global_some_struct.x is %\n"</span><span class="tok-op">,</span> <span class="tok-op">*</span>global_some_struct<span class="tok-op">.</span>x<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"*global_some_struct.f is %\n"</span><span class="tok-op">,</span> <span class="tok-op">*</span>global_some_struct<span class="tok-op">.</span>f<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"*global_some_struct.g is %\n"</span><span class="tok-op">,</span> <span class="tok-op">*</span>global_some_struct<span class="tok-op">.</span>g<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"*global_some_struct.T is %\n"</span><span class="tok-op">,</span> <span class="tok-op">*</span>global_some_struct<span class="tok-op">.</span>T<span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-def">factorial</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">int</span> <span class="tok-op">{</span>
+    <span class="tok-kw">if</span> x <span class="tok-op">&lt;=</span> <span class="tok-num">1</span> <span class="tok-kw">return</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+    <span class="tok-kw">return</span> x <span class="tok-op">*</span> factorial<span class="tok-op">(</span>x<span class="tok-op">-</span><span class="tok-num">1</span><span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+global_int <span class="tok-op">:=</span> <span class="tok-num">5</span><span class="tok-op">;</span>
+global_buffer<span class="tok-op">:</span> <span class="tok-op">[</span><span class="tok-num">100</span><span class="tok-op">]</span> <span class="tok-kw">u8</span><span class="tok-op">;</span>
+
+global_expandable<span class="tok-op">:</span> <span class="tok-op">[..]</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+global_array_view<span class="tok-op">:</span> <span class="tok-op">[]</span>   <span class="tok-kw">float</span><span class="tok-op">;</span>
+
+other_global_int <span class="tok-op">:=</span> <span class="tok-num">69105</span><span class="tok-op">;</span></code></pre></div></div>
+<div class="lit-prose"><p>test constant_pointer_stored_globally_as_nonconstant := *global_int;  // This is just a test that the compiler handles this correctly.</p></div>
+<div class="lit-code"><div class="lit-lines">lines 336–361</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code>constant_pointer_stored_globally_as_nonconstant <span class="tok-op">:=</span> global_buffer<span class="tok-op">.</span>data<span class="tok-op">;</span>  <span class="tok-com">// This is just a test that the compiler handles this correctly.</span>
+
+<span class="tok-typedef">Some_Struct</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+    x <span class="tok-op">:=</span> <span class="tok-num">7</span><span class="tok-op">;</span>
+    f <span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+    g <span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+    T <span class="tok-op">:</span> <span class="tok-kw">Type</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+global_some_struct<span class="tok-op">:</span> Some_Struct<span class="tok-op">;</span>
+
+
+<span class="tok-typedef">Some_Other_Struct</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+    <span class="tok-kw">using</span> some<span class="tok-op">:</span> Some_Struct<span class="tok-op">;</span>
+
+    w<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+    name <span class="tok-op">:=</span> <span class="tok-str">"Jim"</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+global_some_other_struct<span class="tok-op">:</span> Some_Other_Struct<span class="tok-op">;</span>
+
+<span class="tok-def">TEST_LITERAL</span> <span class="tok-op">::</span> <span class="tok-kw">int</span><span class="tok-op">.[</span><span class="tok-num">99</span><span class="tok-op">,</span> <span class="tok-num">88</span><span class="tok-op">,</span> <span class="tok-num">77</span><span class="tok-op">,</span> <span class="tok-num">66</span><span class="tok-op">,</span> <span class="tok-num">55</span><span class="tok-op">];</span>
+
+<span class="tok-def">TEST_STRING</span>  <span class="tok-op">::</span> <span class="tok-str">"Hello, Sailor!"</span><span class="tok-op">;</span>
+
+test_pointer1 <span class="tok-op">:=</span> TEST_LITERAL<span class="tok-op">.</span>data<span class="tok-op">;</span></code></pre></div></div>
+<div class="lit-prose"><p>test_pointer2 := TEST_STRING.data;</p></div>
+</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/551_things_that_are_constant/551_things_that_are_constant.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/550_is_constant.html"><span class="pn-label">Previous</span>← is_constant</a></div><div><a class="next" href="../how-to/560_no_reset.html"><span class="pn-label">Next</span>#no_reset →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

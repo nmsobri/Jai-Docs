@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Default Types For Literals · Jai</title>
+<meta name="description" content="This is a statically-typechecked programming language, which means, when building your program, the compiler needs to figure out the type of every expression in the program. That type does not change…">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a class="active" href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>Default Types For Literals</span></nav>
+<p class="kicker">Chapter 085</p>
+<h1 class="page-title">Default Types For Literals</h1>
+<p class="page-intro">This is a statically-typechecked programming language, which means, when building your program, the compiler needs to figure out the type of every expression in the program. That type does not change at runtime, which is what allows us to generate many compile-time error checks, and what allows us to run fast at runtime.</p>
+<div class="chips"><span class="chip">085_default_types_for_literals.jai</span><span class="chip">273 lines</span><a class="chip cat" href="../how-to/085_default_types_for_literals/085_default_types_for_literals.jai.html">Full source</a></div>
+<div class="literate">
+<div class="lit-prose"><p>Over the next few sections, we will cover the way type-checking works across the language. We'll start with the simplest kinds of expressions and build up from there. These simplest expressions, like the number 3 or the string "Hello", are called <em>literals</em> because their values are written right there in your program. The compiler assigns a type to each literal as soon as it encounters that literal. Here we'll discuss what those types are.</p></div>
+<div class="lit-code"><div class="lit-lines">lines 13–247</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">type_checking_literals</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    
+    a <span class="tok-op">:=</span> <span class="tok-num">3</span><span class="tok-op">;</span>          <span class="tok-com">// A number.</span>
+    b <span class="tok-op">:=</span> <span class="tok-str">"Hello"</span><span class="tok-op">;</span>    <span class="tok-com">// A string.</span>
+    c <span class="tok-op">:=</span> <span class="tok-kw">true</span><span class="tok-op">;</span>       <span class="tok-com">// A boolean.</span>
+        
+    <span class="tok-com">// You can get the type of any expression using type_of(), and print() knows how to</span>
+    <span class="tok-com">// print types:</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"The type of % is %.\n"</span><span class="tok-op">,</span> a<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>a<span class="tok-op">));</span>   <span class="tok-com">// This reveals that the type of a is s64.</span>
+    print<span class="tok-op">(</span><span class="tok-str">"The type of % is %.\n"</span><span class="tok-op">,</span> b<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>b<span class="tok-op">));</span>   <span class="tok-com">// This reveals that the type of b is string.</span>
+    print<span class="tok-op">(</span><span class="tok-str">"The type of % is %.\n"</span><span class="tok-op">,</span> c<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>c<span class="tok-op">));</span>   <span class="tok-com">// This reveals that the type of b is bool.</span>
+    
+    <span class="tok-def">T</span> <span class="tok-op">::</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span><span class="tok-num">3.0</span><span class="tok-op">);</span>  <span class="tok-com">// The result of type_of() is constant, so we can bind it to T using ::.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"T, the type_of(3.0), is %\n"</span><span class="tok-op">,</span> T<span class="tok-op">);</span>  <span class="tok-com">// And we can print that constant. We see that the type of 3.0 is float32.</span>
+
+    <span class="tok-com">// Note that the type_of(a) is s64, a signed 64-bit integer.</span>
+    <span class="tok-com">// 64 is a lot of bits, but a only holds the value 3, which is very small!</span>
+    <span class="tok-com">// This raises two questions: Why is the default type so big? And why is it signed?</span>
+
+    <span class="tok-op">{</span>
+        <span class="tok-com">// Why so big? After all, 3 can fit into 1 byte (8 bits), and it's traditional for systems</span>
+        <span class="tok-com">// languages to care about size, since size is a big factor in whether a program</span>
+        <span class="tok-com">// is efficient. The mindset here is, efficiency is important, but productivity is also</span>
+        <span class="tok-com">// important; we want to enable you to be productive with a rough-draft version of your program</span>
+        <span class="tok-com">// that is easy to write, and pretty fast, maybe not super fast yet, but also not too far</span>
+        <span class="tok-com">// from being super fast. When it comes to basic numeric operations, this means,</span>
+        <span class="tok-com">// we encourage you initially to use big integer types that won't have problems with</span>
+        <span class="tok-com">// overflow or give you other weird surprises. Later on, once your program works, it is</span>
+        <span class="tok-com">// not too hard to look at your data, figure out how big it really needs to be, then fit</span>
+        <span class="tok-com">// it into that size.</span>
+
+        <span class="tok-com">// For example, consider these definitions:</span>
+
+        x <span class="tok-op">:=</span> <span class="tok-num">100</span><span class="tok-op">;</span>
+        y <span class="tok-op">:=</span> <span class="tok-num">200</span><span class="tok-op">;</span>
+
+        z <span class="tok-op">:=</span> x <span class="tok-op">+</span> y<span class="tok-op">;</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"The type of % is %.\n"</span><span class="tok-op">,</span> z<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>z<span class="tok-op">));</span>
+
+        <span class="tok-com">// As with 3, because we didn't specify types for x and y, the compiler picks s64,</span>
+        <span class="tok-com">// even though x and y would each individually fit into u8 (which spans the values 0 to 255).</span>
+        <span class="tok-com">// But if x and y are u8, then, if z is also u8, then, because 200 + 100 &gt; 255,</span>
+        <span class="tok-com">// the result of this addition would overflow, producing an error in debug builds</span>
+        <span class="tok-com">// (and unexpected runtime behavior if error checking for arithmetic overflow is turned off).</span>
+        
+        <span class="tok-com">// Also, we want the sizes of things to be stable as you edit your program over time.</span>
+        <span class="tok-com">// If the compiler decided y was of type u8, and then next week you change the 200 to 300,</span>
+        <span class="tok-com">// the compiler would have to change the type of y, say, to u16. But this might cause</span>
+        <span class="tok-com">// type mismatches elsewhere in your program, or possibly bigger problems -- what happens</span>
+        <span class="tok-com">// if you were storing y in a binary file format, and now its size has gotten bigger and</span>
+        <span class="tok-com">// it no longer fits where you were putting it?</span>
+
+        
+        <span class="tok-com">// s64 is also the default type for the size of anything anywhere in the compiler:</span>
+        <span class="tok-com">// the 'count' member of an array or string, for example, is s64. (Why? At the time </span>
+        <span class="tok-com">// of this writing, consumer hard drives routinely have sizes in the tens of terabytes,</span>
+        <span class="tok-com">// and PCs have dozens to hundreds of gigabytes of RAM; if you load a 5GB file,</span>
+        <span class="tok-com">// that's a tiny part of your hard drive, and not that big a fraction of RAM; if you</span>
+        <span class="tok-com">// can't even put that file into a string without sweating hard about it, this programming</span>
+        <span class="tok-com">// language would not be very future-oriented -- it would hardly even be present-oriented!</span>
+        <span class="tok-com">// But if the counts of strings and arrays were something like u32, you would only be able</span>
+        <span class="tok-com">// to hold a 4GB file in an array of u8 or a string.)</span>
+
+        <span class="tok-com">// Because s64 is the default size for arrays and strings, this reinforces its choice</span>
+        <span class="tok-com">// as a good default size for integer variables, since we will use integer variables </span>
+        <span class="tok-com">// to perform computations involving array sizes!</span>
+    <span class="tok-op">}</span>    
+
+    <span class="tok-op">{</span>
+        <span class="tok-com">// Why signed?</span>
+
+        <span class="tok-com">// As discussed, we want our default types to produce minimal surprise. </span>
+        <span class="tok-com">// If our default types are unsigned, then we can't talk about negative numbers</span>
+        <span class="tok-com">// without having problems. For example:</span>
+        
+        x <span class="tok-op">:=</span> <span class="tok-num">100</span><span class="tok-op">;</span>
+        y <span class="tok-op">:=</span> <span class="tok-num">200</span><span class="tok-op">;</span>
+
+        z <span class="tok-op">:=</span> x <span class="tok-op">-</span> y<span class="tok-op">;</span>
+        <span class="tok-kw">if</span> z <span class="tok-op">&lt;</span> <span class="tok-num">100</span> print<span class="tok-op">(</span><span class="tok-str">"z is very low!\n"</span><span class="tok-op">);</span>
+
+        <span class="tok-com">// s64 is pretty big -- it gives you 63 bits' worth of storage for numbers in both</span>
+        <span class="tok-com">// the positive and negative directions. Introducing a constant worry about signedness,</span>
+        <span class="tok-com">// just to get 1 more bit, is really not worth it.</span>
+        
+        <span class="tok-com">// You might imagine that the compiler should pick whether types should be signed</span>
+        <span class="tok-com">// or unsigned by looking at the program text. But, this is a bad idea for two reasons.</span>
+        <span class="tok-com">// One, if I just insert a minus sign somewhere, or do a new subtraction operation,</span>
+        <span class="tok-com">// then a bunch of my types would change, and this would create problems.</span>
+        <span class="tok-com">// Two, we might not be able to see the values of x and y, as they might be passed</span>
+        <span class="tok-com">// in as procedure parameters, they might even come from user input and thus be</span>
+        <span class="tok-com">// unpredictable even in principle.</span>
+
+        <span class="tok-com">// Even if the compiler could in principle see the values of x and y,</span>
+        <span class="tok-com">// and determine whether they might be combined to produce negative numbers,</span>
+        <span class="tok-com">// you'd find it to be inconsistent and unpredictable whether the compiler</span>
+        <span class="tok-com">// can actually see this in any particular case. Small changes to the program</span>
+        <span class="tok-com">// might disturb the compiler's ability to reason about any particular piece</span>
+        <span class="tok-com">// of code, and if this were to determine what is a compile-time type error</span>
+        <span class="tok-com">// and what isn't, that would be a very chaotic and frustrating experience.</span>
+
+        <span class="tok-com">// So, remember this: the types of numbers in your program depend only on the program text</span>
+        <span class="tok-com">// that you type; they do not depend on any optimization decisions the compiler</span>
+        <span class="tok-com">// may make. If you don't provide a type, numbers are s64. This is very solid</span>
+        <span class="tok-com">// and dependable and produces minimal surprise.</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">implicit_integer_conversions</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// We just said that the compiler assigns a type to every literal, as that literal is encountered,</span>
+    <span class="tok-com">// and that the default type for integer literals is s64. But back in 002_types.jai, we saw</span>
+    <span class="tok-com">// stuff like this:</span>
+
+    a<span class="tok-op">:</span> <span class="tok-kw">u8</span> <span class="tok-op">=</span> <span class="tok-num">10</span><span class="tok-op">;</span>
+
+    <span class="tok-com">// If 10 is an s64, and numeric casts are supposed to be strict, why can we assign it to u8?</span>
+
+    <span class="tok-com">// Well, our goal here was to make a system of implicit conversions that makes more sense</span>
+    <span class="tok-com">// than those used in C or C++, but to do this in a way that's enjoyable and reduces tedium</span>
+    <span class="tok-com">// and also doesn't cause you to insert a bunch of casts into your program.</span>
+
+    <span class="tok-com">// If we made you do things like this all the time:</span>
+
+    b<span class="tok-op">:</span> <span class="tok-kw">u8</span> <span class="tok-op">=</span> <span class="tok-kw">cast</span><span class="tok-op">(</span><span class="tok-kw">u8</span><span class="tok-op">)</span> <span class="tok-num">10</span><span class="tok-op">;</span>
+
+    <span class="tok-com">// this would be very tedious, and would result in your program being filled with some kind of</span>
+    <span class="tok-com">// toxic waste made out of casts, because there might be times when you want your program</span>
+    <span class="tok-com">// to be responsive to changes in variables' types (more on this later), and the casts</span>
+    <span class="tok-com">// stop type changes from flowing from one expression to another. Also a program filled with</span>
+    <span class="tok-com">// casts like this is pretty hard to read.</span>
+
+    <span class="tok-com">// Upon inspection of the source code, it's obvious that 10 fits into a u8 (since u8 holds all values</span>
+    <span class="tok-com">// from 0 to 255), so, for numeric literals, there's a special rule. By default, if you don't</span>
+    <span class="tok-com">// specify a type, their type is s64. But if you do specify a type, we'll look to see whether</span>
+    <span class="tok-com">// the literal's value fits into that type.</span>
+
+    <span class="tok-op">{</span>
+        <span class="tok-com">// Because we want to provide strong type-checking, to help you make robust programs,</span>
+        <span class="tok-com">// this *only* happens with literal values. So, for example, the following will not work</span>
+        <span class="tok-com">// (uncomment the declaration of 'd' to see):</span>
+        c<span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">;</span>
+        <span class="tok-com">// d: u8 = c;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-op">{</span>
+        <span class="tok-com">// Because that doesn't work, this also does not work:</span>
+        c <span class="tok-op">:=</span> <span class="tok-num">10</span><span class="tok-op">;</span>
+        <span class="tok-com">// d: u8 = c;</span>
+
+        <span class="tok-com">// Wait, why not? It looks like c is obviously 10.</span>
+
+        <span class="tok-com">// But, no. As we've covered, the type of c is s64. Then, because d is being assigned to c,</span>
+        <span class="tok-com">// not the literal 10, we are trying to fit an s64 into a u8 without a cast, which is illegal.</span>
+        <span class="tok-com">// (uncomment the declaration of d to see).</span>
+
+        <span class="tok-com">// This may seem like weird splitting of hairs -- obviously c is 10! -- but</span>
+        <span class="tok-com">// imagine that you inserted 500 lines of code between the declaration of c and d,</span>
+        <span class="tok-com">// and this code introduced some uncertainty about whether c is modified.</span>
+        <span class="tok-com">// In that case, the compiler would not be able to assume c has the value 10.</span>
+        <span class="tok-com">// In keeping with our above-stated rule that your program's meaning should not change</span>
+        <span class="tok-com">// depending on what optimizations the compiler is able to see, because we can't</span>
+        <span class="tok-com">// assume c has the value 10 in this case, we can't assume it in any case.</span>
+        <span class="tok-com">// Once you declare the runtime value of 'c' above, its type is s64 always.</span>
+        <span class="tok-com">// It's only if you write 10 directly that you get the benefit of automatically</span>
+        <span class="tok-com">// fitting into smaller sizes... well, that is...</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-op">{</span>
+        <span class="tok-com">// ... unless you declare c as a constant, using ::, instead of :=</span>
+
+        <span class="tok-def">c</span> <span class="tok-op">::</span> <span class="tok-num">10</span><span class="tok-op">;</span>
+        d<span class="tok-op">:</span> <span class="tok-kw">u8</span> <span class="tok-op">=</span> c<span class="tok-op">;</span>
+
+        <span class="tok-com">// This will compile! We did not even have to comment it out!</span>
+
+        <span class="tok-com">// Because c is declared as constant, its value can never change, so use of the name 'c'</span>
+        <span class="tok-com">// is exactly equivalent to the use of the literal 10 (and the semantics of this programming language</span>
+        <span class="tok-com">// guarantee that). Even if there are 10,000 lines of code between the declaration of c and d,</span>
+        <span class="tok-com">// this will work, because nothing can ever change c.</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-def">default_float_types</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// Above, we talked about integers, and why the biggest signed integer type</span>
+    <span class="tok-com">// supported by this language, s64, was the best choice for a default.</span>
+
+    <span class="tok-com">// For floating-point values, signedness doesn't quite work the same, because</span>
+    <span class="tok-com">// traditionally the sign bit is built into the floating-point format; the IEEE-754</span>
+    <span class="tok-com">// format doesn't have different types for signed and unsigned floating point values.</span>
+    <span class="tok-com">// The sign bit is just the top bit of the number.</span>
+
+    <span class="tok-com">// But, there are different sizes, and this language supports two: float32 and float64.</span>
+    <span class="tok-com">// But counter to all the reasoning given above, the default type for floats is 32-bit,</span>
+    <span class="tok-com">// not 64-bit, as mentioned in 002_number_types.jai. What gives??</span>
+
+    a <span class="tok-op">:=</span> <span class="tok-num">3.0</span><span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"The type of % is %.\n"</span><span class="tok-op">,</span> a<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>a<span class="tok-op">));</span>  <span class="tok-com">// This will reveal that type_of(a) is float32!</span>
+    
+    <span class="tok-com">// This may well seem inconsistent with all the reasoning for integers given above.</span>
+    <span class="tok-com">// But, when designing this language we are trying not to blindly extrapolate our own rules,</span>
+    <span class="tok-com">// but rather, adjust them wherever helpful to get the best</span>
+    <span class="tok-com">// result. Whereas programs tend to have lots of problems with integer overflow when</span>
+    <span class="tok-com">// smaller sizes are used, they tend not to have problems with float32 overflow, and</span>
+    <span class="tok-com">// float32 is a lot smaller than float64, so for now it is the default, unless you</span>
+    <span class="tok-com">// specify a constant that needs more than a float32's worth of precision at parse time:</span>
+
+    b <span class="tok-op">:=</span> <span class="tok-num">3.141592653589793</span><span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"The type of % is %.\n"</span><span class="tok-op">,</span> b<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>b<span class="tok-op">));</span>
+
+    <span class="tok-com">// In this case, b is float64, because the program gave more digits than can fit into float32.</span>
+    <span class="tok-com">// (Whereas with integers, when most size-fitting problems have to do with the overall magnitude</span>
+    <span class="tok-com">// of the number, with floating-point values, we are normally worried about loss of precision</span>
+    <span class="tok-com">// due to not having enough bits.)</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">other_types</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// Other basic types in this language do not tend to be about storing big magnitudes</span>
+    <span class="tok-com">// into fixed amounts of space, so the same kinds of issues don't arise, and you don't</span>
+    <span class="tok-com">// think about them much.</span>
+
+    a <span class="tok-op">:=</span> <span class="tok-str">"Hello"</span><span class="tok-op">;</span> <span class="tok-com">// A string. All values of type 'string' are 16 bytes. (The actual characters are stored elsewhere!)</span>
+    b <span class="tok-op">:=</span> <span class="tok-kw">u16</span><span class="tok-op">;</span>     <span class="tok-com">// A Type. We are not instantiating a u16, this is the Type u16! All Types are 8 bytes.</span>
+    c <span class="tok-op">:=</span> <span class="tok-kw">s64</span><span class="tok-op">;</span>     <span class="tok-com">// Another Type. 8 bytes.</span>
+    d <span class="tok-op">:=</span> <span class="tok-op">*</span>a<span class="tok-op">;</span>      <span class="tok-com">// A pointer to a string. All pointers are 8 bytes, regardless of what they point to.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"a is %, type %, size %.\n"</span><span class="tok-op">,</span> a<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>a<span class="tok-op">),</span> <span class="tok-kw">size_of</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>a<span class="tok-op">)));</span>
+    print<span class="tok-op">(</span><span class="tok-str">"b is %, type %, size %.\n"</span><span class="tok-op">,</span> b<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>b<span class="tok-op">),</span> <span class="tok-kw">size_of</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>b<span class="tok-op">)));</span>
+    print<span class="tok-op">(</span><span class="tok-str">"c is %, type %, size %.\n"</span><span class="tok-op">,</span> c<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>c<span class="tok-op">),</span> <span class="tok-kw">size_of</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>c<span class="tok-op">)));</span>
+    print<span class="tok-op">(</span><span class="tok-str">"d is %, type %, size %.\n"</span><span class="tok-op">,</span> d<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>d<span class="tok-op">),</span> <span class="tok-kw">size_of</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>d<span class="tok-op">)));</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>That's all for now!</p></div>
+<div class="lit-code"><div class="lit-lines">lines 250–274</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">main</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"Literals:\n\n"</span><span class="tok-op">);</span>
+    type_checking_literals<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Implicit integer conversions:\n"</span><span class="tok-op">);</span>
+    implicit_integer_conversions<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Default float types:\n"</span><span class="tok-op">);</span>
+    default_float_types<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Other types:\n"</span><span class="tok-op">);</span>
+    other_types<span class="tok-op">();</span>
+
+    
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span></code></pre></div></div>
+</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/085_default_types_for_literals/085_default_types_for_literals.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/080_scopes.html"><span class="pn-label">Previous</span>← Scopes</a></div><div><a class="next" href="../how-to/090_how_typechecking_works.html"><span class="pn-label">Next</span>How Typechecking Works →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

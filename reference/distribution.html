@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Distribution Layout · Jai</title>
+<meta name="description" content="Top-level layout of the Jai distribution, import resolution, and build workflow.">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="active" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>Reference</h2><ul><li><a href="../reference/getting-started.html">Getting Started</a></li><li><a href="../reference/compiler.html">Compiler &amp; CLI</a></li><li><a href="../reference/changelog.html">Changelog</a></li><li><a href="../reference/editor-support.html">Editor Support</a></li><li><a class="active" href="../reference/distribution.html">Distribution Layout</a></li></ul><h2>Elsewhere</h2><ul><li><a href="../how-to/index.html">How-To Book</a></li><li><a href="../stdlib/index.html">Standard Library</a></li><li><a href="../examples/index.html">Examples</a></li><li><a href="../search.html">Search</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<p class="kicker">Reference · Tree</p>
+<h1 class="page-title">Distribution Layout</h1>
+<p class="page-intro">What is in the tree, how modules are found, and how the compiler turns a .jai file into an executable.</p>
+<div class="stat-grid"><div class="stat"><b>132</b><span>Modules</span></div><div class="stat"><b>539</b><span>Module .jai files</span></div><div class="stat"><b>343,074</b><span>Module lines</span></div><div class="stat"><b>24</b><span>Examples</span></div></div>
+<h2>Top-level folders</h2>
+<div class="table-wrap"><table><thead><tr><th>Folder</th><th>Purpose</th><th>Files</th><th>Size</th></tr></thead><tbody><tr><td><code>bin/</code></td><td>Compiler executables and platform support binaries.</td><td class="num">7</td><td class="num">495.9 MB</td></tr><tr><td><code>modules/</code></td><td>Standard library modules, imported with #import.</td><td class="num">1,186</td><td class="num">472.9 MB</td></tr><tr><td><code>how_to/</code></td><td>The step-by-step how-to book: compilable example programs.</td><td class="num">81</td><td class="num">788.8 KB</td></tr><tr><td><code>examples/</code></td><td>Larger complete programs, often with their own build metaprograms and data.</td><td class="num">185</td><td class="num">91.6 MB</td></tr><tr><td><code>editor_support/</code></td><td>Editor and debugger integrations (currently Visual Studio natvis).</td><td class="num">3</td><td class="num">8.3 KB</td></tr><tr><td><code>redist/</code></td><td>Redistributable Windows SDK / Visual C++ installers.</td><td class="num">3</td><td class="num">2.6 MB</td></tr></tbody></table></div>
+<h2>How imports work</h2>
+<p><code>#import "Basic";</code> finds a module by name under <code>modules/</code>. A module can be a single file (<code>modules/Basic.jai</code>) or a folder with a <code>module.jai</code> entry point (<code>modules/Basic/module.jai</code>). <code>#load "file.jai";</code> loads a specific file relative to the current source file.</p>
+<p>Modules are always compiled from source. There is no separate library binary to install or keep in sync, which is why the distribution can be used as-is.</p>
+<h2>Building a program</h2>
+<div class="md-code"><div class="md-code-lang">shell</div><pre><code>jai hello<span class="tok-op">.</span>jai
+<span class="tok-op">./</span>hello
+
+jai <span class="tok-op">-</span>release hello<span class="tok-op">.</span>jai
+jai <span class="tok-op">-</span><span class="tok-kw">run</span> 'print<span class="tok-op">(</span><span class="tok-str">"hi\n"</span><span class="tok-op">)</span>'
+jai hello<span class="tok-op">.</span>jai <span class="tok-op">-</span> my<span class="tok-op">-</span>argument</code></pre></div>
+<p>The compiler runs a default metaprogram that reads build options, resolves imports, invokes the LLVM or x64 backend, and writes the executable. You can replace or extend that metaprogram in your own build file. See <a href="../how-to/400_workspaces.html">Workspaces</a> and <a href="../how-to/420_command_line.html">Command Line</a>.</p>
+<h2>Compiler executables</h2>
+<div class="prose"><p>jai.exe is the executable for Windows.</p>
+<p>jai-linux is the executable for Linux. (Tested on Ubuntu 18.04).</p>
+<p>Use jai -version to see what version it is... or jai -help to see all the command-line options.</p></div>
+<h2>Version</h2>
+<p><code>beta 0.2.009</code> · built 6 February 2025</p>
+<p class="muted small">The <code>sitegen/</code> and <code>site/</code> folders are not part of the original distribution; they contain this documentation generator and its output.</p>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

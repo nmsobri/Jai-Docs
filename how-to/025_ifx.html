@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Ifx · Jai</title>
+<meta name="description" content="One thing we often want is to initialize a variable depending on some condition, in an if/then/else kind of way. For example:">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a class="active" href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>Ifx</span></nav>
+<p class="kicker">Chapter 025</p>
+<h1 class="page-title">Ifx</h1>
+<p class="page-intro">One thing we often want is to initialize a variable depending on some condition, in an if/then/else kind of way. For example:</p>
+<div class="chips"><span class="chip">025_ifx.jai</span><span class="chip">290 lines</span><a class="chip cat" href="../how-to/025_ifx/025_ifx.jai.html">Full source</a></div>
+<div class="literate">
+<div class="lit-code"><div class="lit-lines">lines 1–291</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-typedef">Thing</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+    name<span class="tok-op">:</span>  <span class="tok-kw">string</span><span class="tok-op">;</span>
+    value<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">intro</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// One thing we often want is to initialize a variable depending</span>
+    <span class="tok-com">// on some condition, in an if/then/else kind of way. For example:</span>
+
+    <span class="tok-op">{</span>
+        thing<span class="tok-op">:</span> <span class="tok-op">*</span>Thing <span class="tok-op">=</span> create_some_Thing_or_return_null<span class="tok-op">();</span>
+
+        name<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">;</span>
+        <span class="tok-kw">if</span> thing <span class="tok-op">{</span>
+            name <span class="tok-op">=</span> thing<span class="tok-op">.</span>name<span class="tok-op">;</span>
+        <span class="tok-op">}</span> <span class="tok-kw">else</span> <span class="tok-op">{</span>
+            name <span class="tok-op">=</span> get_default_name<span class="tok-op">();</span>
+        <span class="tok-op">}</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"Thinking of %, you forget everything else.\n"</span><span class="tok-op">,</span> name<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-op">{</span>
+        <span class="tok-com">// (You could have written the above code more compactly, as:</span>
+
+        thing<span class="tok-op">:</span> <span class="tok-op">*</span>Thing <span class="tok-op">=</span> create_some_Thing_or_return_null<span class="tok-op">();</span>
+
+        name <span class="tok-op">:=</span> get_default_name<span class="tok-op">();</span>
+        <span class="tok-kw">if</span> thing  name <span class="tok-op">=</span> thing<span class="tok-op">.</span>name<span class="tok-op">;</span>
+
+        <span class="tok-com">// but if get_default_name() is expensive, you won't want to</span>
+        <span class="tok-com">// call it unless you have to; and if other statements need</span>
+        <span class="tok-com">// to happen inside the 'then' and 'else' blocks, we quickly</span>
+        <span class="tok-com">// end up back at the previously-stated case.)</span>
+    <span class="tok-op">}</span>        
+
+    <span class="tok-com">// One problem with initializing variables this way is that,</span>
+    <span class="tok-com">// structurally, there is nothing to ensure that the variable</span>
+    <span class="tok-com">// actually gets initialized. What if you forget, or one of the</span>
+    <span class="tok-com">// assignments to 'name' accidentally gets deleted later? In the</span>
+    <span class="tok-com">// trivial example above, this would be clear, but as you start</span>
+    <span class="tok-com">// putting more code into the 'then' and 'else' blocks, the</span>
+    <span class="tok-com">// situation can become obfuscated quickly.</span>
+
+    <span class="tok-com">// Apart from this question of correctness, there is also the expression</span>
+    <span class="tok-com">// of intent, which is important for code understandability. As the</span>
+    <span class="tok-com">// 'then' and 'else' blocks get longer, it becomes increasingly unclear</span>
+    <span class="tok-com">// that the whole point of these blocks is to initialize 'name'.</span>
+
+    <span class="tok-com">// We address this with a keyword called 'ifx', which is short for</span>
+    <span class="tok-com">// "expression 'if'". It looks like this:</span>
+
+    <span class="tok-op">{</span>
+        thing<span class="tok-op">:</span> <span class="tok-op">*</span>Thing <span class="tok-op">=</span> create_some_Thing_or_return_null<span class="tok-op">();</span>
+        name <span class="tok-op">:=</span> ifx thing <span class="tok-kw">then</span> thing<span class="tok-op">.</span>name <span class="tok-kw">else</span> get_default_name<span class="tok-op">();</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// This functionality is equivalent to the so-called "ternary operator"</span>
+    <span class="tok-com">// in the C language (in other words, x = a ? b : c) but written in the</span>
+    <span class="tok-com">// syntax of an 'if' statement, which you may agree is slightly more readable.</span>
+
+    
+    <span class="tok-com">// Why introduce this new keyword, instead of using 'if'?</span>
+    <span class="tok-com">// The reason is, because 'ifx' returns one expression, its type must</span>
+    <span class="tok-com">// be known at compile-time; that type is computed by doing a type-match</span>
+    <span class="tok-com">// between the values in the 'then' and 'else' clauses, implicitly casting</span>
+    <span class="tok-com">// as necessary. So 'ifx' introduces the constraint that the types must match!</span>
+    <span class="tok-com">// This is not true with 'if' and it would be annoying if you had to comply</span>
+    <span class="tok-com">// with that constraint when it was meaningless.</span>
+
+    <span class="tok-com">// To be more concrete about this, if 'if' and 'ifx' were the same keyword,</span>
+    <span class="tok-com">// then (at least in a naive implementation), the return values of 'a' and 'b'</span>
+    <span class="tok-com">// in this example would have to match:</span>
+
+    <span class="tok-com">//     if x then a(5) else b("Hello");      </span>
+
+    <span class="tok-com">// That said, the compiler could determine whether the value of 'if' gets used</span>
+    <span class="tok-com">// or not, and then impose this type matching constraint or not, as necessary.</span>
+    <span class="tok-com">// This seemed perhaps a bit too magical and prone to errors or confusion or</span>
+    <span class="tok-com">// bad error messages, so we did not do it that way, but at some point in the future</span>
+    <span class="tok-com">// we might perform that experiment. But for now, we just have the separate keyword</span>
+    <span class="tok-com">// 'ifx' for maximum clarity.</span>
+    
+
+    <span class="tok-com">// You can use ifx anonymously, without needing to assign a variable:</span>
+    thing<span class="tok-op">:</span> <span class="tok-op">*</span>Thing<span class="tok-op">;</span>    
+    print<span class="tok-op">(</span><span class="tok-str">"The result is: %\n"</span><span class="tok-op">,</span>
+          factorial<span class="tok-op">(</span>ifx thing <span class="tok-kw">then</span> thing<span class="tok-op">.</span>value <span class="tok-kw">else</span> <span class="tok-num">5</span><span class="tok-op">));</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">factorial</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">int</span> <span class="tok-op">{</span>
+    <span class="tok-kw">return</span> ifx x <span class="tok-op">&lt;=</span> <span class="tok-num">1</span> <span class="tok-kw">then</span> <span class="tok-num">1</span> <span class="tok-kw">else</span> x<span class="tok-op">*</span>factorial<span class="tok-op">(</span>x<span class="tok-op">-</span><span class="tok-num">1</span><span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">create_some_Thing_or_return_null</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">-&gt;</span> <span class="tok-op">*</span>Thing <span class="tok-op">{</span>
+    <span class="tok-kw">return</span> <span class="tok-kw">null</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">get_default_name</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>
+    <span class="tok-kw">return</span> <span class="tok-str">"Maud"</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-def">block_form</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// One reason we use an 'if'-like syntax is so that we can naturally extend the</span>
+    <span class="tok-com">// 'then' and 'else' blocks to multiple statements.</span>
+
+    <span class="tok-com">// To use multiple statements in one of these blocks, you use braces,</span>
+    <span class="tok-com">// just like with 'if'. When we do this, we take our cue from the 'functional'</span>
+    <span class="tok-com">// languages and have the last statement in the block implicitly provide the value</span>
+    <span class="tok-com">// for the block:</span>
+
+    thing<span class="tok-op">:</span> <span class="tok-op">*</span>Thing<span class="tok-op">;</span>    
+
+    name <span class="tok-op">:=</span> ifx thing <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"This is the true block.\n"</span><span class="tok-op">);</span>
+        factorial<span class="tok-op">(</span><span class="tok-num">5</span><span class="tok-op">);</span>
+        thing<span class="tok-op">.</span>name<span class="tok-op">;</span>
+    <span class="tok-op">}</span> <span class="tok-kw">else</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"We are about to get the default name.\n"</span><span class="tok-op">);</span>
+        x <span class="tok-op">:=</span> <span class="tok-num">3</span><span class="tok-op">;</span>
+        print<span class="tok-op">(</span><span class="tok-str">"Really, it is going to happen.\n"</span><span class="tok-op">);</span>
+        get_default_name<span class="tok-op">();</span>
+    <span class="tok-op">}</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"name is: %\n"</span><span class="tok-op">,</span> name<span class="tok-op">);</span>
+
+    <span class="tok-com">// When we do this, it becomes clear that the intent of each block is to provide</span>
+    <span class="tok-com">// a value for 'name', and it becomes very difficult to forget that value, because</span>
+    <span class="tok-com">// if we leave it out, the code probably will fail to typecheck.</span>
+
+    <span class="tok-com">// It might seem that some variant of the 'return' statement would be appropriate</span>
+    <span class="tok-com">// to indicate the value of each block, rather than sticking the expression alone</span>
+    <span class="tok-com">// on a line. But so far we haven't seen enough benefit to do that (but this may</span>
+    <span class="tok-com">// change in the future.)</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">without_else_block</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// It's a basic element of this language's style that we like default values</span>
+    <span class="tok-com">// for variables. Unlike C and C++, where things are uninitialized by default,</span>
+    <span class="tok-com">// here a declaration is initialized by default. 'ifx' extends this attitude</span>
+    <span class="tok-com">// a bit.</span>
+
+    <span class="tok-com">// One pattern you might find yourself doing a lot is the following:</span>
+
+    thing<span class="tok-op">:</span> <span class="tok-op">*</span>Thing<span class="tok-op">;</span>
+
+    <span class="tok-com">// ... Do some code that maybe sets 'thing' ...</span>
+
+    name <span class="tok-op">:=</span> ifx thing <span class="tok-kw">then</span> thing<span class="tok-op">.</span>name <span class="tok-kw">else</span> <span class="tok-str">""</span><span class="tok-op">;</span>
+
+    <span class="tok-com">// In other words, if a pointer exists, or some data structure is initialized,</span>
+    <span class="tok-com">// then compute some dependent value; otherwise, give us a known value that doesn't</span>
+    <span class="tok-com">// come from the conditional clause.</span>
+
+    <span class="tok-com">// In this case that other value is "", the default value</span>
+    <span class="tok-com">// for type_of(thing.name). When you find yourself writing this, you can just</span>
+    <span class="tok-com">// omit the 'else' block:</span>
+
+    mame <span class="tok-op">:=</span> ifx thing <span class="tok-kw">then</span> thing<span class="tok-op">.</span>name<span class="tok-op">;</span>
+
+    <span class="tok-com">// In the case where 'thing' is not true, we'll get the default value of the type</span>
+    <span class="tok-com">// of thing.name. This even works for types with nonzero default values, such as structs:</span>
+
+    <span class="tok-typedef">Car</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        color      <span class="tok-op">:=</span> <span class="tok-str">"Red"</span><span class="tok-op">;</span>
+        num_seats  <span class="tok-op">:=</span> <span class="tok-num">4</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-typedef">Factory</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        name <span class="tok-op">:=</span> <span class="tok-str">"YottaFactory"</span><span class="tok-op">;</span>
+        car<span class="tok-op">:</span> Car<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    factory<span class="tok-op">:</span> <span class="tok-op">*</span>Factory<span class="tok-op">;</span>
+    
+    <span class="tok-com">// Do some stuff...</span>
+
+    car <span class="tok-op">:=</span> ifx factory <span class="tok-kw">then</span> factory<span class="tok-op">.</span>car<span class="tok-op">;</span>      <span class="tok-com">// Factory is null, so we would invoke the 'else' clause here.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"car.color is '%'.\n"</span><span class="tok-op">,</span> car<span class="tok-op">.</span>color<span class="tok-op">);</span>  <span class="tok-com">// This will print 'Red'.</span>
+
+
+    <span class="tok-com">// As with 'if' statements generally, the 'then' and 'else' keywords are optional</span>
+    <span class="tok-com">// if the statement parses without them:</span>
+
+    car <span class="tok-op">=</span> ifx factory  factory<span class="tok-op">.</span>car<span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"car.color is '%'.\n"</span><span class="tok-op">,</span> car<span class="tok-op">.</span>color<span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">without_then_block</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// Sometimes we end up wanting to write things like this:</span>
+
+    x <span class="tok-op">:=</span> <span class="tok-num">7</span><span class="tok-op">;</span>
+    
+    y1 <span class="tok-op">:=</span> ifx x <span class="tok-kw">then</span> x <span class="tok-kw">else</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"y1 is %\n"</span><span class="tok-op">,</span> y1<span class="tok-op">);</span>
+    
+    <span class="tok-com">// In this case, where the 'then' value is the same as the condition,</span>
+    <span class="tok-com">// you can just omit the 'then' clause and get the same result:</span>
+
+    y2 <span class="tok-op">:=</span> ifx x <span class="tok-kw">else</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"y2 is %\n"</span><span class="tok-op">,</span> y2<span class="tok-op">);</span>
+
+    <span class="tok-com">// (Keep in mind that this is different from merely omitting the 'then' keyword,</span>
+    <span class="tok-com">// as we did at the end of the previous function! In that case we had a 'then' block</span>
+    <span class="tok-com">// that was implicitly introduced without the keyword; here, the presence of 'else'</span>
+    <span class="tok-com">// indicates that we are skipping 'then' entirely.)</span>
+
+
+    <span class="tok-com">// We let ourselves be a little bit creative when it comes to the implicit 'then'</span>
+    <span class="tok-com">// block; sometimes the condition itself is a form that is not particularly useful</span>
+    <span class="tok-com">// beyond its role as a condition, and there is some more-important value that is really</span>
+    <span class="tok-com">// the subject of what is happening in the condition. In these cases we go in and</span>
+    <span class="tok-com">// extract the important part.</span>
+
+    <span class="tok-com">// For example:</span>
+
+    y3 <span class="tok-op">:=</span> ifx x <span class="tok-op">&gt;</span> <span class="tok-num">5</span> <span class="tok-kw">else</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"y3 is %\n"</span><span class="tok-op">,</span> y3<span class="tok-op">);</span>
+    <span class="tok-kw">assert</span><span class="tok-op">(</span>y3 <span class="tok-op">==</span> x<span class="tok-op">);</span>
+
+
+    <span class="tok-com">// In this case, the boolean result of x &gt; 5 is probably not something we want to re-use,</span>
+    <span class="tok-com">// so we look at the left-hand side of the binary operator. The current conversions are:</span>
+
+    <span class="tok-com">/*</span>
+<span class="tok-com"></span>
+<span class="tok-com">       If the condition is...                      The implicit 'then' is...</span>
+<span class="tok-com">         </span>
+<span class="tok-com">       * A boolean unary operator, like !x         * The subexpression of the operator, x</span>
+<span class="tok-com">       * A boolean binary operator, like x &gt;= y    * The left subexpression of the operator, x</span>
+<span class="tok-com">       * A procedure call f(x, y, z)               * The first argument of the procedure call, x</span>
+<span class="tok-com"></span>
+<span class="tok-com">       We let these compound to a limited degree. For example, you can have a unary boolean</span>
+<span class="tok-com">       operator on a function call, nested function calls, etc. We don't go down more than one</span>
+<span class="tok-com">       level of boolean operators, though.</span>
+<span class="tok-com"></span>
+<span class="tok-com">       You only have to think about this if you are using implicit 'then' blocks, so if this is</span>
+<span class="tok-com">       unclear or introduces uncertainty, you can just ignore this feature.</span>
+<span class="tok-com"></span>
+<span class="tok-com">       This is experimental! If it seems weird, well, maybe it won't stay this way.</span>
+<span class="tok-com">       (But maybe it will).</span>
+<span class="tok-com"></span>
+<span class="tok-com">      */</span>    
+
+    <span class="tok-def">is_odd</span> <span class="tok-op">::</span> <span class="tok-op">(</span>value<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">bool</span> <span class="tok-op">{</span>
+        <span class="tok-kw">return</span> <span class="tok-kw">cast</span><span class="tok-op">(</span><span class="tok-kw">bool</span><span class="tok-op">)(</span>value <span class="tok-op">&amp;</span> <span class="tok-num">1</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-def">is_even</span> <span class="tok-op">::</span> <span class="tok-op">(</span>value<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">bool</span> <span class="tok-op">{</span>
+        <span class="tok-kw">return</span> <span class="tok-op">!</span><span class="tok-kw">cast</span><span class="tok-op">(</span><span class="tok-kw">bool</span><span class="tok-op">)(</span>value <span class="tok-op">&amp;</span> <span class="tok-num">1</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    y4 <span class="tok-op">:=</span> ifx is_odd<span class="tok-op">(</span>x<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"y4 is %\n"</span><span class="tok-op">,</span> y4<span class="tok-op">);</span>
+    <span class="tok-kw">assert</span><span class="tok-op">(</span>y4 <span class="tok-op">==</span> x<span class="tok-op">);</span>
+
+    y5 <span class="tok-op">:=</span> ifx <span class="tok-op">!</span>is_even<span class="tok-op">(</span>x<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"y5 is %\n"</span><span class="tok-op">,</span> y5<span class="tok-op">);</span>
+    <span class="tok-kw">assert</span><span class="tok-op">(</span>y5 <span class="tok-op">==</span> x<span class="tok-op">);</span>
+
+    y6 <span class="tok-op">:=</span> ifx is_even<span class="tok-op">(</span>x<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"y6 is %\n"</span><span class="tok-op">,</span> y6<span class="tok-op">);</span>
+    <span class="tok-kw">assert</span><span class="tok-op">(</span>y6 <span class="tok-op">==</span> <span class="tok-num">0</span><span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">main</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"--- Intro ---\n"</span><span class="tok-op">);</span>
+    intro<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"--- Block Form ---\n"</span><span class="tok-op">);</span>
+    block_form<span class="tok-op">();</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"--- Without Else Block ---\n"</span><span class="tok-op">);</span>
+    without_else_block<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"--- Without Then Block ---\n"</span><span class="tok-op">);</span>
+    without_then_block<span class="tok-op">();</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">make_new_node</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">-&gt;</span> <span class="tok-op">*</span>Thing <span class="tok-op">{</span>
+    <span class="tok-kw">return</span> New<span class="tok-op">(</span>Thing<span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span></code></pre></div></div>
+</div>
+<div class="callout">This chapter is primarily source code. Use the full-source link above to read it with line numbers.</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/025_ifx/025_ifx.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/022_if.html"><span class="pn-label">Previous</span>← If</a></div><div><a class="next" href="../how-to/027_if_case.html"><span class="pn-label">Next</span>If Case →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

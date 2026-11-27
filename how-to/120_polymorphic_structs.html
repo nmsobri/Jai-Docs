@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Polymorphic Structs · Jai</title>
+<meta name="description" content="Procedures are not the only things that can be polymorphic. We can also make data structures polymorphic, and in fact this is common.">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a class="active" href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>Polymorphic Structs</span></nav>
+<p class="kicker">Chapter 120</p>
+<h1 class="page-title">Polymorphic Structs</h1>
+<p class="page-intro">Procedures are not the only things that can be polymorphic. We can also make data structures polymorphic, and in fact this is common.</p>
+<div class="chips"><span class="chip">120_polymorphic_structs.jai</span><span class="chip">451 lines</span><a class="chip cat" href="../how-to/120_polymorphic_structs/120_polymorphic_structs.jai.html">Full source</a></div>
+<div class="literate">
+<div class="lit-code"><div class="lit-lines">lines 4–414</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">polymorphic_structs</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-op">{</span>
+        <span class="tok-com">//</span>
+        <span class="tok-com">// Just like procedures, struct declarations can have argument lists.</span>
+        <span class="tok-com">// These arguments can be used inside the body of the struct to determine</span>
+        <span class="tok-com">// types and values of the struct's members.</span>
+        <span class="tok-com">//</span>
+        <span class="tok-com">// But, since this is a statically-typed, fully-compiled programming language,</span>
+        <span class="tok-com">// all these decisions about the struct's members are made at compile-time,</span>
+        <span class="tok-com">// because that is what allows programs to run efficiently. At compile-time,</span>
+        <span class="tok-com">// the compiler bakes these struct declarations down into structs that have</span>
+        <span class="tok-com">// no more parameters.</span>
+
+        <span class="tok-com">// Let's look at a simple example:</span>
+        
+        <span class="tok-typedef">Holder</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">(</span><span class="tok-typevar">$T</span><span class="tok-op">:</span> <span class="tok-kw">Type</span><span class="tok-op">,</span> <span class="tok-typevar">$N</span><span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+            array<span class="tok-op">:</span> <span class="tok-op">[</span>N<span class="tok-op">]</span> T<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+
+        <span class="tok-com">// We can instantiate Holder with parameters, the same way we would call a procedure:</span>
+
+        floats<span class="tok-op">:</span>  Holder<span class="tok-op">(</span><span class="tok-kw">float</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">);</span>
+        vectors<span class="tok-op">:</span> Holder<span class="tok-op">(</span>Vector3<span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">);</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"floats:  %\n"</span><span class="tok-op">,</span> floats<span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"vectors: %\n"</span><span class="tok-op">,</span> vectors<span class="tok-op">);</span>
+
+        <span class="tok-com">// Holder(a, b) looks like a procedure call, syntactically. But it's a bit different</span>
+        <span class="tok-com">// because the process of supplying the arguments and creating a baked-down version</span>
+        <span class="tok-com">// of Holder happens completely at compile-time. Thus the arguments to Holder</span>
+        <span class="tok-com">// must all be constant.</span>
+
+        <span class="tok-com">// So, Holder(float, 5) is converted into a struct that would be exactly the same</span>
+        <span class="tok-com">// as the following:</span>
+
+        <span class="tok-typedef">Other_Holder</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+            array<span class="tok-op">:</span> <span class="tok-op">[</span><span class="tok-num">5</span><span class="tok-op">]</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+
+        others<span class="tok-op">:</span> Other_Holder<span class="tok-op">;</span>
+        
+        print<span class="tok-op">(</span><span class="tok-str">"type_of(floats) is %; size is %.\n"</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>floats<span class="tok-op">),</span> <span class="tok-kw">size_of</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>floats<span class="tok-op">)));</span>
+        print<span class="tok-op">(</span><span class="tok-str">"type_of(others) is %; size is %.\n"</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>others<span class="tok-op">),</span> <span class="tok-kw">size_of</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>others<span class="tok-op">)));</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"type_of(floats.array) is %.\n"</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>floats<span class="tok-op">.</span>array<span class="tok-op">));</span>
+        print<span class="tok-op">(</span><span class="tok-str">"type_of(others.array) is %.\n"</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>others<span class="tok-op">.</span>array<span class="tok-op">));</span>
+
+        <span class="tok-com">// type_of(floats) and type_of(others) are not the same, because all structs represent</span>
+        <span class="tok-com">// types distinct from each other. But they are the same size and have members laid out</span>
+        <span class="tok-com">// the same way.</span>
+
+        <span class="tok-com">// type_of(floats.array) is the same as type_of(others.array), because these are just normal array types:</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"type_of(floats.array) == type_of(others.array): %\n"</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>floats<span class="tok-op">.</span>array<span class="tok-op">)</span> <span class="tok-op">==</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>others<span class="tok-op">.</span>array<span class="tok-op">));</span>
+        <span class="tok-kw">assert</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>floats<span class="tok-op">.</span>array<span class="tok-op">)</span> <span class="tok-op">==</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>others<span class="tok-op">.</span>array<span class="tok-op">));</span>
+
+
+        <span class="tok-com">// But different polymorphs of the *same* parameter-taking struct will map to the same result type</span>
+        <span class="tok-com">// if the parameters match:</span>
+
+        <span class="tok-com">// Let's make another instantiation of Holder, but let's make it look different from the declaration</span>
+        <span class="tok-com">// of 'floats' above. We can do this by supplying the parameters in a different order.</span>
+        <span class="tok-com">// Struct parameters can be provided using names, in any order, just like procedure parameters:</span>
+
+        named_floats<span class="tok-op">:</span> Holder<span class="tok-op">(</span>N <span class="tok-op">=</span> <span class="tok-num">5</span><span class="tok-op">,</span> T <span class="tok-op">=</span> <span class="tok-kw">float</span><span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"named_floats: %\n"</span><span class="tok-op">,</span> named_floats<span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"type_of(named_floats) is %\n"</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>named_floats<span class="tok-op">));</span>
+
+        <span class="tok-com">// And, just like with procedures, there's a guarantee that, if you</span>
+        <span class="tok-com">// polymorph two versions of the same struct, with the same arguments,</span>
+        <span class="tok-com">// those will map to exactly the same type.</span>
+
+        <span class="tok-kw">assert</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>floats<span class="tok-op">)</span> <span class="tok-op">==</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>named_floats<span class="tok-op">));</span>  <span class="tok-com">// Even though we polymorphed them two different times!</span>
+
+        <span class="tok-com">// Because the types are the same, we can assign one to the other:</span>
+
+        named_floats<span class="tok-op">.</span>array<span class="tok-op">[</span><span class="tok-num">1</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-num">42</span><span class="tok-op">;</span>
+
+        floats <span class="tok-op">=</span> named_floats<span class="tok-op">;</span>  <span class="tok-com">// This is legal!</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"floats: %\n"</span><span class="tok-op">,</span> floats<span class="tok-op">);</span>
+
+        <span class="tok-kw">assert</span><span class="tok-op">(</span>floats<span class="tok-op">.</span>array<span class="tok-op">[</span><span class="tok-num">1</span><span class="tok-op">]</span> <span class="tok-op">==</span> <span class="tok-num">42</span><span class="tok-op">);</span>
+        
+    <span class="tok-op">}</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+    <span class="tok-com">// In the above declaration of Holder, we put $ markers on our types, as would</span>
+    <span class="tok-com">// be consistent with the procedures we saw in 115_auto_bakes.</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// However, because struct parameters are all supplied at compile-time, there</span>
+    <span class="tok-com">// is no possibility that they are non-constant. So the $ is superflous</span>
+    <span class="tok-com">// and we can simply choose not to write it:</span>
+
+    <span class="tok-op">{</span>
+        <span class="tok-typedef">Holder</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">(</span>T<span class="tok-op">:</span> <span class="tok-kw">Type</span><span class="tok-op">,</span> N<span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">)</span> <span class="tok-op">{</span>  <span class="tok-com">// This does exactly the same thing as our prior 'Holder' example, with no $!</span>
+            array<span class="tok-op">:</span> <span class="tok-op">[</span>N<span class="tok-op">]</span> T<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+
+        floats<span class="tok-op">:</span>  Holder<span class="tok-op">(</span><span class="tok-kw">float</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">);</span>
+        vectors<span class="tok-op">:</span> Holder<span class="tok-op">(</span>Vector3<span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">);</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"floats:  %\n"</span><span class="tok-op">,</span> floats<span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"vectors: %\n"</span><span class="tok-op">,</span> vectors<span class="tok-op">);</span>
+
+
+        print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+        <span class="tok-com">// As we saw before, </span>
+        <span class="tok-com">// a fully-specified struct type -- one that has all its parameters filled --</span>
+        <span class="tok-com">// is just a normal type like any other struct type.</span>
+        <span class="tok-com">// Let's do some more things with a polymorphed Holder:</span>
+        
+        <span class="tok-def">Some_Type</span> <span class="tok-op">::</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>vectors<span class="tok-op">);</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"Some_Type is %\n"</span><span class="tok-op">,</span> Some_Type<span class="tok-op">);</span>
+
+        <span class="tok-com">// We can instantiate it at will, without writing out the type parameters and</span>
+        <span class="tok-com">// performing a polymorph process -- that process is already done!</span>
+
+        some<span class="tok-op">:</span> Some_Type<span class="tok-op">;</span>
+        print<span class="tok-op">(</span><span class="tok-str">"type_of(some) is %\n"</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>some<span class="tok-op">));</span>
+        print<span class="tok-op">(</span><span class="tok-str">"some = %\n"</span><span class="tok-op">,</span> some<span class="tok-op">);</span>
+
+
+        <span class="tok-com">// If a struct has *not* had its parameters filled, you can't use it</span>
+        <span class="tok-com">// to instantiate variables or do anything involving runtime code,</span>
+        <span class="tok-com">// for exactly the same reason that a polymorphic procedure is not</span>
+        <span class="tok-com">// a runtime value: because this is a compile-time statically-typed language,</span>
+        <span class="tok-com">// the type of the entire thing must be known before any code is ever run.</span>
+        <span class="tok-com">// So attempting to use a struct that hasn't had all its parameters supplied,</span>
+        <span class="tok-com">// or a polymorphic procedure that hasn't had all its polymorphic parameters supplied,</span>
+        <span class="tok-com">// is an error.</span>
+
+        <span class="tok-com">// Here's an example of what it looks like if you forgot the struct takes parameters:</span>
+        
+        <span class="tok-com">// mistake: Holder;  // Uncomment this to see Error: Attempt to use polymorphic struct 'Holder' ...</span>
+
+        <span class="tok-com">// Not supplying all the parameters is also an error:</span>
+
+        <span class="tok-com">// mistake2: Holder(float);     // Uncomment this to see Error: Not enough struct arguments: Wanted 2, got 1.</span>
+        <span class="tok-com">// mistake3: Holder(N = 111);   // Uncomment this to see Error: Struct instantiation is missing argument 'T'.</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-op">{</span>
+        <span class="tok-com">// Structs can provide default values for any of their arguments.</span>
+        
+        <span class="tok-typedef">Holder</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">(</span>T<span class="tok-op">:</span> <span class="tok-kw">Type</span> <span class="tok-op">=</span> <span class="tok-kw">string</span><span class="tok-op">,</span> N<span class="tok-op">:</span> <span class="tok-kw">s64</span> <span class="tok-op">=</span> <span class="tok-num">3</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+            array<span class="tok-op">:</span> <span class="tok-op">[</span>N<span class="tok-op">]</span> T<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+
+        <span class="tok-com">// Now that defaults are supplied, the previous instantiations, with fewer than two parameters, are no longer mistakes:</span>
+        
+        non_mistake<span class="tok-op">:</span> Holder<span class="tok-op">;</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"type_of(non_mistake) is %\n"</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>non_mistake<span class="tok-op">));</span>
+
+        <span class="tok-com">// Not supplying all the parameters is also no longer an error:</span>
+
+        non_mistake2<span class="tok-op">:</span> Holder<span class="tok-op">(</span><span class="tok-kw">float</span><span class="tok-op">);</span>
+        non_mistake3<span class="tok-op">:</span> Holder<span class="tok-op">(</span>N <span class="tok-op">=</span> <span class="tok-num">111</span><span class="tok-op">);</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"type_of(non_mistake2) is %\n"</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>non_mistake2<span class="tok-op">));</span>
+        print<span class="tok-op">(</span><span class="tok-str">"type_of(non_mistake3) is %\n"</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>non_mistake3<span class="tok-op">));</span>
+
+
+        <span class="tok-com">//</span>
+        <span class="tok-com">// This provides an interesting kind of forward-compatibility: You can start writing your code</span>
+        <span class="tok-com">// using a struct that is non-polymorphic, and instantiates it that way, as 'non_mistake' above.</span>
+        <span class="tok-com">// Then one day, if you decide it needs a parameter, then as long as you provide a default value,</span>
+        <span class="tok-com">// you don't have to change the old code: it doesn't need to know it is handling a polymorphic struct.</span>
+        <span class="tok-com">// This is strictly better than the template syntax of languages like C++, which doesn't let you</span>
+        <span class="tok-com">// do this.</span>
+        <span class="tok-com">//</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">structs_as_procedure_parameters</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-op">{</span>
+        <span class="tok-com">// It's very common to write procedures that take any polymorph of a struct,</span>
+        <span class="tok-com">// and operate on those generally. For example:</span>
+        
+        <span class="tok-typedef">Holder</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">(</span><span class="tok-typevar">$T</span><span class="tok-op">:</span> <span class="tok-kw">Type</span><span class="tok-op">,</span> <span class="tok-typevar">$N</span><span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+            array<span class="tok-op">:</span> <span class="tok-op">[</span>N<span class="tok-op">]</span> T<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+
+        <span class="tok-def">do_indices_match</span> <span class="tok-op">::</span> <span class="tok-op">(</span>holder<span class="tok-op">:</span> Holder<span class="tok-op">(</span><span class="tok-typevar">$T</span><span class="tok-op">,</span> <span class="tok-typevar">$N</span><span class="tok-op">),</span> i0<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">,</span> i1<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">bool</span> <span class="tok-op">{</span>
+            <span class="tok-kw">return</span> holder<span class="tok-op">.</span>array<span class="tok-op">[</span>i0<span class="tok-op">]</span> <span class="tok-op">==</span> holder<span class="tok-op">.</span>array<span class="tok-op">[</span>i1<span class="tok-op">];</span>
+        <span class="tok-op">}</span>
+
+        <span class="tok-com">// This declaration of do_indices_match will work for any Holder whose array</span>
+        <span class="tok-com">// elements can be compared via ==.</span>
+
+        floats<span class="tok-op">:</span>  Holder<span class="tok-op">(</span><span class="tok-kw">float</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">);</span>
+
+        <span class="tok-kw">for</span> <span class="tok-num">0</span><span class="tok-op">..</span>floats<span class="tok-op">.</span>N<span class="tok-op">-</span><span class="tok-num">1</span> <span class="tok-op">{</span>  <span class="tok-com">// Note that we can use floats.N, because N is in the constants block of 'floats':</span>
+            floats<span class="tok-op">.</span>array<span class="tok-op">[</span><span class="tok-kw">it</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-kw">cast</span><span class="tok-op">(</span><span class="tok-kw">float</span><span class="tok-op">)(</span><span class="tok-kw">it</span> <span class="tok-op">+</span> <span class="tok-num">1</span><span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"floats.array is %\n"</span><span class="tok-op">,</span> floats<span class="tok-op">.</span>array<span class="tok-op">);</span>
+
+        matching <span class="tok-op">:=</span> do_indices_match<span class="tok-op">(</span>floats<span class="tok-op">,</span> <span class="tok-num">0</span><span class="tok-op">,</span> <span class="tok-num">4</span><span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"matching: %\n"</span><span class="tok-op">,</span> matching<span class="tok-op">);</span>
+        <span class="tok-kw">assert</span><span class="tok-op">(</span>matching <span class="tok-op">==</span> <span class="tok-kw">false</span><span class="tok-op">);</span>
+
+        <span class="tok-com">// Let's change index 4 to get a matching == true:</span>
+
+        floats<span class="tok-op">.</span>array<span class="tok-op">[</span><span class="tok-num">4</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-num">1.0</span><span class="tok-op">;</span>
+        
+        matching  <span class="tok-op">=</span> do_indices_match<span class="tok-op">(</span>floats<span class="tok-op">,</span> <span class="tok-num">0</span><span class="tok-op">,</span> <span class="tok-num">4</span><span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"matching: %\n"</span><span class="tok-op">,</span> matching<span class="tok-op">);</span>
+        <span class="tok-kw">assert</span><span class="tok-op">(</span>matching <span class="tok-op">==</span> <span class="tok-kw">true</span><span class="tok-op">);</span>
+
+        <span class="tok-com">// The way we wrote Holder($T, $N) in do_indices_match is optional. If we want, we can just say Holder,</span>
+        <span class="tok-com">// without parameters; whereas in a declaration on the stack, that means "give me the default values of the parameters",</span>
+        <span class="tok-com">// in a procedure header like this, it means "any values of the parameters match this type". This means you can</span>
+        <span class="tok-com">// write procedures that look like their arguments are not polymorphic, which is convenient because you can</span>
+        <span class="tok-com">// add or remove parameters over time without having to modify these procedures:</span>
+
+        <span class="tok-def">do_indices_match2</span> <span class="tok-op">::</span> <span class="tok-op">(</span>holder<span class="tok-op">:</span> Holder<span class="tok-op">,</span> i0<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">,</span> i1<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">bool</span> <span class="tok-op">{</span>
+            <span class="tok-com">// When the user calls this routine, the type of whatever Holder they pass in</span>
+            <span class="tok-com">// determines the type of 'holder'. In the previous version, where we wrote Holder($T, $N),</span>
+            <span class="tok-com">// you have an easy way to refer to T and N. But it's tedious to maintain that over time,</span>
+            <span class="tok-com">// so, instead you could dereference the struct to see the parameters:</span>
+
+            print<span class="tok-op">(</span><span class="tok-str">"In do_indices_match2, T is % and N is %.\n"</span><span class="tok-op">,</span> holder<span class="tok-op">.</span>T<span class="tok-op">,</span> holder<span class="tok-op">.</span>N<span class="tok-op">);</span>
+            
+            <span class="tok-kw">return</span> holder<span class="tok-op">.</span>array<span class="tok-op">[</span>i0<span class="tok-op">]</span> <span class="tok-op">==</span> holder<span class="tok-op">.</span>array<span class="tok-op">[</span>i1<span class="tok-op">];</span>
+        <span class="tok-op">}</span>
+
+        matching  <span class="tok-op">=</span> do_indices_match2<span class="tok-op">(</span>floats<span class="tok-op">,</span> <span class="tok-num">0</span><span class="tok-op">,</span> <span class="tok-num">4</span><span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"matching: %\n"</span><span class="tok-op">,</span> matching<span class="tok-op">);</span>
+        <span class="tok-kw">assert</span><span class="tok-op">(</span>matching <span class="tok-op">==</span> <span class="tok-kw">true</span><span class="tok-op">);</span>
+
+        <span class="tok-com">// This ability to write polymorphic structs without parameters, and have the type match,</span>
+        <span class="tok-com">// works even if the struct is not the toplevel type:</span>
+
+        <span class="tok-def">hello</span> <span class="tok-op">::</span> <span class="tok-op">(</span>p<span class="tok-op">:</span> <span class="tok-op">*</span>Holder<span class="tok-op">)</span> <span class="tok-op">{</span>
+            print<span class="tok-op">(</span><span class="tok-str">"&lt;&lt;p is %\n"</span><span class="tok-op">,</span> <span class="tok-op">&lt;&lt;</span> p<span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+
+        hello<span class="tok-op">(*</span>floats<span class="tok-op">);</span>
+
+        <span class="tok-def">hello2</span> <span class="tok-op">::</span> <span class="tok-op">(</span>p<span class="tok-op">:</span> <span class="tok-op">*[..]</span> <span class="tok-op">*</span>Holder<span class="tok-op">)</span> <span class="tok-op">{</span>
+            print<span class="tok-op">(</span><span class="tok-str">"&lt;&lt;p is %\n"</span><span class="tok-op">,</span> <span class="tok-op">&lt;&lt;</span> p<span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+
+        array<span class="tok-op">:</span> <span class="tok-op">[..]</span> <span class="tok-op">*</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>floats<span class="tok-op">);</span>
+        array_add<span class="tok-op">(*</span>array<span class="tok-op">,</span> <span class="tok-op">*</span>floats<span class="tok-op">);</span>
+        hello2<span class="tok-op">(*</span>array<span class="tok-op">);</span>
+
+        <span class="tok-com">// Is it bad that, when reading program text, you don't necessarily know whether an argument</span>
+        <span class="tok-com">// is a polymorphic type? Maybe. But this is a place where your editor or other kind of IDE</span>
+        <span class="tok-com">// can highlight it to help you. In general, please don't get carried away making things polymorphic</span>
+        <span class="tok-com">// if they do not need to be, and this hopefully won't be a huge problem.</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">variables_in_the_type_slot</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">/*</span>
+<span class="tok-com">       We started this file with a declaration of Holder that put the $ in front of the variable name:</span>
+<span class="tok-com"></span>
+<span class="tok-com">           Holder :: struct ($T: Type, $N: s64) { }</span>
+<span class="tok-com">   </span>
+<span class="tok-com">       then showed how to elide that $: </span>
+<span class="tok-com"></span>
+<span class="tok-com">           Holder :: struct (T: Type, N: s64)   { }</span>
+<span class="tok-com">   </span>
+<span class="tok-com">       but so far, these have all been auto-bake-style $ on the variable name (which is natural for structs,</span>
+<span class="tok-com">       because, as we mentioned, all struct parameters are constant at compile-time, and compile-time-constant parameters</span>
+<span class="tok-com">       are signalled by $ in procedures). But, just as with procedures, we can also put variables in the type slot</span>
+<span class="tok-com">       of the parameter declarations:</span>
+<span class="tok-com"></span>
+<span class="tok-com">     */</span>
+
+    <span class="tok-typedef">Thing</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-typevar">$T</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        y <span class="tok-op">:=</span> x<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    thing1<span class="tok-op">:</span> Thing<span class="tok-op">(</span><span class="tok-str">"Hello, Sailor"</span><span class="tok-op">);</span>
+    thing2<span class="tok-op">:</span> Thing<span class="tok-op">(</span>main<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"thing1 = %\n"</span><span class="tok-op">,</span> thing1<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"thing2 = %\n"</span><span class="tok-op">,</span> thing2<span class="tok-op">);</span>
+    
+    <span class="tok-com">// In 'thing' above, both 'x' and 'T' get baked at compile-time when you instantiate the struct type.</span>
+
+    <span class="tok-com">// This works, just like procedures, if the type slot is more complex:</span>
+
+    <span class="tok-typedef">Bling</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-op">[</span><span class="tok-typevar">$N</span><span class="tok-op">]</span> <span class="tok-typevar">$T</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        y <span class="tok-op">:=</span> x<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-def">SimpleProcedure</span> <span class="tok-op">::</span> <span class="tok-dir">#type</span> <span class="tok-op">()</span> <span class="tok-op">-&gt;</span> <span class="tok-op">();</span>  <span class="tok-com">// This declaration of SimpleProcedure helps make the following declaration more readable:</span>
+    
+    bling1<span class="tok-op">:</span> Bling<span class="tok-op">(</span>SimpleProcedure<span class="tok-op">.[</span>polymorphic_structs<span class="tok-op">,</span> structs_as_procedure_parameters<span class="tok-op">,</span> limitation<span class="tok-op">,</span> main<span class="tok-op">]);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"bling1 = %\n"</span><span class="tok-op">,</span> bling1<span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">limitation</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// There's a limitation right now, with the interaction of polymorph variables</span>
+    <span class="tok-com">// in the type slot, and parameter auto-bakes, which is that they need to all</span>
+    <span class="tok-com">// be solved in one step, thus they can't depend on each other in the same</span>
+    <span class="tok-com">// procedure declaration. So there are some procedure signatures you can't write.</span>
+    <span class="tok-com">// We will probably fix this in the longer term. For now, here's an example:</span>
+
+    <span class="tok-typedef">Thing</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">(</span>T<span class="tok-op">:</span> <span class="tok-kw">Type</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-op">}</span>
+    
+    <span class="tok-def">foo</span> <span class="tok-op">::</span> <span class="tok-op">(</span><span class="tok-typevar">$T</span><span class="tok-op">:</span> <span class="tok-kw">Type</span><span class="tok-op">,</span> <span class="tok-typevar">$ReturnType</span><span class="tok-op">:</span> <span class="tok-kw">Type</span> <span class="tok-op">=</span> Thing<span class="tok-op">(</span>T<span class="tok-op">))</span> <span class="tok-op">-&gt;</span> ReturnType <span class="tok-op">{</span>
+        a<span class="tok-op">:</span> ReturnType<span class="tok-op">;</span> <span class="tok-kw">return</span> a<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// Uncomment this call to 'foo' to see the error.</span>
+    <span class="tok-com">// foo(float);</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-def">reducing_polymorphism</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// If lots of procedures in your program are polymorphic, you pay for this in compile time, and</span>
+    <span class="tok-com">// possibly also in understandability of the program. Polymorphism is powerful, but historically,</span>
+    <span class="tok-com">// when people start writing code that is over-generic, it becomes hard to understand and modify.</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// Sometimes you can break a struct into polymorphic and non-polymorphic parts, and have a core</span>
+    <span class="tok-com">// set of procedures that operate on the non-polymorphic parts, which reduces the volume of code</span>
+    <span class="tok-com">// that is polymorphic.</span>
+    <span class="tok-com">//</span>
+
+    <span class="tok-com">// Here's an example.</span>
+
+    <span class="tok-com">// We're making a struct Holder, that takes a parameter X. But we'll also have HolderBase,</span>
+    <span class="tok-com">// which stores some information common to any instantiation of Holder:</span>
+    
+    <span class="tok-typedef">Holder_Base</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>  <span class="tok-com">// Not polymorphic!</span>
+        type<span class="tok-op">:</span> <span class="tok-kw">Type</span><span class="tok-op">;</span>
+        size<span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+        
+    <span class="tok-typedef">Holder</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">(</span><span class="tok-typevar">$X</span><span class="tok-op">:</span> <span class="tok-kw">Type</span><span class="tok-op">)</span> <span class="tok-op">{</span>  <span class="tok-com">// Polymorphic!</span>
+        <span class="tok-dir">#as</span> <span class="tok-kw">using</span> base<span class="tok-op">:</span> Holder_Base<span class="tok-op">;</span>
+
+        <span class="tok-com">// When initialized at runtime, assign these values to our member variables.</span>
+        <span class="tok-com">// We store X as a runtime value so that it can be queried by someone who doesn't</span>
+        <span class="tok-com">// know the polymorphic type. This takes memory, but lets us do runtime-dynamic things.</span>
+        base<span class="tok-op">.</span>type <span class="tok-op">=</span> X<span class="tok-op">;</span>         
+        base<span class="tok-op">.</span>size <span class="tok-op">=</span> <span class="tok-kw">size_of</span><span class="tok-op">(</span>X<span class="tok-op">);</span>
+        
+        instance<span class="tok-op">:</span> X<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+
+    holder1<span class="tok-op">:</span> Holder<span class="tok-op">(</span><span class="tok-kw">string</span><span class="tok-op">);</span>
+    holder2<span class="tok-op">:</span> Holder<span class="tok-op">(</span><span class="tok-kw">u8</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// The following 'set' is polymorphic in the type of 'holder'; because we want to make that obvious, for this example,</span>
+    <span class="tok-com">// we'll write the argument $X, though we don't have to:</span>
+    <span class="tok-def">set</span> <span class="tok-op">::</span> <span class="tok-op">(</span>holder<span class="tok-op">:</span> <span class="tok-op">*</span>Holder<span class="tok-op">(</span><span class="tok-typevar">$X</span><span class="tok-op">),</span> value<span class="tok-op">:</span> X<span class="tok-op">)</span> <span class="tok-op">{</span>
+        holder<span class="tok-op">.</span>instance <span class="tok-op">=</span> value<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    set<span class="tok-op">(*</span>holder1<span class="tok-op">,</span> <span class="tok-str">"Hello, Sailor"</span><span class="tok-op">);</span>
+    set<span class="tok-op">(*</span>holder2<span class="tok-op">,</span> <span class="tok-num">42</span><span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"holder1: %\n"</span><span class="tok-op">,</span> holder1<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"holder2: %\n"</span><span class="tok-op">,</span> holder2<span class="tok-op">);</span>
+
+    <span class="tok-com">// We can also call routines on these that require only Holder_Base:</span>
+
+    <span class="tok-def">print_type_and_size</span> <span class="tok-op">::</span> <span class="tok-op">(</span>base<span class="tok-op">:</span> Holder_Base<span class="tok-op">)</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"type %, size %.\n"</span><span class="tok-op">,</span> base<span class="tok-op">.</span>type<span class="tok-op">,</span> base<span class="tok-op">.</span>size<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    print_type_and_size<span class="tok-op">(</span>holder1<span class="tok-op">);</span>
+    print_type_and_size<span class="tok-op">(</span>holder2<span class="tok-op">);</span>
+
+    <span class="tok-com">// Since we are storing the type in a runtime-readable way on Holder_Base, we can even do</span>
+    <span class="tok-com">// dynamic-dispatch kinds of stuff:</span>
+
+    <span class="tok-def">inspect</span> <span class="tok-op">::</span> <span class="tok-op">(</span>base<span class="tok-op">:</span> <span class="tok-op">*</span>Holder_Base<span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-kw">if</span> base<span class="tok-op">.</span>type <span class="tok-op">==</span> <span class="tok-op">{</span>
+          case <span class="tok-kw">u8</span><span class="tok-op">;</span>
+            casted <span class="tok-op">:=</span> <span class="tok-kw">cast</span><span class="tok-op">(*</span>Holder<span class="tok-op">(</span><span class="tok-kw">u8</span><span class="tok-op">))</span> base<span class="tok-op">;</span>
+            print<span class="tok-op">(</span><span class="tok-str">"This Holder is storing a u8. Its u8 value is: %\n"</span><span class="tok-op">,</span> casted<span class="tok-op">.</span>instance<span class="tok-op">);</span>
+          case <span class="tok-kw">string</span><span class="tok-op">;</span>
+            casted <span class="tok-op">:=</span> <span class="tok-kw">cast</span><span class="tok-op">(*</span>Holder<span class="tok-op">(</span><span class="tok-kw">string</span><span class="tok-op">))</span> base<span class="tok-op">;</span>
+            print<span class="tok-op">(</span><span class="tok-str">"This Holder is storing a string. Its string value is: %\n"</span><span class="tok-op">,</span> casted<span class="tok-op">.</span>instance<span class="tok-op">);</span>
+          case<span class="tok-op">;</span>
+            print<span class="tok-op">(</span><span class="tok-str">"Error: Unknown type in Holder_Base!\n"</span><span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+
+    inspect<span class="tok-op">(*</span>holder1<span class="tok-op">);</span>
+    inspect<span class="tok-op">(*</span>holder2<span class="tok-op">);</span>
+
+    <span class="tok-com">// You can tell that print_type_and_size and inspect are not polymorphic, because</span>
+    <span class="tok-com">// you can assign them to runtime variables:</span>
+
+    a1 <span class="tok-op">:=</span> print_type_and_size<span class="tok-op">;</span>
+    a2 <span class="tok-op">:=</span> inspect<span class="tok-op">;</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"a1 %, a2 %\n"</span><span class="tok-op">,</span> a1<span class="tok-op">,</span> a2<span class="tok-op">);</span>
+
+    <span class="tok-com">// But you can't do this with 'set', for reasons discussed in 100_polymorphic_procedures.</span>
+
+    <span class="tok-com">// a3 := set; // Uncomment to see Error: This declaration has a polymorphic type...</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>That's all for now!</p></div>
+<div class="lit-code"><div class="lit-lines">lines 418–452</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">main</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Polymorphic structs:\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    polymorphic_structs<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Structs as Procedure Parameters:\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    structs_as_procedure_parameters<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Variables in the Type Slot:\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    variables_in_the_type_slot<span class="tok-op">();</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Limitation:\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    limitation<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Reducing Polymorphism:\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    reducing_polymorphism<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span>
+<span class="tok-dir">#import</span> <span class="tok-str">"Math"</span><span class="tok-op">;</span></code></pre></div></div>
+</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/120_polymorphic_structs/120_polymorphic_structs.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/115_auto_bakes.html"><span class="pn-label">Previous</span>← Auto Bakes</a></div><div><a class="next" href="../how-to/151_file_and_global_scopes.html"><span class="pn-label">Next</span>File and Global Scopes →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

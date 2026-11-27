@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Calling Procedures · Jai</title>
+<meta name="description" content="This will be developed into more of a fluid explanation about the various procedure-calling features...!">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a class="active" href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>Calling Procedures</span></nav>
+<p class="kicker">Chapter 010</p>
+<h1 class="page-title">Calling Procedures</h1>
+<p class="page-intro">This will be developed into more of a fluid explanation about the various procedure-calling features...!</p>
+<div class="chips"><span class="chip">010_calling_procedures.jai</span><span class="chip">548 lines</span><a class="chip cat" href="../how-to/010_calling_procedures/010_calling_procedures.jai.html">Full source</a></div>
+<div class="literate">
+<div class="lit-code"><div class="lit-lines">lines 6–549</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span>
+
+<span class="tok-def">default_arguments</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-def">hello</span> <span class="tok-op">::</span> <span class="tok-op">(</span>a<span class="tok-op">:</span> <span class="tok-kw">int</span> <span class="tok-op">=</span> <span class="tok-num">9</span><span class="tok-op">,</span> b<span class="tok-op">:</span> <span class="tok-kw">int</span> <span class="tok-op">=</span> <span class="tok-num">9</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">int</span><span class="tok-op">,</span> <span class="tok-kw">int</span> <span class="tok-op">{</span>
+        <span class="tok-kw">return</span> a<span class="tok-op">,</span> b<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    out1<span class="tok-op">,</span> out2 <span class="tok-op">:=</span> hello<span class="tok-op">(</span><span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">2</span><span class="tok-op">);</span>
+
+    out1<span class="tok-op">,</span> out2 <span class="tok-op">=</span> hello<span class="tok-op">(</span><span class="tok-num">1</span><span class="tok-op">);</span>
+
+    out1<span class="tok-op">,</span> out2 <span class="tok-op">=</span> hello<span class="tok-op">();</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">named_arguments</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-typedef">Colors</span> <span class="tok-op">::</span> <span class="tok-kw">enum</span> <span class="tok-op">{</span>
+        BLUE<span class="tok-op">;</span>
+        RED<span class="tok-op">;</span>
+        YELLOW<span class="tok-op">;</span>
+        ORANGE<span class="tok-op">;</span>
+        MAUVE<span class="tok-op">;</span>
+        CHARTREUSE<span class="tok-op">;</span>
+        NONE_MORE_BLACK<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-kw">using</span> Colors<span class="tok-op">;</span>
+
+    <span class="tok-def">make_character</span> <span class="tok-op">::</span> <span class="tok-op">(</span>name<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">,</span> catch_phrase<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">,</span> favorite_color<span class="tok-op">:</span> Colors<span class="tok-op">,</span> least_favorite_color<span class="tok-op">:</span> Colors<span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-kw">assert</span><span class="tok-op">(</span>name <span class="tok-op">==</span> <span class="tok-str">"Fred"</span><span class="tok-op">,</span> <span class="tok-str">"Expected % but got %\n"</span><span class="tok-op">,</span> <span class="tok-str">"Fred"</span><span class="tok-op">,</span> name<span class="tok-op">);</span>
+        <span class="tok-kw">assert</span><span class="tok-op">(</span>catch_phrase <span class="tok-op">==</span> <span class="tok-str">"Hot Damn!"</span><span class="tok-op">,</span> <span class="tok-str">"Expected % but got %\n"</span><span class="tok-op">,</span> <span class="tok-str">"Hot Damn!"</span><span class="tok-op">,</span> catch_phrase<span class="tok-op">);</span>
+        <span class="tok-kw">assert</span><span class="tok-op">(</span>favorite_color <span class="tok-op">==</span> BLUE<span class="tok-op">,</span> <span class="tok-str">"Expected % but got %\n"</span><span class="tok-op">,</span> BLUE<span class="tok-op">,</span> favorite_color<span class="tok-op">);</span>
+        <span class="tok-kw">assert</span><span class="tok-op">(</span>least_favorite_color <span class="tok-op">==</span> MAUVE<span class="tok-op">,</span> <span class="tok-str">"Expected % but got %\n"</span><span class="tok-op">,</span> MAUVE<span class="tok-op">,</span> least_favorite_color<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    make_character<span class="tok-op">(</span><span class="tok-str">"Fred"</span><span class="tok-op">,</span> <span class="tok-str">"Hot Damn!"</span><span class="tok-op">,</span> BLUE<span class="tok-op">,</span> MAUVE<span class="tok-op">);</span>
+
+    <span class="tok-com">// By using the names of arguments, you can provide the arguments in various orders:</span>
+    make_character<span class="tok-op">(</span>catch_phrase <span class="tok-op">=</span> <span class="tok-str">"Hot Damn!"</span><span class="tok-op">,</span> name <span class="tok-op">=</span> <span class="tok-str">"Fred"</span><span class="tok-op">,</span> 
+                   least_favorite_color <span class="tok-op">=</span> MAUVE<span class="tok-op">,</span> favorite_color <span class="tok-op">=</span> BLUE<span class="tok-op">);</span>
+
+    make_character<span class="tok-op">(</span>favorite_color <span class="tok-op">=</span> BLUE<span class="tok-op">,</span> catch_phrase <span class="tok-op">=</span> <span class="tok-str">"Hot Damn!"</span><span class="tok-op">,</span>
+                   least_favorite_color <span class="tok-op">=</span> MAUVE<span class="tok-op">,</span> name <span class="tok-op">=</span> <span class="tok-str">"Fred"</span><span class="tok-op">);</span>
+
+    make_character<span class="tok-op">(</span><span class="tok-str">"Fred"</span><span class="tok-op">,</span> 
+                   favorite_color <span class="tok-op">=</span> BLUE<span class="tok-op">,</span> catch_phrase <span class="tok-op">=</span> <span class="tok-str">"Hot Damn!"</span><span class="tok-op">,</span>
+                   least_favorite_color <span class="tok-op">=</span> MAUVE<span class="tok-op">);</span>
+
+    
+    <span class="tok-com">// Named arguments also help when you have default arguments.</span>
+    <span class="tok-def">many_things</span> <span class="tok-op">::</span> <span class="tok-op">(</span>s <span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">,</span> a <span class="tok-op">:=</span> <span class="tok-num">1</span><span class="tok-op">,</span> b <span class="tok-op">:=</span> <span class="tok-num">2</span><span class="tok-op">,</span> c <span class="tok-op">:=</span> <span class="tok-num">3</span><span class="tok-op">,</span> d <span class="tok-op">:=</span> <span class="tok-str">"The New Originals"</span><span class="tok-op">,</span> e <span class="tok-op">:=</span> <span class="tok-num">5.5</span><span class="tok-op">,</span> f <span class="tok-op">:=</span> <span class="tok-num">6.0</span><span class="tok-op">,</span> g <span class="tok-op">:=</span> <span class="tok-kw">false</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-com">// Do whatever in here.</span>
+    <span class="tok-op">}</span>
+
+    many_things<span class="tok-op">(</span><span class="tok-str">"My Call"</span><span class="tok-op">);</span>
+    many_things<span class="tok-op">(</span>s <span class="tok-op">=</span> <span class="tok-str">"My Call"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// It makes sense to have a non-default argument after a default argument because you can name them!</span>
+    <span class="tok-def">curious</span> <span class="tok-op">::</span> <span class="tok-op">(</span>pre<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">,</span> index<span class="tok-op">:</span> <span class="tok-kw">u16</span> <span class="tok-op">=</span> <span class="tok-num">0</span><span class="tok-op">,</span> post<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-com">// Do stuff in here...</span>
+    <span class="tok-op">}</span>
+
+    curious<span class="tok-op">(</span>pre <span class="tok-op">=</span> <span class="tok-str">"Hello,"</span><span class="tok-op">,</span> post <span class="tok-op">=</span> <span class="tok-str">"Sailor!"</span><span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">arguments_with_varargs</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// We can also create procedures that take a variable number of arguments:</span>
+    <span class="tok-def">print_strings_together</span> <span class="tok-op">::</span> <span class="tok-op">(</span>strings<span class="tok-op">:</span> <span class="tok-op">..</span> <span class="tok-kw">string</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-kw">for</span> strings print<span class="tok-op">(</span><span class="tok-str">"%"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-def">varargs_strings</span> <span class="tok-op">::</span> <span class="tok-op">(</span>i<span class="tok-op">:</span> <span class="tok-kw">int</span> <span class="tok-op">=</span> <span class="tok-num">42</span><span class="tok-op">,</span> names<span class="tok-op">:</span> <span class="tok-op">..</span> <span class="tok-kw">string</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-com">// 'names' is declared as being of type .. string, which means you can pass any number of arguments</span>
+        <span class="tok-com">// and they all get collected into 'names'. The arguments must all be strings in this case.</span>
+
+        <span class="tok-com">// The actual type of 'names' is [] string, as you can see:</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"The type of 'names' is %.\n"</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>names<span class="tok-op">));</span>
+
+        <span class="tok-com">// So, the .. in the argument declaration means, this is a [], but we automatically create the array</span>
+        <span class="tok-com">// at calling time, based on the arguments you pass in from elsewhere.</span>
+
+        <span class="tok-kw">for</span> names print<span class="tok-op">(</span><span class="tok-str">"i is %, and names[%] is %.\n"</span><span class="tok-op">,</span> i<span class="tok-op">,</span> <span class="tok-kw">it_index</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+
+        
+        <span class="tok-com">// Unlike the headaches of variable arguments in languages like C and C++,</span>
+        <span class="tok-com">// here, if you want to pass 'names' to any other variable-argument procedure,</span>
+        <span class="tok-com">// you can use the .. operator to say, hey, don't make an array out of these,</span>
+        <span class="tok-com">// as they are already an array of the thing you want!</span>
+
+        print_strings_together<span class="tok-op">(..</span>names<span class="tok-op">);</span>
+
+        <span class="tok-com">// The input array doesn't have to come from varargs; it can come from anywhere!</span>
+
+        <span class="tok-def">FRUITS</span> <span class="tok-op">::</span> <span class="tok-kw">string</span><span class="tok-op">.[</span><span class="tok-str">"Banana"</span><span class="tok-op">,</span> <span class="tok-str">"Blueberry"</span><span class="tok-op">,</span> <span class="tok-str">"Grape"</span><span class="tok-op">,</span> <span class="tok-str">"Plantain"</span><span class="tok-op">,</span> <span class="tok-str">"CinnamonBear"</span><span class="tok-op">,</span> <span class="tok-str">"Aardvark"</span><span class="tok-op">];</span>
+        print_strings_together<span class="tok-op">(..</span>FRUITS<span class="tok-op">);</span>
+
+        <span class="tok-com">// But because print_strings_together takes variable arguments, you can call it with separate</span>
+        <span class="tok-com">// arguments, of course, that's the whole point!</span>
+
+        print_strings_together<span class="tok-op">(</span><span class="tok-str">"Ohio"</span><span class="tok-op">,</span> <span class="tok-str">"Oregon"</span><span class="tok-op">,</span> <span class="tok-str">"Oslo"</span><span class="tok-op">,</span> <span class="tok-str">"Oceania"</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    varargs_strings<span class="tok-op">(</span><span class="tok-num">11</span><span class="tok-op">,</span> <span class="tok-str">"Fred"</span><span class="tok-op">,</span> <span class="tok-str">"Alfred"</span><span class="tok-op">,</span> <span class="tok-str">"Alan"</span><span class="tok-op">,</span> <span class="tok-str">"Frederick"</span><span class="tok-op">,</span> <span class="tok-str">"Joe"</span><span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+
+    <span class="tok-com">// There is a type called Any, which matches any other type in the language.</span>
+    <span class="tok-com">// When the compiler is able, it creates an implicit conversion between the types.</span>
+    <span class="tok-com">// You can see an explanation of this in 030_any.jai. For now let's just take for granted</span>
+    <span class="tok-com">// that it happens.</span>
+    <span class="tok-def">varargs_strings_and_ints</span> <span class="tok-op">::</span> <span class="tok-op">(</span>s<span class="tok-op">:</span> <span class="tok-kw">string</span> <span class="tok-op">=</span> <span class="tok-str">"Hello"</span><span class="tok-op">,</span> i<span class="tok-op">:</span> <span class="tok-kw">int</span> <span class="tok-op">=</span> <span class="tok-num">2</span><span class="tok-op">,</span> v<span class="tok-op">:</span> <span class="tok-op">..</span> <span class="tok-kw">Any</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"s is '%'; i is %.\n"</span><span class="tok-op">,</span> s<span class="tok-op">,</span> i<span class="tok-op">);</span>
+
+        <span class="tok-com">// The type of v is [] Any.</span>
+        print<span class="tok-op">(</span><span class="tok-str">"The type of v is %.\n"</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>v<span class="tok-op">));</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"The values of v are:\n"</span><span class="tok-op">);</span>
+        <span class="tok-kw">for</span> v print<span class="tok-op">(</span><span class="tok-str">"    [%] %\n"</span><span class="tok-op">,</span> <span class="tok-kw">it_index</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// Pass no arguments. s and i get their default values, while v is an empty array.</span>
+    varargs_strings_and_ints<span class="tok-op">();</span>
+
+    <span class="tok-com">// Pass a bunch of stuff! The first argument must be a string, because 's' is the first argument.</span>
+    <span class="tok-com">// The second argument must be an integer, because 'i' is the second argument.</span>
+    <span class="tok-com">// After that, everything gets put into 'v', so they can be whatever type we want.</span>
+    varargs_strings_and_ints<span class="tok-op">(</span><span class="tok-str">"What"</span><span class="tok-op">,</span> <span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-str">"is"</span><span class="tok-op">,</span> <span class="tok-str">"the"</span><span class="tok-op">,</span> <span class="tok-str">"matter"</span><span class="tok-op">,</span> <span class="tok-num">9</span><span class="tok-op">,</span> <span class="tok-num">100</span><span class="tok-op">,</span> <span class="tok-str">"dudes"</span><span class="tok-op">,</span> <span class="tok-num">12000</span><span class="tok-op">,</span> <span class="tok-str">"and dudettes"</span><span class="tok-op">,</span> <span class="tok-kw">float</span><span class="tok-op">);</span>
+
+    varargs_strings_and_ints<span class="tok-op">(</span>i <span class="tok-op">=</span> <span class="tok-num">5</span><span class="tok-op">,</span> s <span class="tok-op">=</span> <span class="tok-str">"How"</span><span class="tok-op">,</span> v <span class="tok-op">=</span> <span class="tok-str">"are"</span><span class="tok-op">,</span> <span class="tok-str">"you"</span><span class="tok-op">,</span> <span class="tok-str">"there?"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// In the next example, we start using varargs with v, then every argument</span>
+    <span class="tok-com">// afterward contributes to v until we use "i = " to switch to argument i. This is an exception</span>
+    <span class="tok-com">// to the "can't use unnamed arguments after named ones" rule.</span>
+    varargs_strings_and_ints<span class="tok-op">(</span>s <span class="tok-op">=</span> <span class="tok-str">"Where"</span><span class="tok-op">,</span> v <span class="tok-op">=</span> <span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-str">"are"</span><span class="tok-op">,</span> <span class="tok-str">"you"</span><span class="tok-op">,</span> <span class="tok-str">"going"</span><span class="tok-op">,</span> <span class="tok-str">"to"</span><span class="tok-op">,</span> i <span class="tok-op">=</span> <span class="tok-num">3</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// We can also use the .. argument-spreading operator with the Any case.</span>
+    array <span class="tok-op">:</span> <span class="tok-op">[</span><span class="tok-num">6</span><span class="tok-op">]</span> <span class="tok-kw">Any</span><span class="tok-op">;</span>
+    array<span class="tok-op">[</span><span class="tok-num">0</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-str">"did"</span><span class="tok-op">;</span>
+    array<span class="tok-op">[</span><span class="tok-num">1</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-str">"that"</span><span class="tok-op">;</span>
+    array<span class="tok-op">[</span><span class="tok-num">2</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-str">"thing"</span><span class="tok-op">;</span>
+    array<span class="tok-op">[</span><span class="tok-num">3</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-str">"you"</span><span class="tok-op">;</span>
+    array<span class="tok-op">[</span><span class="tok-num">4</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-num">0xfedcba9876543210</span><span class="tok-op">;</span>
+    array<span class="tok-op">[</span><span class="tok-num">5</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-str">"showed"</span><span class="tok-op">;</span>
+
+    <span class="tok-com">// varargs with spread. First, in the simple way, no named arguments:</span>
+    varargs_strings_and_ints<span class="tok-op">(</span><span class="tok-str">"Who"</span><span class="tok-op">,</span> <span class="tok-op">-</span><span class="tok-num">9</span><span class="tok-op">,</span> <span class="tok-op">..</span>array<span class="tok-op">);</span>
+
+    <span class="tok-com">// Now with names:</span>
+    varargs_strings_and_ints<span class="tok-op">(</span>s <span class="tok-op">=</span> <span class="tok-str">"Why"</span><span class="tok-op">,</span> v <span class="tok-op">=</span> <span class="tok-op">..</span>array<span class="tok-op">);</span>
+    varargs_strings_and_ints<span class="tok-op">(</span>v <span class="tok-op">=</span> <span class="tok-op">..</span>array<span class="tok-op">,</span> i <span class="tok-op">=</span> <span class="tok-op">-</span><span class="tok-num">999</span><span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">multiple_return_values</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-def">foo</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">int</span><span class="tok-op">,</span> <span class="tok-kw">int</span> <span class="tok-op">{</span>
+        <span class="tok-kw">return</span> <span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    x <span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">;</span>
+    y <span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">;</span>
+
+    x<span class="tok-op">,</span> y <span class="tok-op">=</span> foo<span class="tok-op">();</span>
+
+    <span class="tok-com">// You can have any number of return values!</span>
+    <span class="tok-def">coefficients</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">float</span><span class="tok-op">,</span> <span class="tok-kw">float</span><span class="tok-op">,</span> <span class="tok-kw">float</span><span class="tok-op">,</span> <span class="tok-kw">float</span><span class="tok-op">,</span> <span class="tok-kw">float</span><span class="tok-op">,</span> <span class="tok-kw">float</span> <span class="tok-op">{</span>
+        <span class="tok-kw">return</span> <span class="tok-num">3</span><span class="tok-op">*</span>x<span class="tok-op">*</span>x<span class="tok-op">*</span>x<span class="tok-op">*</span>x<span class="tok-op">*</span>x<span class="tok-op">,</span> <span class="tok-op">-</span><span class="tok-num">1.5</span><span class="tok-op">*</span>x<span class="tok-op">*</span>x<span class="tok-op">*</span>x<span class="tok-op">*</span>x<span class="tok-op">,</span> <span class="tok-num">2</span><span class="tok-op">*</span>x<span class="tok-op">*</span>x<span class="tok-op">*</span>x<span class="tok-op">,</span> <span class="tok-num">0</span><span class="tok-op">,</span> <span class="tok-num">8</span><span class="tok-op">*</span>x<span class="tok-op">,</span> <span class="tok-op">-</span><span class="tok-num">1</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    c5<span class="tok-op">,</span> c4<span class="tok-op">,</span> c3<span class="tok-op">,</span> c2<span class="tok-op">,</span> c1<span class="tok-op">,</span> c0 <span class="tok-op">:=</span> coefficients<span class="tok-op">(</span><span class="tok-num">5</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// Implicit casts work fine:</span>
+    <span class="tok-def">get_u8s</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">u8</span><span class="tok-op">,</span> <span class="tok-kw">u8</span> <span class="tok-op">{</span>
+        <span class="tok-kw">return</span> <span class="tok-num">100</span><span class="tok-op">,</span> <span class="tok-num">200</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    z <span class="tok-op">:</span> <span class="tok-kw">u16</span><span class="tok-op">;</span>
+    w <span class="tok-op">:</span> <span class="tok-kw">u16</span><span class="tok-op">;</span>
+
+    z<span class="tok-op">,</span> w <span class="tok-op">=</span> get_u8s<span class="tok-op">();</span>
+
+    <span class="tok-kw">assert</span><span class="tok-op">(</span>z <span class="tok-op">==</span> <span class="tok-num">100</span><span class="tok-op">);</span>
+    <span class="tok-kw">assert</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>z<span class="tok-op">)</span> <span class="tok-op">==</span> <span class="tok-kw">u16</span><span class="tok-op">);</span>
+
+    <span class="tok-kw">assert</span><span class="tok-op">(</span>w <span class="tok-op">==</span> <span class="tok-num">200</span><span class="tok-op">);</span>
+    <span class="tok-kw">assert</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>w<span class="tok-op">)</span> <span class="tok-op">==</span> <span class="tok-kw">u16</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// The following is not valid since u8 will not implicitly cast to float.</span>
+<span class="tok-com">/*</span>
+<span class="tok-com">    f1 : float;</span>
+<span class="tok-com">    f2 : float;</span>
+<span class="tok-com"></span>
+<span class="tok-com">    f1, f2 = get_u8s();</span>
+<span class="tok-com">*/</span>
+
+    <span class="tok-com">// Can name the return values.</span>
+    <span class="tok-def">foo2</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">-&gt;</span>  a<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">,</span> b<span class="tok-op">:</span> <span class="tok-kw">int</span>  <span class="tok-op">{</span>
+        <span class="tok-kw">return</span> <span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    a<span class="tok-op">,</span> b <span class="tok-op">:=</span> foo2<span class="tok-op">();</span>
+
+    <span class="tok-com">// Can optionally put parentheses here:</span>
+    <span class="tok-def">foo3</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">-&gt;</span> <span class="tok-op">(</span>a<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">,</span> b<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span>  <span class="tok-op">{</span>
+        <span class="tok-kw">return</span> <span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    a<span class="tok-op">,</span> b <span class="tok-op">=</span> foo3<span class="tok-op">();</span>
+
+    <span class="tok-com">// You can have arbitrary lvalues on the left of a comma-separated assignment:</span>
+    <span class="tok-def">N</span> <span class="tok-op">::</span> <span class="tok-num">4</span><span class="tok-op">;</span>
+    array <span class="tok-op">:</span> <span class="tok-op">[</span>N<span class="tok-op">]</span> <span class="tok-kw">u32</span><span class="tok-op">;</span>
+    <span class="tok-kw">for</span> <span class="tok-num">0</span><span class="tok-op">..</span>N<span class="tok-op">-</span><span class="tok-num">1</span>  array<span class="tok-op">[</span><span class="tok-kw">it</span><span class="tok-op">]</span> <span class="tok-op">=</span> xx <span class="tok-kw">it</span><span class="tok-op">;</span> <span class="tok-com">// xx is an auto-cast</span>
+
+    <span class="tok-com">// Add the output of get_u8s to two successive elements of the array.</span>
+    <span class="tok-com">// This involves an implicit cast from u8 to u32 and array math to make the lvalues.</span>
+    <span class="tok-kw">for</span> <span class="tok-num">0</span><span class="tok-op">..</span>N<span class="tok-op">-</span><span class="tok-num">2</span>  array<span class="tok-op">[</span><span class="tok-kw">it</span><span class="tok-op">],</span> array<span class="tok-op">[</span><span class="tok-kw">it</span><span class="tok-op">+</span><span class="tok-num">1</span><span class="tok-op">]</span> <span class="tok-op">+=</span> get_u8s<span class="tok-op">();</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">comma_separated_assignments</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+<span class="tok-com">/*</span>
+<span class="tok-com">    We can also use commas for multi-variable declarations </span>
+<span class="tok-com">    (either with explicit types or using type inference.)</span>
+<span class="tok-com">*/</span>
+    <span class="tok-def">foo</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">int</span><span class="tok-op">,</span> <span class="tok-kw">int</span> <span class="tok-op">{</span>
+        <span class="tok-kw">return</span> <span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    x<span class="tok-op">,</span> y<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">;</span>
+    x<span class="tok-op">,</span> y <span class="tok-op">=</span> foo<span class="tok-op">();</span>
+
+    z<span class="tok-op">,</span> w <span class="tok-op">:=</span> foo<span class="tok-op">();</span>
+
+    <span class="tok-kw">assert</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>z<span class="tok-op">)</span> <span class="tok-op">==</span> <span class="tok-kw">int</span><span class="tok-op">);</span>
+    <span class="tok-kw">assert</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>w<span class="tok-op">)</span> <span class="tok-op">==</span> <span class="tok-kw">int</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// You can also assign to a series of comma-separated expressions.</span>
+    i<span class="tok-op">,</span> j<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">;</span>
+    i<span class="tok-op">,</span> j <span class="tok-op">=</span> x<span class="tok-op">+</span><span class="tok-num">1</span><span class="tok-op">,</span> y<span class="tok-op">+</span><span class="tok-num">1</span><span class="tok-op">;</span>
+
+    <span class="tok-com">// Now we can actually say... as a one-line assignment to initialize members of a Vector3, say:</span>
+    <span class="tok-typedef">Vector3</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        x<span class="tok-op">,</span> y<span class="tok-op">,</span> z<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    v <span class="tok-op">:</span> Vector3<span class="tok-op">;</span>
+    v<span class="tok-op">.</span>x<span class="tok-op">,</span> v<span class="tok-op">.</span>y<span class="tok-op">,</span> v<span class="tok-op">.</span>z <span class="tok-op">=</span> <span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">4</span><span class="tok-op">,</span> <span class="tok-num">9</span><span class="tok-op">;</span>
+
+    <span class="tok-com">//</span>
+    <span class="tok-com">// You can use comma-separated declarations with type inference, as </span>
+    <span class="tok-com">// we'll see below.</span>
+    <span class="tok-com">//</span>
+    
+    <span class="tok-def">wacky</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">int</span><span class="tok-op">,</span> <span class="tok-kw">float</span><span class="tok-op">,</span> <span class="tok-kw">string</span><span class="tok-op">,</span> <span class="tok-kw">bool</span> <span class="tok-op">{</span>
+        <span class="tok-kw">return</span> <span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-num">1.0</span><span class="tok-op">,</span> <span class="tok-str">"Cowabunga!!"</span><span class="tok-op">,</span> <span class="tok-kw">true</span><span class="tok-op">;</span>
+    <span class="tok-op">};</span>
+
+    <span class="tok-com">// Multiple return values are *not* implemented by the compiler as tuples,</span>
+    <span class="tok-com">// as you see in some programming languages. There are no tuples in this language at all.</span>
+    <span class="tok-com">// Why? Because we don't want to rely on compiler optimization to kick in, in order</span>
+    <span class="tok-com">// to generate good code ... because sometimes that may fail, due to aliasing, or</span>
+    <span class="tok-com">// any of the many reasons that compilers give up on optimizing.</span>
+    <span class="tok-com">// Internally, multiple return values work just like 'out parameters', where a value</span>
+    <span class="tok-com">// is passed back by filling the contents of a pointer. So if you return big values,</span>
+    <span class="tok-com">// it's not needlessly inefficient like in C where you have extra copies all over the place.</span>
+
+    <span class="tok-com">// But, multiple return values are better than 'out' parameters, because</span>
+    <span class="tok-com">// there is no confusion about pointers potentially being null, and there is</span>
+    <span class="tok-com">// no worry about those pointers being aliased to something else.</span>
+    <span class="tok-com">// So you can expect better code to be generated.</span>
+    a<span class="tok-op">,</span> b<span class="tok-op">,</span> c<span class="tok-op">,</span> d <span class="tok-op">:=</span> wacky<span class="tok-op">();</span>
+
+    e<span class="tok-op">,</span> f<span class="tok-op">,</span> g<span class="tok-op">,</span> h <span class="tok-op">:=</span> a<span class="tok-op">,</span> b<span class="tok-op">,</span> c<span class="tok-op">,</span> d<span class="tok-op">;</span>
+
+    <span class="tok-kw">assert</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>e<span class="tok-op">)</span> <span class="tok-op">==</span> <span class="tok-kw">int</span><span class="tok-op">);</span>
+    <span class="tok-kw">assert</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>f<span class="tok-op">)</span> <span class="tok-op">==</span> <span class="tok-kw">float</span><span class="tok-op">);</span>
+    <span class="tok-kw">assert</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>g<span class="tok-op">)</span> <span class="tok-op">==</span> <span class="tok-kw">string</span><span class="tok-op">);</span>
+    <span class="tok-kw">assert</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>h<span class="tok-op">)</span> <span class="tok-op">==</span> <span class="tok-kw">bool</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// Actually this comma-separated stuff should go into its own file maybe:</span>
+    
+    <span class="tok-com">// If the right-hand side of a comma-separated declaration or assignment</span>
+    <span class="tok-com">// is a single value, that value is individually assigned to all variables:</span>
+    mask<span class="tok-op">,</span> lower<span class="tok-op">,</span> upper <span class="tok-op">:</span> <span class="tok-kw">u32</span> <span class="tok-op">=</span> <span class="tok-num">0xffffffff</span><span class="tok-op">;</span>    <span class="tok-com">// Declaration version</span>
+
+    <span class="tok-kw">assert</span><span class="tok-op">(</span>mask <span class="tok-op">==</span> <span class="tok-num">0xffffffff</span> <span class="tok-op">&amp;&amp;</span>
+           lower <span class="tok-op">==</span> <span class="tok-num">0xffffffff</span> <span class="tok-op">&amp;&amp;</span>
+           upper <span class="tok-op">==</span> <span class="tok-num">0xffffffff</span><span class="tok-op">);</span>
+
+    mask<span class="tok-op">,</span> lower<span class="tok-op">,</span> upper <span class="tok-op">=</span> <span class="tok-num">0x81818181</span><span class="tok-op">;</span>          <span class="tok-com">// Assignment version.</span>
+
+    <span class="tok-kw">assert</span><span class="tok-op">(</span>mask <span class="tok-op">==</span> <span class="tok-num">0x81818181</span> <span class="tok-op">&amp;&amp;</span>
+           lower <span class="tok-op">==</span> <span class="tok-num">0x81818181</span> <span class="tok-op">&amp;&amp;</span>
+           upper <span class="tok-op">==</span> <span class="tok-num">0x81818181</span><span class="tok-op">);</span>
+
+
+    <span class="tok-com">// Equivalent way of saying C's (mask = lower = upper = 0x81818181) and </span>
+    <span class="tok-com">// may be generally better anyway.</span>
+    
+    <span class="tok-com">// By the way, all this works with any assignment operator:</span>
+
+    mask<span class="tok-op">,</span> lower <span class="tok-op">-=</span> <span class="tok-num">0x81000000</span><span class="tok-op">;</span>
+    <span class="tok-kw">assert</span><span class="tok-op">(</span>mask <span class="tok-op">==</span> <span class="tok-num">0x818181</span> <span class="tok-op">&amp;&amp;</span>
+           lower <span class="tok-op">==</span> <span class="tok-num">0x818181</span><span class="tok-op">);</span>
+
+    upper<span class="tok-op">,</span> mask <span class="tok-op">+=</span> <span class="tok-num">0x0000007e</span><span class="tok-op">;</span>
+    <span class="tok-kw">assert</span><span class="tok-op">(</span>upper <span class="tok-op">==</span> <span class="tok-num">0x818181FF</span> <span class="tok-op">&amp;&amp;</span>
+           mask <span class="tok-op">==</span> <span class="tok-num">0x8181FF</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// Even on heterogeneous types, as long as the RHS can infer to the left.</span>
+    <span class="tok-com">// Recall that a is int and b is float.</span>
+    <span class="tok-com">// One might get nervous about this but I think it's fine.</span>
+
+    a<span class="tok-op">,</span> b <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+
+
+    a<span class="tok-op">,</span> b <span class="tok-op">*=</span> <span class="tok-num">2</span><span class="tok-op">;</span>
+
+    <span class="tok-kw">assert</span><span class="tok-op">(</span>a <span class="tok-op">==</span> <span class="tok-num">8</span><span class="tok-op">);</span>
+    <span class="tok-kw">assert</span><span class="tok-op">(</span>b <span class="tok-op">==</span> <span class="tok-num">4</span><span class="tok-op">);</span>
+    
+    <span class="tok-com">// If you uncomment this, it's an error. This won't pass typechecking because a is integer:</span>
+    <span class="tok-com">// a, b -= 1.1;</span>
+
+    <span class="tok-dir">#if</span> <span class="tok-kw">false</span> <span class="tok-op">{</span>
+        <span class="tok-com">// We don't currently do multiple-assignments if the right-hand procedure</span>
+        <span class="tok-com">// has only one return value. That would be more versatile but might be</span>
+        <span class="tok-com">// confusing as code changes, because the meaning of your assignment would</span>
+        <span class="tok-com">// mysteriously change in a way that you might not notice. As an example,</span>
+        <span class="tok-com">// suppose you wrote the following function:</span>
+
+        <span class="tok-op">{</span>
+            <span class="tok-def">some_function</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">int</span><span class="tok-op">,</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>
+                <span class="tok-kw">return</span> <span class="tok-num">5</span><span class="tok-op">,</span> <span class="tok-str">"Fight for your right to party!"</span><span class="tok-op">;</span>
+            <span class="tok-op">}</span>
+
+            <span class="tok-com">// Imagine that the following call to the function is far away from the original</span>
+            <span class="tok-com">// function in the source code:</span>
+            r<span class="tok-op">,</span> s <span class="tok-op">:=</span> some_function<span class="tok-op">();</span>
+
+            <span class="tok-com">// After this call, r gets 5, and s gets "Fight for your right to party!".</span>
+        <span class="tok-op">}</span>
+        
+        <span class="tok-com">// Then later on, your taste in music changes, so you edit the definition of some_function</span>
+        <span class="tok-com">// to simplify it by removing one of the return values. In general we want the compiler to</span>
+        <span class="tok-com">// help you catch problems like this. But if the compiler allows procedure calls on the</span>
+        <span class="tok-com">// right-hand side of a value-copying assignment, this leads to code rot in the following way:</span>
+
+        <span class="tok-op">{</span>
+            <span class="tok-def">some_function</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">int</span> <span class="tok-op">{</span>
+                <span class="tok-kw">return</span> <span class="tok-num">5</span><span class="tok-op">;</span>
+            <span class="tok-op">}</span>
+
+            <span class="tok-com">// Imagine that the following call to the function is far away from the original</span>
+            <span class="tok-com">// function in the source code:</span>
+            r<span class="tok-op">,</span> s <span class="tok-op">:=</span> some_function<span class="tok-op">();</span>
+
+            <span class="tok-com">// After this call, r gets 5, and s gets 5! It still compiles fine, and you may have to</span>
+            <span class="tok-com">// run the code to see it behave incorrectly, then engage in a lengthy debugging session</span>
+            <span class="tok-com">// to figure out why. That's why we don't permit procedure calls on the right-hand side</span>
+            <span class="tok-com">// of a value copy.</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">default_return_values</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-def">fun</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> first<span class="tok-op">:</span> <span class="tok-kw">string</span> <span class="tok-op">=</span> <span class="tok-str">"Hello"</span><span class="tok-op">,</span> second<span class="tok-op">:</span> <span class="tok-kw">string</span> <span class="tok-op">=</span> <span class="tok-str">"Sailor!"</span> <span class="tok-op">{</span>
+        <span class="tok-kw">if</span> x <span class="tok-op">==</span> <span class="tok-num">0</span> <span class="tok-kw">return</span><span class="tok-op">;</span>
+        <span class="tok-kw">if</span> x <span class="tok-op">==</span> <span class="tok-num">1</span> <span class="tok-kw">return</span> <span class="tok-str">"Simple"</span><span class="tok-op">;</span>
+        <span class="tok-kw">if</span> x <span class="tok-op">==</span> <span class="tok-num">2</span> <span class="tok-kw">return</span> <span class="tok-str">"Simple"</span><span class="tok-op">,</span> <span class="tok-str">"Simon"</span><span class="tok-op">;</span>
+        <span class="tok-kw">if</span> x <span class="tok-op">==</span> <span class="tok-num">3</span> <span class="tok-kw">return</span> second <span class="tok-op">=</span> <span class="tok-str">"Simple"</span><span class="tok-op">,</span> first <span class="tok-op">=</span> <span class="tok-str">"Simon"</span><span class="tok-op">;</span>
+
+        <span class="tok-kw">return</span> second <span class="tok-op">=</span> <span class="tok-str">"Dolly"</span><span class="tok-op">;</span>
+    <span class="tok-op">};</span>
+
+    a<span class="tok-op">,</span> b<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">;</span>
+
+    a<span class="tok-op">,</span> b <span class="tok-op">=</span> fun<span class="tok-op">(</span><span class="tok-num">0</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"a is '%', b is '%'.\n"</span><span class="tok-op">,</span> a<span class="tok-op">,</span> b<span class="tok-op">);</span>
+    
+    a<span class="tok-op">,</span> b <span class="tok-op">=</span> fun<span class="tok-op">(</span><span class="tok-num">1</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"a is '%', b is '%'.\n"</span><span class="tok-op">,</span> a<span class="tok-op">,</span> b<span class="tok-op">);</span>
+
+    a<span class="tok-op">,</span> b <span class="tok-op">=</span> fun<span class="tok-op">(</span><span class="tok-num">2</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"a is '%', b is '%'.\n"</span><span class="tok-op">,</span> a<span class="tok-op">,</span> b<span class="tok-op">);</span>
+
+    a<span class="tok-op">,</span> b <span class="tok-op">=</span> fun<span class="tok-op">(</span><span class="tok-num">3</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"a is '%', b is '%'.\n"</span><span class="tok-op">,</span> a<span class="tok-op">,</span> b<span class="tok-op">);</span>
+
+    a<span class="tok-op">,</span> b <span class="tok-op">=</span> fun<span class="tok-op">(</span><span class="tok-num">4</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"a is '%', b is '%'.\n"</span><span class="tok-op">,</span> a<span class="tok-op">,</span> b<span class="tok-op">);</span>
+
+    
+    <span class="tok-com">//  </span>
+    <span class="tok-com">// A possibly-more-practical example:</span>
+    <span class="tok-com">// </span>
+    <span class="tok-typedef">Status</span> <span class="tok-op">::</span> <span class="tok-kw">enum</span> <span class="tok-op">{</span>
+        SUCCESS<span class="tok-op">;</span>
+        NEGATIVE_NUMBERS_CONFUSE_MY_API<span class="tok-op">;</span>
+        EVEN_NUMBERS_ARE_FOR_LOSERS<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-kw">using</span> Status<span class="tok-op">;</span>
+
+    <span class="tok-typedef">Vector3</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        x<span class="tok-op">,</span> y<span class="tok-op">,</span> z<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-typedef">Entity</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        <span class="tok-kw">using</span> position <span class="tok-op">:</span> Vector3<span class="tok-op">;</span>
+        id <span class="tok-op">:</span> <span class="tok-kw">u32</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-def">complicated_function</span> <span class="tok-op">::</span> <span class="tok-op">(</span>input <span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> result<span class="tok-op">:</span> <span class="tok-op">*</span>Entity <span class="tok-op">=</span> <span class="tok-kw">null</span><span class="tok-op">,</span> status <span class="tok-op">:=</span> SUCCESS <span class="tok-op">{</span>
+        <span class="tok-kw">if</span> input <span class="tok-op">&lt;</span> <span class="tok-num">0</span>    <span class="tok-kw">return</span> status <span class="tok-op">=</span> NEGATIVE_NUMBERS_CONFUSE_MY_API<span class="tok-op">;</span>
+        <span class="tok-kw">if</span> <span class="tok-op">!(</span>input <span class="tok-op">%</span> <span class="tok-num">2</span><span class="tok-op">)</span> <span class="tok-kw">return</span> status <span class="tok-op">=</span> EVEN_NUMBERS_ARE_FOR_LOSERS<span class="tok-op">;</span>
+
+        e <span class="tok-op">:=</span> New<span class="tok-op">(</span>Entity<span class="tok-op">);</span>
+        e<span class="tok-op">.</span>id <span class="tok-op">=</span> <span class="tok-kw">cast</span><span class="tok-op">(</span><span class="tok-kw">u32</span><span class="tok-op">)</span> input<span class="tok-op">;</span>
+
+        <span class="tok-kw">return</span> result <span class="tok-op">=</span> e<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    result <span class="tok-op">:</span> <span class="tok-op">*</span>Entity<span class="tok-op">;</span>
+    status <span class="tok-op">:</span> Status<span class="tok-op">;</span>
+
+    result<span class="tok-op">,</span> status <span class="tok-op">=</span> complicated_function<span class="tok-op">(-</span><span class="tok-num">1</span><span class="tok-op">);</span>
+
+    result<span class="tok-op">,</span> status <span class="tok-op">=</span> complicated_function<span class="tok-op">(</span><span class="tok-num">20</span><span class="tok-op">);</span>
+
+    result<span class="tok-op">,</span> status <span class="tok-op">=</span> complicated_function<span class="tok-op">(</span><span class="tok-num">13</span><span class="tok-op">);</span>
+    free<span class="tok-op">(</span>result<span class="tok-op">);</span>
+
+    <span class="tok-com">// But then, this does make sense. Maybe it's confusing, or maybe it's a nice</span>
+    <span class="tok-com">// thing for functional programming styles.</span>
+    <span class="tok-def">bar</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> x<span class="tok-op">:</span> <span class="tok-kw">int</span> <span class="tok-op">{</span>
+        result <span class="tok-op">:=</span> <span class="tok-num">3</span><span class="tok-op">*</span>x<span class="tok-op">*</span>x <span class="tok-op">-</span> <span class="tok-num">5</span><span class="tok-op">*</span>x <span class="tok-op">+</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+        <span class="tok-kw">return</span> x <span class="tok-op">=</span> result<span class="tok-op">;</span>
+    <span class="tok-op">}</span>    
+
+    <span class="tok-com">// There is potential to be confusing. Still feeling it out!</span>
+    <span class="tok-def">baz</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> x<span class="tok-op">:</span> <span class="tok-kw">int</span> <span class="tok-op">{</span>
+        <span class="tok-kw">return</span> x <span class="tok-op">=</span> x <span class="tok-op">+</span> <span class="tok-num">1</span><span class="tok-op">;</span>         <span class="tok-com">// This does not modify local variable x!</span>
+    <span class="tok-op">}</span>    
+
+    <span class="tok-com">// If we don't like this, we could forbid return values from having the same names</span>
+    <span class="tok-com">// as local variables. However, next demo, we'll show a case where we may want to</span>
+    <span class="tok-com">// permit it. So maybe this is the right thing, or maybe this is one of those horrible</span>
+    <span class="tok-com">// decisions like making C switch-statements non-breaking so that Duff's Device will work.</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">must_directive</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-typedef">Vector3</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        x<span class="tok-op">,</span> y<span class="tok-op">,</span> z<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-typedef">Vector2</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        x<span class="tok-op">,</span> y<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// We have a culture in C, C++, etc that paying attention to return values is optional.</span>
+    <span class="tok-com">// Let's keep that as a default, but provide a way to ensure return values get noticed</span>
+    <span class="tok-com">// if ignoring them is an error (for example, they point to allocated memory):</span>
+    <span class="tok-def">producer</span> <span class="tok-op">::</span> <span class="tok-op">(</span>count<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-op">[]</span> Vector3 <span class="tok-dir">#must</span><span class="tok-op">,</span> <span class="tok-op">[]</span> Vector2 <span class="tok-dir">#must</span><span class="tok-op">,</span> <span class="tok-kw">bool</span> <span class="tok-op">{</span>
+        is_even <span class="tok-op">:=</span> <span class="tok-op">(</span>count <span class="tok-op">%</span> <span class="tok-num">2</span><span class="tok-op">)</span> <span class="tok-op">==</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+
+        <span class="tok-kw">return</span> NewArray<span class="tok-op">(</span>count<span class="tok-op">,</span> Vector3<span class="tok-op">),</span> NewArray<span class="tok-op">(</span>count<span class="tok-op">*</span><span class="tok-num">2</span><span class="tok-op">,</span> Vector2<span class="tok-op">),</span> is_even<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    r1 <span class="tok-op">:</span> <span class="tok-op">[]</span> Vector3<span class="tok-op">;</span>
+    r2 <span class="tok-op">:</span> <span class="tok-op">[]</span> Vector2<span class="tok-op">;</span>
+    r3 <span class="tok-op">:</span> <span class="tok-kw">bool</span><span class="tok-op">;</span>
+
+    r1<span class="tok-op">,</span> r2<span class="tok-op">,</span> r3 <span class="tok-op">=</span> producer<span class="tok-op">(</span><span class="tok-num">5</span><span class="tok-op">);</span>     <span class="tok-com">// This is valid.</span>
+
+    r1<span class="tok-op">,</span> r2 <span class="tok-op">=</span> producer<span class="tok-op">(</span><span class="tok-num">7</span><span class="tok-op">);</span>         <span class="tok-com">// This is valid.</span>
+
+    a1<span class="tok-op">,</span> a2<span class="tok-op">,</span> a3 <span class="tok-op">:=</span> producer<span class="tok-op">(</span><span class="tok-num">5</span><span class="tok-op">);</span>    <span class="tok-com">// As you'd expect, this works fine with declarations.</span>
+
+    <span class="tok-com">// To try and catch similar problems in C/C++, we'd probably use pointer parameters, and</span>
+    <span class="tok-com">// enforce that they aren't NULL, and only catch the problem at runtime.</span>
+    <span class="tok-com">// Here we catch it at compile time.</span>
+
+
+    <span class="tok-com">// A function call's expression value is just the first return value,</span>
+    <span class="tok-com">// so #must is useful for catching things like this:</span>
+
+    <span class="tok-com">//    other_function :: (x: int) {}</span>
+    <span class="tok-com">//    other_function(producer(5));  // Implicitly drops the *Vector2 on the floor.</span>
+
+    <span class="tok-com">// (The above call will generate a compile-time error if you uncomment it).</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-def">a_note_about_struct_literals</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// You can use struct literals as default values to procedure arguments and returns.</span>
+    <span class="tok-com">// The behavior is exactly what you'd expect if you think about the structs as atomic values,</span>
+    <span class="tok-com">// but seeing subsets of struct literal names might confuse a newcomer as to what's going on,</span>
+    <span class="tok-com">// so let's talk about it.</span>
+
+    <span class="tok-com">// If you don't remember struct literals very well, you can go back and look at</span>
+    <span class="tok-com">// 007_struct_literals.jai for a refresher.</span>
+    
+    <span class="tok-typedef">Ice_Cream_Info</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        temperature   <span class="tok-op">:=</span> <span class="tok-op">-</span><span class="tok-num">10.0</span><span class="tok-op">;</span>
+        flavor        <span class="tok-op">:=</span> <span class="tok-str">"vanilla"</span><span class="tok-op">;</span>
+        num_scoops    <span class="tok-op">:=</span> <span class="tok-num">2</span><span class="tok-op">;</span>
+        cone_style    <span class="tok-op">:=</span> <span class="tok-str">"waffle"</span><span class="tok-op">;</span>
+        add_sprinkles <span class="tok-op">:=</span> <span class="tok-kw">false</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-def">eat</span> <span class="tok-op">::</span> <span class="tok-op">(</span>info<span class="tok-op">:</span> Ice_Cream_Info <span class="tok-op">=</span> <span class="tok-op">.{</span>cone_style<span class="tok-op">=</span><span class="tok-str">"cake"</span><span class="tok-op">,</span> num_scoops<span class="tok-op">=</span><span class="tok-num">1</span><span class="tok-op">})</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"Eating a % cone with % scoops of % inside.\n"</span><span class="tok-op">,</span>
+              info<span class="tok-op">.</span>cone_style<span class="tok-op">,</span> info<span class="tok-op">.</span>num_scoops<span class="tok-op">,</span> info<span class="tok-op">.</span>flavor<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    eat<span class="tok-op">(.{</span>flavor<span class="tok-op">=</span><span class="tok-str">"chocolate"</span><span class="tok-op">,</span> add_sprinkles<span class="tok-op">=</span><span class="tok-kw">true</span><span class="tok-op">});</span>
+    eat<span class="tok-op">();</span>
+
+    <span class="tok-com">// Make sure you think clearly about what's happening here! The default value</span>
+    <span class="tok-com">// for the argument of 'eat' doesn't mean, "take whatever argument the user passes,</span>
+    <span class="tok-com">// then set 'cone_style' and 'num_scoops'. Just like with scalars, the default value</span>
+    <span class="tok-com">// does not ever combine with anything you pass as an argument.</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// As always, you either get the entire struct represented by your argument,</span>
+    <span class="tok-com">// or the entire struct represented by the default value (if you didn't supply the argument).</span>
+<span class="tok-op">}</span>
+    
+<span class="tok-def">main</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    default_arguments<span class="tok-op">();</span>
+    named_arguments<span class="tok-op">();</span>
+    arguments_with_varargs<span class="tok-op">();</span>
+    multiple_return_values<span class="tok-op">();</span>
+    comma_separated_assignments<span class="tok-op">();</span>
+    default_return_values<span class="tok-op">();</span>
+    must_directive<span class="tok-op">();</span>
+
+    a_note_about_struct_literals<span class="tok-op">();</span>
+<span class="tok-op">}</span></code></pre></div></div>
+</div>
+<div class="callout">This chapter is primarily source code. Use the full-source link above to read it with line numbers.</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/010_calling_procedures/010_calling_procedures.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/008_types.html"><span class="pn-label">Previous</span>← Types</a></div><div><a class="next" href="../how-to/011_context.html"><span class="pn-label">Next</span>Context →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

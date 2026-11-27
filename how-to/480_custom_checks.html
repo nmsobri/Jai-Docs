@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Custom Checks · Jai</title>
+<meta name="description" content="Your metaprogram gets a lot of very useful information about the target program, including syntax trees representing every procedure, the types of all variables and all expressions, information about…">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a class="active" href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>Custom Checks</span></nav>
+<p class="kicker">Chapter 480</p>
+<h1 class="page-title">Custom Checks</h1>
+<p class="page-intro">Your metaprogram gets a lot of very useful information about the target program, including syntax trees representing every procedure, the types of all variables and all expressions, information about which declaration each identifier binds to, and so forth. You can do a whole lot of stuff with this information. You can perform analyses that would not be possible in most programming languages, things that would require expensive external tools (that still don't quite work properly because they don't have access to the real information), or that would require you to edit the source code of the compiler. One thing you can do with all this information is check your program for mistakes …</p>
+<div class="chips"><span class="chip">first.jai</span><span class="chip">607 lines</span><a class="chip cat" href="../how-to/480_custom_checks/first.jai.html">Full source</a></div>
+<h2>Files in this chapter</h2>
+<div class="table-wrap"><table class="file-table"><thead><tr><th>File</th><th>Lines</th><th>Size</th></tr></thead><tbody><tr><td><a href="../how-to/480_custom_checks/first.jai.html">first.jai</a></td><td class="num">453</td><td class="num">23.4 KB</td></tr><tr><td><a href="../how-to/480_custom_checks/target.jai.html">target.jai</a></td><td class="num">154</td><td class="num">3.9 KB</td></tr></tbody></table></div>
+<p class="muted small">The main narrative is <code>first.jai</code>. Other files are loaded or imported by it.</p>
+<div class="literate">
+<div class="lit-prose"><p>The amount of static checking represented by languages like ANSI C, or earlier versions of C++, with the ergonomic factors that compilers added later on, like extended warnings and error checking, seems pretty close to a sweet spot, maximizing the ability to notice errors while keeping friction relatively low. Programming languages that try to go further than this, by adding formal mechanisms into the language itself in order to help catch bugs, tend to become very restrictive and cumbersome. This is because, in order to reason about the correctness of your program, the compiler has to know everything about it, at least within certain domains. This is the old "closed-world assumption" that was the bane of "Good Old-Fashioned AI" research in the 1960s and 1970s. The compiler needs to have a very simple and closed world that it can reason about, and this will often be at odds with what you want your program to do (and even when it's compatible, you may spend a large amount of effort structuring your program so that the compiler likes it).</p>
+<p>Whereas these extremely restrictive languages can help you find certain classes of bugs, like "memory safety" problems, and the internet is full of uncritically-repeated headlines like "70% of high-severity security bugs are caused by memory safety problems," nobody really stops to ask what percentage of total bugs are "high-severity security bugs" (hint: it's a very small percentage of total bugs), or whether, if the entire workload of bugs were much lighter, and programmers were given more tools to make their software simpler in structure, these high-severity security bugs may just never have existed in the first place.</p>
+<p>While these heavy restrictions can help you find these classes of bugs, that make up a small minority of total bugs, they help very little with general problems in program logic, which, in my experience, are the vast majority of total bugs. The thing is, the compiler doesn't know much about your program logic; different kinds of programs differ heavily with regard to what they are trying to do, on a domain-by-domain basis, so there is relatively little one could expect one's compiler to do to help.</p>
+<p>(If you are an enthusiast of languages that place memory safety as a very high priority, I don't expect to convince you, via these few paragraphs, that this way is better. I just wish to say that there is certainly an as-yet-mostly-unacknowledged weighing of tradeoffs here that should be discussed. Languages like Rust are going one way, this language is going a different way, and we'll see some information about outcomes eventually ... ! But I take these issues very seriously, in part because they go beyond programming languages. The United States of the 1930s-1960s was able to build the Hoover Dam, the highway system, do the Manhattan Project and the Apollo program. The United States of today cannot competently deal with a moderately-serious virus. Something happens to systems and organizations when they become too much about rule-following and safety and protecting the system itself, rather than about initiative, productivity, imagination and excitement.)</p>
+<p>Whereas the compiler does not know much about your domain, you certainly do. You know if there are certain kinds of mistakes that are likely to be made in your codebase, that could easily be detected, even if they look like valid code to a naive compiler. You know if there are certain conventions that you and your team are willing to stick to, to help reduce errors in your domain, that are controversial enough or niche enough that they would not be adopted by the language itself, as they may be counterproductive in other domains.</p>
+<p>If you are willing to drop for a moment the model of "it's the programming language's job to put forth all of the error-detection tools for everyone who uses the language", and just think about whatever small things would improve your workflow, you may find that you can list many of these in short order. And taken together, these might amount to a <em>huge</em> improvement in your ability to write high-quality code, but to someone from another field they might be hard to understand, or just look like nonsense. Examples are:</p>
+<ul><li>"Most data structures are supposed to reference Entities by integer handles, and go through</li></ul>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code>a hash table look<span class="tok-op">-</span>up to get a pointer to the actual Entity<span class="tok-op">,</span> because the system may deallocate
+Entities during the frame boundary<span class="tok-op">,</span> so pointers may become invalid at that time<span class="tok-op">.</span> But
+you're allowed to hold an Entity pointer <span class="tok-kw">for</span> short periods of time locally in procedures<span class="tok-op">,</span>
+because that makes <span class="tok-kw">code</span> much simpler and much faster and places much less burden
+on the optimizer<span class="tok-op">.</span> This rule is fine and easy to understand <span class="tok-kw">for</span> people used to our engine<span class="tok-op">,</span>
+but <span class="tok-kw">if</span> a summer intern comes along and isn't sufficiently cognizant of <span class="tok-kw">this</span> rule<span class="tok-op">,</span> 
+and stores an Entity pointer on a data structure<span class="tok-op">,</span> we want to issue an error at
+compile<span class="tok-op">-</span>time<span class="tok-op">.</span> But we ourselves want to be able to put entity pointers in some select
+data structures<span class="tok-op">,</span> so there's an authorization list that dictates which data structres
+are allowed to do <span class="tok-kw">this</span><span class="tok-op">.</span> So the metaprogram looks at all the data structures<span class="tok-op">,</span> and <span class="tok-kw">if</span>
+<span class="tok-kw">any</span> of them has an entity pointer as a member<span class="tok-op">,</span> we check the authorization list<span class="tok-op">;</span> <span class="tok-kw">if</span>
+the data structure is not in that list<span class="tok-op">,</span> error<span class="tok-op">.</span><span class="tok-str">"</span></code></pre></div>
+<ul><li>"I want to make some code in an isolated file that all runs in a separate thread. Because</li></ul>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code>threadsafety is hard to think about<span class="tok-op">,</span> I'd rather have <span class="tok-kw">it</span> not read <span class="tok-kw">any</span> global data<span class="tok-op">.</span> But <span class="tok-kw">it</span>
+does need to read select pieces of global data in Release <span class="tok-kw">build</span><span class="tok-op">,</span> and even more in Debug
+<span class="tok-kw">build</span><span class="tok-op">,</span> so that we can generate some debug statistics<span class="tok-op">.</span> In some programming languages<span class="tok-op">,</span>
+we might solve <span class="tok-kw">this</span> by making a separate data structure containing the data that <span class="tok-kw">this</span>
+particular thread needs to read<span class="tok-op">,</span> and only pass that pointer to that thread<span class="tok-op">,</span> and prevent
+the thread from seeing anything <span class="tok-kw">else</span><span class="tok-op">.</span> But there are already a lot of interactions putting
+pressure on <span class="tok-kw">this</span> program's structure and where the data is stored<span class="tok-op">,</span> and <span class="tok-kw">it</span>'s becoming difficult 
+to satisfy all these constraints<span class="tok-op">.</span> So we'd rather not add another one<span class="tok-op">,</span> and also<span class="tok-op">,</span> what happens
+when we need <span class="tok-num">2</span><span class="tok-op">-</span><span class="tok-num">3</span> more separate threads that have cross<span class="tok-op">-</span>cutting ideas about what data they
+need to see<span class="tok-op">?</span>  Also<span class="tok-op">,</span> in languages like C<span class="tok-op">++,</span> the approach to keeping <span class="tok-kw">this</span> file from seeing
+global data would be <span class="tok-str">"don't include the headers holding the other data"</span><span class="tok-op">,</span> but usually 
+there is no real way to enforce that<span class="tok-op">,</span> you just have to kind of hope<span class="tok-op">.</span> And you need to include
+some stuff that defines the data strucutres we <span class="tok-op">*</span>do<span class="tok-op">*</span> want to use<span class="tok-op">,</span> and whatever those depend on<span class="tok-op">,</span>
+and in C<span class="tok-op">++</span> separating out the relevant things would quickly become a huge factoring mess<span class="tok-op">,</span>
+so few people ever do <span class="tok-kw">it</span><span class="tok-op">.</span> And what <span class="tok-kw">if</span> <span class="tok-kw">this</span> separate<span class="tok-op">-</span>thread file calls out to library <span class="tok-kw">code</span><span class="tok-op">?</span> 
+What variables is that library <span class="tok-kw">code</span> able to see<span class="tok-op">?</span> How about<span class="tok-op">,</span> instead of restricting the namespace
+at the <span class="tok-kw">compiler</span> level<span class="tok-op">,</span> we just have the metaprogram trace references from <span class="tok-kw">this</span> file<span class="tok-op">,</span> 
+recursively as far as they go<span class="tok-op">,</span> to see what global data is ultimately visible<span class="tok-op">.</span> If that data
+is in our authorization list <span class="tok-op">(</span>which may change between Debug and Release builds<span class="tok-op">),</span> <span class="tok-kw">it</span>'s fine<span class="tok-op">,</span>
+otherwise<span class="tok-op">,</span> we deny <span class="tok-kw">it</span> and stop the compile<span class="tok-op">.</span> Thus we can have as many threads as we want
+with cross<span class="tok-op">-</span>cutting data visibility concerns<span class="tok-op">,</span> and control what they are all able to see<span class="tok-op">,</span>
+without stressing the structure of our program <span class="tok-kw">any</span> further<span class="tok-op">.</span><span class="tok-str">"</span></code></pre></div>
+<ul><li>"For readability and consistency, we want all structs to start with capital letters,</li></ul>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-kw">enum</span> members and other constant declarations to be all<span class="tok-op">-</span>caps<span class="tok-op">,</span> and to use camelCase on 
+all procedure names in the main program and modules that we author <span class="tok-op">(</span>though modules that 
+other people use will obviously have whatever conventions they have<span class="tok-op">).</span> We really care
+about maintaining <span class="tok-kw">this</span> style<span class="tok-op">,</span> so we will issue warnings or even errors during compile<span class="tok-op">-</span>time
+<span class="tok-kw">if</span> the style is not adhered to<span class="tok-op">.</span><span class="tok-str">"</span></code></pre></div>
+<ul><li>"Correctness checking can take a long time. We want compilation time to be fast for good</li></ul>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code>workflow<span class="tok-op">.</span> We've identified a certain set of checks that we <span class="tok-kw">run</span> on every compile<span class="tok-op">,</span> that are
+pretty cheap and also catch most errors<span class="tok-op">.</span> But we can also set up our <span class="tok-kw">build</span> server to occasionally
+<span class="tok-kw">run</span> the more<span class="tok-op">-</span>expensive checks to catch additional errors<span class="tok-op">.</span> But <span class="tok-kw">this</span> doesn't have to slow
+our programmers down<span class="tok-op">.</span><span class="tok-str">"</span></code></pre></div>
+<p>We call these kinds of things House Rules ... they make sense for you, and can greatly increase your productivity, but they don't make sense for everyone, so it's unlikely that a globally-distributed language or toolset will provide the rules you want in the way you want them.</p>
+<p>The great thing about your compiler having a metaprogramming system that works using the same programming language you use for your target applications is, hey, the checks described above are not very complex compared to the target program, so clearly they won't be that hard to implement in the same language. And we can share code, data structures, and so forth.</p>
+<p>And unlike an off-the-shelf linter, you 100% have all the real information about what types the compiler internally knows each value to be, about the bindings of every variable, and so forth. This greatly increases analytical capability and reduces false positives, and means you don't have to essentially duplicate the compiler inside the linter in order to do a good job.</p>
+<p>This programming language came from the world of video games, in part because games are one of the most challenging kinds of software to build in the present day. They need to meet extremely tough performance demands, and they are trying to do a job that is very complicated, and process data from memory to the screen at a very high rate.</p>
+<p>But, though games drove some of the decision-making behind this language, the idea is that the design decisions made here will help in any other field that presents these kinds of performance demands, that need a systems-level programming language that is capable also of being very expressively powerful.</p>
+<p>So, in order to be Very Serious™, we made a demo here that implements a subset of a programming standard from the automotive industry, MISRA C. You can find more information about MISRA C at <a href="https://en.wikipedia.org/wiki/MISRA_C">https://en.wikipedia.org/wiki/MISRA_C</a> , but the general idea is just that following these standards eliminates certain classes of bugs. This example is not an endorsement of the overall MISRA C approach, it's just using MISRA C as a real-world example of some constraints that people might want to ensure in order to improve software reliability, and how to implement these constraints in a metaprogram.</p>
+<p>The target.jai file in this folder is compiled by this metaprogram. In its default state it will successfuly compile, but, you can go into target.jai and look for comments that say "MISRA VIOLATION"; if you enable the associated code, this checker will notice the problem and complain.</p>
+<p>Here's a build procedure that gets called at compile-time, just as in previous examples. We compile target.jai and run message_loop() to see what is happening there. At the end we call misra_call_graph_post_check() to do some final checking.</p></div>
+<div class="lit-code"><div class="lit-lines">lines 184–334</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-kw">build</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// Create a workspace for the target program.</span>
+    w <span class="tok-op">:=</span> compiler_create_workspace<span class="tok-op">(</span><span class="tok-str">"Target Program"</span><span class="tok-op">);</span>
+    <span class="tok-kw">if</span> <span class="tok-op">!</span>w <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"Workspace creation failed.\n"</span><span class="tok-op">);</span>
+        <span class="tok-kw">return</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// Set the executable name.</span>
+    target_options <span class="tok-op">:=</span> get_build_options<span class="tok-op">(</span>w<span class="tok-op">);</span>
+    target_options<span class="tok-op">.</span>output_executable_name <span class="tok-op">=</span> <span class="tok-str">"target"</span><span class="tok-op">;</span>
+    set_build_options<span class="tok-op">(</span>target_options<span class="tok-op">,</span> w<span class="tok-op">);</span>
+
+    compiler_begin_intercept<span class="tok-op">(</span>w<span class="tok-op">);</span>
+    add_build_file<span class="tok-op">(</span>tprint<span class="tok-op">(</span><span class="tok-str">"%/target.jai"</span><span class="tok-op">,</span> <span class="tok-dir">#filepath</span><span class="tok-op">),</span> w<span class="tok-op">);</span>  <span class="tok-com">// @Cleanup: Fix this to not require #filepath.</span>
+
+    message_loop<span class="tok-op">();</span>
+
+    compiler_end_intercept<span class="tok-op">(</span>w<span class="tok-op">);</span>
+
+    <span class="tok-com">// The MISRA stuff wants to do some checking at the end, once it has seen all code, so we call into it here.</span>
+    misra_call_graph_post_check<span class="tok-op">();</span>
+
+    <span class="tok-kw">if</span> num_errors_found <span class="tok-op">{</span>
+        <span class="tok-kw">if</span> num_errors_found <span class="tok-op">==</span> <span class="tok-num">1</span> <span class="tok-op">{</span>
+            compiler_report<span class="tok-op">(</span><span class="tok-str">""</span><span class="tok-op">,</span> <span class="tok-num">0</span><span class="tok-op">,</span> <span class="tok-num">0</span><span class="tok-op">,</span> <span class="tok-str">"\n1 error was found. Terminating!\n"</span><span class="tok-op">);</span>
+        <span class="tok-op">}</span> <span class="tok-kw">else</span> <span class="tok-op">{</span>
+            compiler_report<span class="tok-op">(</span><span class="tok-str">""</span><span class="tok-op">,</span> <span class="tok-num">0</span><span class="tok-op">,</span> <span class="tok-num">0</span><span class="tok-op">,</span> tprint<span class="tok-op">(</span><span class="tok-str">"\n% errors were found. Terminating!\n"</span><span class="tok-op">,</span> num_errors_found<span class="tok-op">));</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span> <span class="tok-kw">else</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"\nDone!\n\n"</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+    
+    <span class="tok-com">// This metaprogram should not generate any output executable:</span>
+    set_build_options_dc<span class="tok-op">(.{</span>do_output<span class="tok-op">=</span><span class="tok-kw">false</span><span class="tok-op">});</span>
+<span class="tok-op">}</span>
+
+<span class="tok-dir">#run</span> <span class="tok-kw">build</span><span class="tok-op">();</span>
+
+
+<span class="tok-def">message_loop</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+
+    <span class="tok-kw">while</span> <span class="tok-kw">true</span> <span class="tok-op">{</span>
+        message <span class="tok-op">:=</span> compiler_wait_for_message<span class="tok-op">();</span>
+        <span class="tok-com">// Just pass all messages to 'misra_checks', indiscriminately.</span>
+        <span class="tok-com">// In a larger metaprogram that does lots of stuff, you might have</span>
+        <span class="tok-com">// several pieces of toplevel functionality that you switch on and off,</span>
+        <span class="tok-com">// and you just pass messages to them but otherwise treat them as</span>
+        <span class="tok-com">// individual black box modules. We'll do that in a future example.</span>
+        misra_checks<span class="tok-op">(</span>message<span class="tok-op">);</span>
+
+        <span class="tok-kw">if</span> message<span class="tok-op">.</span>kind <span class="tok-op">==</span> <span class="tok-op">.</span>COMPLETE  <span class="tok-kw">break</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-def">misra_checks</span> <span class="tok-op">::</span> <span class="tok-op">(</span>message<span class="tok-op">:</span> <span class="tok-op">*</span>Message<span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-kw">if</span> message<span class="tok-op">.</span>kind <span class="tok-op">!=</span> <span class="tok-op">.</span>TYPECHECKED <span class="tok-kw">return</span><span class="tok-op">;</span>
+
+    <span class="tok-kw">code</span> <span class="tok-op">:=</span> <span class="tok-kw">cast</span><span class="tok-op">(*</span>Message_Typechecked<span class="tok-op">)</span> message<span class="tok-op">;</span>
+
+    <span class="tok-kw">for</span> <span class="tok-kw">code</span><span class="tok-op">.</span>declarations <span class="tok-op">{</span>
+        decl <span class="tok-op">:=</span> <span class="tok-kw">it</span><span class="tok-op">.</span>expression<span class="tok-op">;</span>
+        check_pointer_level_misra_17_5<span class="tok-op">(</span>decl<span class="tok-op">);</span>  <span class="tok-com">// This ensures the declaration doesn't have a crazy level of pointer indirection. This is defined later on.</span>
+    <span class="tok-op">}</span>
+    
+    <span class="tok-kw">for</span> tc<span class="tok-op">:</span> <span class="tok-kw">code</span><span class="tok-op">.</span>all <span class="tok-op">{</span>
+        expr <span class="tok-op">:=</span> tc<span class="tok-op">.</span>expression<span class="tok-op">;</span>
+        <span class="tok-kw">if</span> expr<span class="tok-op">.</span>enclosing_load <span class="tok-op">{</span>
+            <span class="tok-kw">if</span> expr<span class="tok-op">.</span>enclosing_load<span class="tok-op">.</span>enclosing_import<span class="tok-op">.</span>module_type <span class="tok-op">!=</span> <span class="tok-op">.</span>MAIN_PROGRAM  <span class="tok-kw">continue</span><span class="tok-op">;</span>  <span class="tok-com">// For now, just look at the main program, not modules it imports. This is a stupid hack way to do this; we will have a better way later.</span>
+        <span class="tok-op">}</span>
+        
+        <span class="tok-com">// For convenience, the compiler gives us a flattened array of</span>
+        <span class="tok-com">// all expressions in dependency order, so that we don't have to</span>
+        <span class="tok-com">// do some kind of recursive tree walk ("visitor pattern").</span>
+        <span class="tok-com">// These expressions comprise the entire syntax tree of whatever</span>
+        <span class="tok-com">// that declaration contains, along with type information for</span>
+        <span class="tok-com">// everything in there.</span>
+
+        <span class="tok-kw">for</span> tc<span class="tok-op">.</span>subexpressions <span class="tok-op">{</span>
+            <span class="tok-com">// MISRA C rule 13.3: Floating-point expressions shall not be tested for equality or inequality.</span>
+            
+            <span class="tok-kw">if</span> <span class="tok-kw">it</span><span class="tok-op">.</span>kind <span class="tok-op">==</span> <span class="tok-op">.</span>BINARY_OPERATOR <span class="tok-op">{</span>
+                op <span class="tok-op">:=</span> <span class="tok-kw">cast</span><span class="tok-op">(*</span>Code_Binary_Operator<span class="tok-op">)</span> <span class="tok-kw">it</span><span class="tok-op">;</span>
+                token <span class="tok-op">:=</span> <span class="tok-kw">cast</span><span class="tok-op">(</span>Operator_Type<span class="tok-op">)</span>op<span class="tok-op">.</span>operator_type<span class="tok-op">;</span>
+
+                <span class="tok-kw">if</span> <span class="tok-op">(</span>token <span class="tok-op">==</span> <span class="tok-op">.</span>IS_EQUAL<span class="tok-op">)</span> <span class="tok-op">||</span> <span class="tok-op">(</span>token <span class="tok-op">==</span> <span class="tok-op">.</span>IS_NOT_EQUAL<span class="tok-op">)</span> <span class="tok-op">{</span>
+                    <span class="tok-com">// We only need to check one operand because if one is a float type, the other is guaranteed to be as well.</span>
+
+                    <span class="tok-kw">if</span> op<span class="tok-op">.</span>left<span class="tok-op">.</span>type<span class="tok-op">.</span>type <span class="tok-op">==</span> <span class="tok-op">.</span>FLOAT <span class="tok-op">{</span>
+                        report_misra_error<span class="tok-op">(</span><span class="tok-kw">it</span><span class="tok-op">,</span> <span class="tok-str">"13.3: Floating-point expressions shall not be tested for equality or inequality."</span><span class="tok-op">);</span>
+                    <span class="tok-op">}</span>
+                <span class="tok-op">}</span>
+            <span class="tok-op">}</span>
+            
+            <span class="tok-com">// MISRA C rule 16.2: Functions shall not call themselves, either directly or indirectly.</span>
+
+            <span class="tok-com">// The "indirectly" part requires us to build a call graph of who calls whom.</span>
+            <span class="tok-com">// If we wanted to be very strict about being 100% sure about this at compile-time,</span>
+            <span class="tok-com">// we might disallow calls to non-constant procedure values (since those might</span>
+            <span class="tok-com">// have values at runtime that we could not predict), or else ensure that any</span>
+            <span class="tok-com">// callable in that way could not possibly recurse.</span>
+
+            <span class="tok-com">// We can't really check the call graph for cycles until we have seen all procedures,</span>
+            <span class="tok-com">// so, our job here is just to add a procedure to the call graph. Checking of the graph</span>
+            <span class="tok-com">// happens at the end.</span>
+            <span class="tok-kw">if</span> <span class="tok-kw">it</span><span class="tok-op">.</span>kind <span class="tok-op">==</span> <span class="tok-op">.</span>PROCEDURE_CALL <span class="tok-op">{</span>
+                <span class="tok-kw">if</span> tc<span class="tok-op">.</span>expression<span class="tok-op">.</span>kind <span class="tok-op">==</span> <span class="tok-op">.</span>PROCEDURE_BODY <span class="tok-op">{</span>
+                    <span class="tok-com">// This is a somewhat questionable way to structure this; we could instead just</span>
+                    <span class="tok-com">// iterate over code.procedure_bodies and look in there. But we already had</span>
+                    <span class="tok-com">// structured this loop so that we were iterating over every expression of everything,</span>
+                    <span class="tok-com">// so we just post-filter here to check for .PROCEDURE_BODY. (Any imperative procedure call</span>
+                    <span class="tok-com">// must be located inside a procedure body, so this is correct in terms of the check</span>
+                    <span class="tok-com">// we want to do.)</span>
+                    caller <span class="tok-op">:=</span> <span class="tok-op">(</span><span class="tok-kw">cast</span><span class="tok-op">(*</span>Code_Procedure_Body<span class="tok-op">)</span> tc<span class="tok-op">.</span>expression<span class="tok-op">).</span>header<span class="tok-op">;</span>
+                    call   <span class="tok-op">:=</span> <span class="tok-kw">cast</span><span class="tok-op">(*</span>Code_Procedure_Call<span class="tok-op">)</span> <span class="tok-kw">it</span><span class="tok-op">;</span>
+                    add_to_misra_call_graph<span class="tok-op">(</span>caller<span class="tok-op">,</span> call<span class="tok-op">);</span>
+                <span class="tok-op">}</span>
+            <span class="tok-op">}</span>
+
+            <span class="tok-com">// Check rule 17.5. We already did the pointer-level check for global declarations, but, local declarations don't come in separate messages; instead, we check them here.</span>
+            <span class="tok-kw">if</span> <span class="tok-kw">it</span><span class="tok-op">.</span>kind <span class="tok-op">==</span> <span class="tok-op">.</span>DECLARATION <span class="tok-op">{</span>
+                sub_decl <span class="tok-op">:=</span> <span class="tok-kw">cast</span><span class="tok-op">(*</span>Code_Declaration<span class="tok-op">)</span> <span class="tok-kw">it</span><span class="tok-op">;</span>
+                check_pointer_level_misra_17_5<span class="tok-op">(</span>sub_decl<span class="tok-op">);</span> 
+            <span class="tok-op">}</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">check_pointer_level_misra_17_5</span> <span class="tok-op">::</span> <span class="tok-op">(</span>decl<span class="tok-op">:</span> <span class="tok-op">*</span>Code_Declaration<span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-com">// MISRA C rule 17.5: The declaration of objects should contain no more than 2 levels of pointer indirection.</span>
+
+    <span class="tok-com">// Here we just check all declarations, see if the are of pointer types, and, if so, make sure there aren't</span>
+    <span class="tok-com">// more than 2 pointers. For now we don't consider arrays, but you could do that here as well.</span>
+                
+    type <span class="tok-op">:=</span> decl<span class="tok-op">.</span>type<span class="tok-op">;</span>
+    pointer_level <span class="tok-op">:=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+
+    <span class="tok-kw">while</span> type<span class="tok-op">.</span>type <span class="tok-op">==</span> <span class="tok-op">.</span>POINTER <span class="tok-op">{</span>
+        pointer_level <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+
+        p <span class="tok-op">:=</span> <span class="tok-kw">cast</span><span class="tok-op">(*</span>Type_Info_Pointer<span class="tok-op">)</span> type<span class="tok-op">;</span>
+        type <span class="tok-op">=</span> p<span class="tok-op">.</span>pointer_to<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-kw">if</span> pointer_level <span class="tok-op">&gt;</span> <span class="tok-num">2</span> <span class="tok-op">{</span>
+        report_misra_error<span class="tok-op">(</span>decl<span class="tok-op">,</span> <span class="tok-str">"17.5: The declaration of objects should contain no more than 2 levels of pointer indirection."</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>Below is the call graph stuff:</p></div>
+<div class="lit-code"><div class="lit-lines">lines 339–343</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-typedef">Misra_Call_Record</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+    caller<span class="tok-op">:</span> <span class="tok-op">*</span>Code_Procedure_Header<span class="tok-op">;</span>
+    procedures_called<span class="tok-op">:</span> <span class="tok-op">[..]</span> <span class="tok-op">*</span>Code_Declaration<span class="tok-op">;</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>For a large program, 'call_graph' should probably be a hash table so that looking things up is cheap; but for this example, we just leave it as an array, and find_call_record does a linear search.</p></div>
+<div class="lit-code"><div class="lit-lines">lines 346–454</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code>call_graph<span class="tok-op">:</span> <span class="tok-op">[..]</span> <span class="tok-op">*</span>Misra_Call_Record<span class="tok-op">;</span>
+
+<span class="tok-def">find_call_record</span> <span class="tok-op">::</span> <span class="tok-op">(</span>graph<span class="tok-op">:</span> <span class="tok-op">[..]</span> <span class="tok-op">*</span>Misra_Call_Record<span class="tok-op">,</span> proc<span class="tok-op">:</span> <span class="tok-op">*</span>Code_Procedure_Header<span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-op">*</span>Misra_Call_Record <span class="tok-op">{</span>
+    <span class="tok-kw">for</span> call_graph  <span class="tok-kw">if</span> <span class="tok-kw">it</span><span class="tok-op">.</span>caller <span class="tok-op">==</span> proc <span class="tok-kw">return</span> <span class="tok-kw">it</span><span class="tok-op">;</span>
+    <span class="tok-kw">return</span> <span class="tok-kw">null</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">MISRA_RULE_16_2_STRING</span> <span class="tok-op">::</span> <span class="tok-str">"16.2: Functions shall not call themselves, either directly or indirectly."</span><span class="tok-op">;</span>
+
+<span class="tok-def">add_to_misra_call_graph</span> <span class="tok-op">::</span> <span class="tok-op">(</span>caller<span class="tok-op">:</span> <span class="tok-op">*</span>Code_Procedure_Header<span class="tok-op">,</span> call<span class="tok-op">:</span> <span class="tok-op">*</span>Code_Procedure_Call<span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-com">// We can only test calls for which the called procedure is known at compile time.</span>
+    <span class="tok-com">// If you were really paranoid about this, and don't want to disallow calls into</span>
+    <span class="tok-com">// arbitrary non-constant procedures, you might insert dynamic checks as well,</span>
+    <span class="tok-com">// but today we are only demoing static checks.</span>
+
+    <span class="tok-kw">if</span> call<span class="tok-op">.</span>procedure_expression<span class="tok-op">.</span>kind <span class="tok-op">!=</span> <span class="tok-op">.</span>IDENT  <span class="tok-kw">return</span><span class="tok-op">;</span>  <span class="tok-com">// Bail.</span>
+
+    <span class="tok-com">// Now compare the header versus the other thing.</span>
+
+    ident  <span class="tok-op">:=</span> <span class="tok-kw">cast</span><span class="tok-op">(*</span>Code_Ident<span class="tok-op">)</span> call<span class="tok-op">.</span>procedure_expression<span class="tok-op">;</span>
+    target <span class="tok-op">:=</span> ident<span class="tok-op">.</span>resolved_declaration<span class="tok-op">;</span>
+    <span class="tok-kw">if</span> <span class="tok-op">!</span>target <span class="tok-kw">return</span><span class="tok-op">;</span>  <span class="tok-com">// This is a polymorphic procedure? Verify.</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"Call Graph: adding % -&gt; %, caller is %, target is %\n"</span><span class="tok-op">,</span> caller<span class="tok-op">.</span>name<span class="tok-op">,</span> ident<span class="tok-op">.</span>name<span class="tok-op">,</span> caller<span class="tok-op">,</span> target<span class="tok-op">);</span>
+    
+    <span class="tok-kw">if</span> target<span class="tok-op">.</span>expression <span class="tok-op">==</span> <span class="tok-op">*</span>caller<span class="tok-op">.</span>base <span class="tok-op">{</span> <span class="tok-com">// @Cleanup: implicit cast // If we are calling ourself, it is right away no good!</span>
+        report_misra_error<span class="tok-op">(*</span>call<span class="tok-op">.</span>base<span class="tok-op">,</span> MISRA_RULE_16_2_STRING<span class="tok-op">,</span> ident<span class="tok-op">);</span>
+        <span class="tok-kw">return</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    record <span class="tok-op">:=</span> find_call_record<span class="tok-op">(</span>call_graph<span class="tok-op">,</span> caller<span class="tok-op">);</span>
+
+    <span class="tok-kw">if</span> <span class="tok-op">!</span>record <span class="tok-op">{</span>
+        <span class="tok-com">// Add a new record to the call graph.</span>
+        record <span class="tok-op">=</span> New<span class="tok-op">(</span>Misra_Call_Record<span class="tok-op">);</span>
+        record<span class="tok-op">.</span>caller <span class="tok-op">=</span> caller<span class="tok-op">;</span>
+
+        array_add<span class="tok-op">(*</span>call_graph<span class="tok-op">,</span> record<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-kw">assert</span><span class="tok-op">(</span>record <span class="tok-op">!=</span> <span class="tok-kw">null</span><span class="tok-op">);</span>
+
+    array_add_if_unique<span class="tok-op">(*</span>record<span class="tok-op">.</span>procedures_called<span class="tok-op">,</span> target<span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">misra_call_graph_post_check</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Entering post_check.\n"</span><span class="tok-op">);</span>
+    <span class="tok-kw">defer</span> print<span class="tok-op">(</span><span class="tok-str">"Exiting post_check.\n"</span><span class="tok-op">);</span>
+    
+    changed <span class="tok-op">:=</span> <span class="tok-kw">true</span><span class="tok-op">;</span>
+    <span class="tok-kw">while</span> changed <span class="tok-op">{</span>
+        changed <span class="tok-op">=</span> <span class="tok-kw">false</span><span class="tok-op">;</span>  <span class="tok-com">// 'changed' will get reset if we modify the call graph. Stop when no more modifications happen.</span>
+
+        <span class="tok-kw">for</span> call_graph <span class="tok-op">{</span>
+            count <span class="tok-op">:=</span> <span class="tok-kw">it</span><span class="tok-op">.</span>procedures_called<span class="tok-op">.</span>count<span class="tok-op">;</span>
+            plural <span class="tok-op">:=</span> <span class="tok-str">"procedure"</span><span class="tok-op">;</span>
+            <span class="tok-kw">if</span> count <span class="tok-op">&gt;</span> <span class="tok-num">1</span> plural <span class="tok-op">=</span> <span class="tok-str">"procedures"</span><span class="tok-op">;</span>
+            print<span class="tok-op">(</span><span class="tok-str">"MISRA call_graph post-check for % (it calls % %).\n"</span><span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">.</span>caller<span class="tok-op">.</span>name<span class="tok-op">,</span> count<span class="tok-op">,</span> plural<span class="tok-op">);</span>
+
+            caller_record <span class="tok-op">:=</span> <span class="tok-kw">it</span><span class="tok-op">;</span>
+            
+            <span class="tok-kw">for</span> caller_record<span class="tok-op">.</span>procedures_called <span class="tok-op">{</span>
+                <span class="tok-com">// Anyone that I call, import their called procedures into me.</span>
+                <span class="tok-com">// Speed warning: I am doing this in a really slow way. Hey, it's a demo.</span>
+                
+                <span class="tok-com">// If we never add any callees to any procedure's node, we are done!</span>
+
+                other <span class="tok-op">:=</span> find_call_record<span class="tok-op">(</span>call_graph<span class="tok-op">,</span> <span class="tok-kw">cast</span><span class="tok-op">(*</span>Code_Procedure_Header<span class="tok-op">)</span> <span class="tok-kw">it</span><span class="tok-op">.</span>expression<span class="tok-op">);</span> <span class="tok-com">// @Cleanup: implicit cast</span>
+                <span class="tok-kw">if</span> <span class="tok-op">!</span>other <span class="tok-kw">continue</span><span class="tok-op">;</span>
+
+                <span class="tok-kw">for</span> other<span class="tok-op">.</span>procedures_called <span class="tok-op">{</span>
+                    <span class="tok-kw">if</span> <span class="tok-kw">it</span><span class="tok-op">.</span>expression <span class="tok-op">==</span> <span class="tok-op">*</span>caller_record<span class="tok-op">.</span>caller<span class="tok-op">.</span>base <span class="tok-op">{</span>  <span class="tok-com">// @Cleanup: Implicit cast</span>
+                        report_misra_error<span class="tok-op">(*</span><span class="tok-kw">it</span><span class="tok-op">.</span>base<span class="tok-op">,</span> MISRA_RULE_16_2_STRING<span class="tok-op">);</span>
+                        <span class="tok-kw">return</span><span class="tok-op">;</span>
+                    <span class="tok-op">}</span>
+
+                    added <span class="tok-op">:=</span> array_add_if_unique<span class="tok-op">(*</span>caller_record<span class="tok-op">.</span>procedures_called<span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+                    <span class="tok-kw">if</span> added changed <span class="tok-op">=</span> <span class="tok-kw">true</span><span class="tok-op">;</span>
+                <span class="tok-op">}</span>
+            <span class="tok-op">}</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span>
+                
+<span class="tok-def">report_misra_error</span> <span class="tok-op">::</span> <span class="tok-op">(</span>node<span class="tok-op">:</span> <span class="tok-op">*</span>Code_Node<span class="tok-op">,</span> description<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">,</span> ident<span class="tok-op">:</span> <span class="tok-op">*</span>Code_Ident <span class="tok-op">=</span> <span class="tok-kw">null</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    error<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">;</span>
+    <span class="tok-kw">if</span> ident <span class="tok-op">{</span>
+        error <span class="tok-op">=</span> sprint<span class="tok-op">(</span><span class="tok-str">"MISRA check failure, rule % (identifier is %)"</span><span class="tok-op">,</span> description<span class="tok-op">,</span> ident<span class="tok-op">.</span>name<span class="tok-op">);</span>
+    <span class="tok-op">}</span> <span class="tok-kw">else</span> <span class="tok-op">{</span>
+        error <span class="tok-op">=</span> sprint<span class="tok-op">(</span><span class="tok-str">"MISRA check failure, rule %"</span><span class="tok-op">,</span> description<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+    
+    <span class="tok-kw">defer</span> free<span class="tok-op">(</span>error<span class="tok-op">.</span>data<span class="tok-op">);</span>
+
+    <span class="tok-com">// We report ERROR_CONTINUABLEs, since reporting an ERROR stops compilation.</span>
+    location <span class="tok-op">:=</span> ifx ident <span class="tok-kw">then</span> make_location<span class="tok-op">(</span>ident<span class="tok-op">)</span> <span class="tok-kw">else</span> make_location<span class="tok-op">(</span>node<span class="tok-op">);</span>
+    compiler_report<span class="tok-op">(</span>error<span class="tok-op">,</span> location<span class="tok-op">,</span> <span class="tok-op">.</span>ERROR_CONTINUABLE<span class="tok-op">);</span>
+
+    <span class="tok-com">// Say we found errors, so that we can exit at the end.</span>
+    num_errors_found <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+
+num_errors_found <span class="tok-op">:=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+
+<span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span>
+<span class="tok-dir">#import</span> <span class="tok-str">"Compiler"</span><span class="tok-op">;</span>
+<span class="tok-dir">#import</span> <span class="tok-str">"String"</span><span class="tok-op">;</span></code></pre></div></div>
+</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/480_custom_checks/first.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="pn-label">Previous</span>← Running Hooks in the Target Workspace</a></div><div><a class="next" href="../how-to/490_browsing_by_module.html"><span class="pn-label">Next</span>Browsing by Module →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Use of Compile-Time Execution · Jai</title>
+<meta name="description" content="This programming language is not designed arbitrarily. It has an agenda: to take a realistic view of what the problems are with practical systems software engineering, as we head into the 2020s, and…">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a class="active" href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>Use of Compile-Time Execution</span></nav>
+<p class="kicker">Chapter 500</p>
+<h1 class="page-title">Use of Compile-Time Execution</h1>
+<p class="page-intro">This programming language is not designed arbitrarily. It has an agenda: to take a realistic view of what the problems are with practical systems software engineering, as we head into the 2020s, and to solve the greatest number of problems possible, while staying within the paradigm of a C-plus-style-language; and to do this without becoming overbearing and presumptuous in terms of features, introducing huge amounts of complexity to do ineffective things (as C++ has done, and continues to do with no end in sight). But this agenda is part of another, larger agenda, built on the observation that software is way too complicated, today, for what it actually does. …</p>
+<div class="chips"><span class="chip">500_use_of_compile_time_execution.jai</span><span class="chip">87 lines</span><a class="chip cat" href="../how-to/500_use_of_compile_time_execution/500_use_of_compile_time_execution.jai.html">Full source</a></div>
+<div class="literate">
+<div class="lit-prose"><p>But, suffice to say, our goal is to make a language with powerful features, where those features are used to do things in simple ways.</p>
+<p>Unfortunately, history shows that when you give programmers new cool features, they will proceed to overuse those features in all kinds of unwarranted ways. Compile-time execution is just such a feature.</p>
+<p>So, while we want to encourage you to use it, we also want to discourage you from using it -- if the use is not sufficiently warranted.</p>
+<p>We've spent a while telling you the uses of compile-time execution in this language: ability to inspect a program, to modify it or generate new code, to precompute tables, hashes and so forth, to integrate with external systems.</p>
+<p>But every tool comes with negatives, and it's a fatal flaw of software culture to date that everyone tries to sell you on the good points of their thing, and sort of disregards the negatives, then we go through decades of piling up the negatives before anyone seriously takes notice.</p>
+<p>So, here are some negatives about compile-time execution:</p>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-op">*</span> It takes time<span class="tok-op">.</span> It will take longer to compile your program than <span class="tok-kw">it</span> does
+  without compile<span class="tok-op">-</span>time execution<span class="tok-op">,</span> and minimizing compile times is important<span class="tok-op">.</span>
+
+<span class="tok-op">*</span> It adds an extra failure mode<span class="tok-op">.</span> Now your program can fail to compile because
+  your compile<span class="tok-op">-</span>time <span class="tok-kw">code</span> is incorrect<span class="tok-op">,</span> or some data file you read at compile<span class="tok-op">-</span>time
+  is not in the right place<span class="tok-op">.</span>
+
+<span class="tok-op">*</span> Compile<span class="tok-op">-</span>time <span class="tok-kw">code</span> generation adds complexity<span class="tok-op">.</span>
+  It is more complicated to have a function that generates
+  some <span class="tok-kw">code</span> that the rest of your program refers to<span class="tok-op">,</span> than <span class="tok-kw">it</span> would be just to
+  have the source <span class="tok-kw">code</span> written there<span class="tok-op">.</span> It's harder <span class="tok-kw">for</span> programmers to understand<span class="tok-op">,</span>
+  and when a problem comes up<span class="tok-op">,</span> <span class="tok-kw">it</span>'s harder to debug<span class="tok-op">.</span> So we encourage you only to
+  generate <span class="tok-kw">code</span> when <span class="tok-kw">it</span>'s really warranted<span class="tok-op">.</span> One common thread through all of software
+  is that things are harder to debug when the cause of a problem occurs a <span class="tok-kw">while</span>
+  before the place where the problem exhibits in a crash or incorrect behavior<span class="tok-op">,</span>
+  because <span class="tok-kw">then</span> long and difficult debugging sessions can be required to trace back
+  to the cause<span class="tok-op">.</span> <span class="tok-op">(</span>On the other hand<span class="tok-op">,</span> <span class="tok-kw">if</span> the place some incorrect data is created is
+  right before <span class="tok-kw">it</span> is used<span class="tok-op">,</span> <span class="tok-kw">this</span> is easy to see and fix from a debugger<span class="tok-op">).</span>
+  Compile<span class="tok-op">-</span>time <span class="tok-kw">code</span> generation is inherently like <span class="tok-kw">this</span><span class="tok-op">:</span> the <span class="tok-kw">code</span> is generated<span class="tok-op">,</span> 
+  and <span class="tok-kw">then</span> later on <span class="tok-kw">it</span> is parsed and compiled<span class="tok-op">,</span> and maybe somewhere the typechecking
+  comes out wrong<span class="tok-op">.</span> We do our best to bring these two things as close together
+  as we can<span class="tok-op">,</span> but still<span class="tok-op">,</span> they are inherently apart<span class="tok-op">.</span> And <span class="tok-kw">this</span> is another reason
+  why complexity is added<span class="tok-op">,</span> just in terms of a bystander trying to understand
+  the program<span class="tok-op">:</span> Now <span class="tok-kw">for</span> <span class="tok-kw">this</span> piece of <span class="tok-kw">code</span> there are at least <span class="tok-num">3</span> things to think
+  about<span class="tok-op">,</span> instead of just <span class="tok-num">2</span><span class="tok-op">:</span> classically we only worry about the time when <span class="tok-kw">it</span> is
+  compiled and the time when <span class="tok-kw">it</span> runs<span class="tok-op">,</span> but now we are also thinking about the time
+  when <span class="tok-kw">it</span> is generated<span class="tok-op">.</span>
+
+  If you generate <span class="tok-kw">code</span> once and <span class="tok-kw">then</span>
+  <span class="tok-kw">it</span> will be fixed <span class="tok-kw">for</span> the rest of the project<span class="tok-op">,</span> we encourage you to copy that
+  <span class="tok-kw">code</span> out of the <span class="tok-op">.</span>added_strings file into an input source file<span class="tok-op">,</span> and to comment out
+  the execution<span class="tok-op">.</span>
+
+<span class="tok-op">*</span> Debugging is harder when you get things wrong<span class="tok-op">.</span> We have a minimal debugger <span class="tok-kw">for</span> the
+  times when your compile<span class="tok-op">-</span>time <span class="tok-kw">code</span> crashes<span class="tok-op">,</span> but <span class="tok-kw">it</span>'s not as robust or fully<span class="tok-op">-</span>featured
+  as a debugger <span class="tok-kw">for</span> runtime <span class="tok-kw">code</span><span class="tok-op">.</span></code></pre></div>
+<p>We encourage you not to do things just because you can. For example, please don't use this as a scripting language when you could easily just compile the programs and run executables. The latter is the superior approach and will produce better software in the long run.</p>
+<p>As this is being written, in February 2021, there is way too much code, and it is far too complicated. Most code -- indeed most systems -- should be treated as if they are mostly toxic waste that needs to be eliminated. We encourage you to, at the very least, not generate a huge surfeit of new toxic waste.</p></div>
+</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/500_use_of_compile_time_execution/500_use_of_compile_time_execution.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/497_caller_code.html"><span class="pn-label">Previous</span>← Caller Code</a></div><div><a class="next" href="../how-to/550_is_constant.html"><span class="pn-label">Next</span>is_constant →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

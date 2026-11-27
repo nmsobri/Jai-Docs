@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>How Typechecking Works · Jai</title>
+<meta name="description" content="a := 3 is a simple example of type inference.">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a class="active" href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>How Typechecking Works</span></nav>
+<p class="kicker">Chapter 090</p>
+<h1 class="page-title">How Typechecking Works</h1>
+<p class="page-intro">a := 3 is a simple example of type inference.</p>
+<div class="chips"><span class="chip">090_how_typechecking_works.jai</span><span class="chip">586 lines</span><a class="chip cat" href="../how-to/090_how_typechecking_works/090_how_typechecking_works.jai.html">Full source</a></div>
+<div class="literate">
+<div class="lit-prose"><p>In 085_default_types_for_literals.jai, we covered how the most basic elements of your program get their types assigned. But we haven't said much about how types are assigned to more-complex expressions. You could just sort of handwave and ignore the details of how that works, and still write programs that make sense. But the features we will discuss in the next few instalments will feel more understandable, and solid, if you understand how the action of the typechecker works. If you don't, the higher-level features might seem like magic, or things you deal with heuristically, and code quality may suffer.</p>
+<p>Type-checking in this language is designed to be easy to understand, while also being powerful. Most contemporary languages have some kind of <em>type inference</em>, which is a way for the compiler to figure out the types of things without you having to spell them out explicitly in the program. This saves a lot of tedium compared to C or C++, because you don't have to write out a bunch of redundant types all the time (which can get very messy once you start using generics with nested types!) Type inference also lets you write code that is more modifiable, since when you change the type of one variable, you don't have to make so many other changes to the program text.</p>
+<p>However, most contemporary languages do type inference in a way that is hard to understand clearly from minute to minute while you're programming, because these type inference systems are trying to be a little too magical, solving a globally complex system of type constraints; thus, these languages give themselves a combinatorially-explosive job to do, which makes compilation very slow. You pay for this every time you compile your program. Over years and years, all this time adds up to a <em>lot</em>. (One minute per compile, times 30 compiles per day, 200 days a year, adds up to 100 hours wasted per year (2.5 40-hour work weeks). Of course, if you are less productive, and thus compile less, then you don't pay as much!)</p>
+<p>Type-checking in this language is designed to be fast and to avoid combinatorial explosions, while providing all the practical benefit you need to build readable, solid programs. The key is that type inference only happens in small steps, and is frequently grounded by expressions that fix type constraints from propagating too far, so that it's very rare for a change in one part of your program to unexpectedly affect things that are far away.</p>
+<p>Here we'll explain how this works, building from the ground up.</p>
+<p>The most basic thing to understand about type-checking is that every expression in the language has a type, and this type must be known at compile-time, which is what helps code at run-time be small, fast, and robust.</p>
+<p>To compile the program, the compiler needs to figure out the type of any expression you give it.</p>
+<p>Some expressions are very simple, like the number 3 or the string "Hello". These are called <em>literals</em> and any literal has a default type associated with it. Each literal has a type, and we discussed these in 085_default_types_for_literals.jai.</p>
+<p>Starting from these literals, and other direct declarations of types, the compiler propagates types up the syntax tree, starting at the leaves, ending at the roots.</p>
+<p>Literals live at leaves of the tree, and expressions are built ever-more-complex toward the roots. Let's illustrate.</p>
+<p>Because we go only in one direction -- starting at leaves, ending at roots -- type inference is simple and fast.</p></div>
+<div class="lit-code"><div class="lit-lines">lines 70–564</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">simple_declarations</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-op">{</span>
+        <span class="tok-com">// To recap something we've already seen, the declaration syntax looks like:</span>
+        <span class="tok-com">//</span>
+        <span class="tok-com">//    name : type = value;</span>
+        <span class="tok-com">//</span>
+        <span class="tok-com">// 'name' is how you want to refer to the variable from then on, 'type' is what</span>
+        <span class="tok-com">// type the variable should be (which you are free to omit as long as you provide</span>
+        <span class="tok-com">// a value), and 'value' is the initial value of that variable (which you are free</span>
+        <span class="tok-com">// to omit as long as you provide a type). You need to provide either a type or</span>
+        <span class="tok-com">// a value, because otherwise the compiler would have no idea whatsoever what this</span>
+        <span class="tok-com">// variable is supposed to be; because this is a statically-typed programming</span>
+        <span class="tok-com">// language, that is unacceptable.</span>
+        
+        <span class="tok-com">// When you declare a variable, and put a type into the type slot,</span>
+        <span class="tok-com">// then the variable will be of that type, no questions asked.</span>
+        <span class="tok-com">// For example:</span>
+
+        x<span class="tok-op">:</span> <span class="tok-kw">u32</span> <span class="tok-op">=</span> <span class="tok-num">5</span><span class="tok-op">;</span>
+
+        <span class="tok-com">// x will have the value 5, stored in the format u32.</span>
+
+        <span class="tok-com">// The first, very simple, kind of type inference happens when you</span>
+        <span class="tok-com">// make a declaration with nothing in the type slot. In that case,</span>
+        <span class="tok-com">// the variable will get the same type as whatever is in the value slot:</span>
+
+        y <span class="tok-op">:</span> <span class="tok-op">=</span> <span class="tok-str">"Hello"</span><span class="tok-op">;</span>  <span class="tok-com">// y is a string.</span>
+        z <span class="tok-op">:</span> <span class="tok-op">=</span> y<span class="tok-op">.</span>count<span class="tok-op">;</span>  <span class="tok-com">// z is an s64, because the 'count' member of string is of type s64.</span>
+
+        w <span class="tok-op">:</span> <span class="tok-op">=</span> z<span class="tok-op">;</span>        <span class="tok-com">// w is whatever type z is.</span>
+
+        <span class="tok-com">// So, declarations act as a sort of grounding for type inference; there's no way</span>
+        <span class="tok-com">// to say "I am declaring a variable, with no information about what it is". Each</span>
+        <span class="tok-com">// variable gets its value from either the type slot or the value slot, and</span>
+        <span class="tok-com">// knowing this, any time you wonder what a variable might be, you can just look</span>
+        <span class="tok-com">// at its declaration site, and usually you'll get a pretty clear idea.</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-op">{</span>
+    <span class="tok-com">/*</span>
+<span class="tok-com"></span>
+<span class="tok-com">       To explain how type inference works for more complex expressions, </span>
+<span class="tok-com">       let's talk about the syntax tree of the language,</span>
+<span class="tok-com">       which is the way code is represented internally. This is a common thing that most</span>
+<span class="tok-com">       programming languages do -- at some point they represent the program internally</span>
+<span class="tok-com">       as an AST, or Abstract Syntax Tree. You can find lots of information about ASTs</span>
+<span class="tok-com">       all over the internet.</span>
+<span class="tok-com"></span>
+<span class="tok-com">       Simple expressions like literals are leaves of the AST, whereas more complex</span>
+<span class="tok-com">       expressions form parent nodes that group together those leaves. For example,</span>
+<span class="tok-com">       2 + 3 looks like:</span>
+<span class="tok-com"></span>
+<span class="tok-com">                        +</span>
+<span class="tok-com">                       / \</span>
+<span class="tok-com">                      2   3</span>
+<span class="tok-com"></span>
+<span class="tok-com">       There's a node with a 2, and a node with a 3, and a node with a + sign in it that</span>
+<span class="tok-com">       says, we are doing a binary + operation, and the two operands are 2 + 3.</span>
+<span class="tok-com"></span>
+<span class="tok-com">       5 * (2 + 3) looks like:</span>
+<span class="tok-com"></span>
+<span class="tok-com">                      *</span>
+<span class="tok-com">                     / \</span>
+<span class="tok-com">                    5   +</span>
+<span class="tok-com">                       / \</span>
+<span class="tok-com">                      2   3</span>
+<span class="tok-com"></span>
+<span class="tok-com">       and (5 * 2) + 3 looks like:</span>
+<span class="tok-com"></span>
+<span class="tok-com">                          +</span>
+<span class="tok-com">                         / \</span>
+<span class="tok-com">                        *   3</span>
+<span class="tok-com">                       / \</span>
+<span class="tok-com">                      5   2</span>
+<span class="tok-com"></span>
+<span class="tok-com"></span>
+<span class="tok-com">       factorial(4) + gcd(10, x*y) looks like:</span>
+<span class="tok-com"></span>
+<span class="tok-com">                          +</span>
+<span class="tok-com">                         / \</span>
+<span class="tok-com">                     call   call  </span>
+<span class="tok-com">                    /  |    |   \</span>
+<span class="tok-com">           factorial   ()  gcd  ()</span>
+<span class="tok-com">                       |       /  \</span>
+<span class="tok-com">                       4      10   * </span>
+<span class="tok-com">                                  / \</span>
+<span class="tok-com">                                 x   y</span>
+<span class="tok-com"></span>
+<span class="tok-com">       Where () means "here is a procedure parameter list", and is a node that can have</span>
+<span class="tok-com">       any number of children, one for each parameter.</span>
+<span class="tok-com"></span>
+<span class="tok-com">   */</span>
+
+        <span class="tok-com">// That looks a little complicated (though compilers routinely build tree structures</span>
+        <span class="tok-com">// that are much more complicated). So to talk about type inference, let's go back to 2 + 3 for a moment.</span>
+        <span class="tok-com">// The compiler needs to know the type of the expression (2 + 3), so that it knows how</span>
+        <span class="tok-com">// to store the result of the + operation, and if you say something like</span>
+
+        a <span class="tok-op">:=</span> <span class="tok-num">2</span> <span class="tok-op">+</span> <span class="tok-num">3</span><span class="tok-op">;</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"a is %, of type %.\n"</span><span class="tok-op">,</span> a<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>a<span class="tok-op">));</span>
+    
+        <span class="tok-com">// then it needs to know what type 'a' is. In this specific example, the answer seems pretty obvious,</span>
+        <span class="tok-com">// as both 2 and 3 are s64, so 'a' will be s64 as well. But what if the arguments are</span>
+        <span class="tok-com">// of different types?</span>
+
+        x<span class="tok-op">:</span> <span class="tok-kw">s32</span> <span class="tok-op">=</span> <span class="tok-op">-</span><span class="tok-num">5</span><span class="tok-op">;</span>
+        y<span class="tok-op">:</span> <span class="tok-kw">u8</span>  <span class="tok-op">=</span> <span class="tok-num">100</span><span class="tok-op">;</span>
+
+        b <span class="tok-op">:=</span> x <span class="tok-op">+</span> y<span class="tok-op">;</span>
+        
+        print<span class="tok-op">(</span><span class="tok-str">"b is %, of type %.\n"</span><span class="tok-op">,</span> b<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>b<span class="tok-op">));</span>
+
+        <span class="tok-com">/*</span>
+<span class="tok-com">           As discussed in 002_number_types.jai, u8 fits inside s32</span>
+<span class="tok-com">           (s32 contains all of u8, plus other values not in u8),</span>
+<span class="tok-com">           so this + operation is legal. The resulting value will be of type s32.</span>
+<span class="tok-com"></span>
+<span class="tok-com">           This doesn't guarantee that the + operation won't overflow (it still might!),</span>
+<span class="tok-com">           but it does mean that you won't get rampant mathematical negligence</span>
+<span class="tok-com">           with regard to overflows, as was standard practice in C.</span>
+<span class="tok-com"></span>
+<span class="tok-com">           To determine whether two types are compatible, the compiler performs a matching</span>
+<span class="tok-com">           operation that we will refer to hereafter as Match.</span>
+<span class="tok-com"></span>
+<span class="tok-com">           In this case, Match(s32, u8) says that the types match, and the resulting type</span>
+<span class="tok-com">           is s32. An implicit cast is then inserted, to convert the u8 to s32 before the add operation.</span>
+<span class="tok-com">           (This cast is invisible to you, but you can see it with a metaprogram, as we will discuss</span>
+<span class="tok-com">           later on). The tree for x + y, in this case, looks like:</span>
+<span class="tok-com">        </span>
+<span class="tok-com">                          +</span>
+<span class="tok-com">                         / \</span>
+<span class="tok-com">                        x   cast</span>
+<span class="tok-com">                             / \</span>
+<span class="tok-com">                           s32  y</span>
+<span class="tok-com"></span>
+<span class="tok-com">           Every node in every fully-compiled syntax tree has a type assigned to it; this is</span>
+<span class="tok-com">           how the compiler knows exactly what code to generate. Let's annotate this (x + y) tree</span>
+<span class="tok-com">           to show the types, written in [] brackets:</span>
+<span class="tok-com"></span>
+<span class="tok-com"></span>
+<span class="tok-com">                          + [s32]</span>
+<span class="tok-com">                         / \</span>
+<span class="tok-com">                        /   \</span>
+<span class="tok-com">                    x [s32]  cast [s32]</span>
+<span class="tok-com">                             /   \</span>
+<span class="tok-com">                            /     \</span>
+<span class="tok-com">                      s32 [Type]   y [u8]</span>
+<span class="tok-com"></span>
+<span class="tok-com"></span>
+<span class="tok-com">            At this point, the compiler has figured out the types of everything from the leaves,</span>
+<span class="tok-com">            x and y, up through the +. If there's any other operation above the +, like in our</span>
+<span class="tok-com">            earlier examples of more-complex syntax trees, we can then continue recursively upward,</span>
+<span class="tok-com">            treating this + node like a new leaf.</span>
+<span class="tok-com"></span>
+<span class="tok-com">            In this way, types always flow up the tree. (Actually, not always, but, there are few exceptions</span>
+<span class="tok-com">            we will cover later on. So for now, just think that types always flow up the tree.)</span>
+<span class="tok-com"></span>
+<span class="tok-com">            If we're inside the body of a procedure, then once this type-flowing process reaches</span>
+<span class="tok-com">            the node for the top of the current statement, it has nowhere else to go; types do not</span>
+<span class="tok-com">            flow upward from statements. They just stop. So that is one way in which type inference</span>
+<span class="tok-com">            is frequently grounded, prevented from spreading too far -- statements do not affect each other</span>
+<span class="tok-com">            unless one statement uses variables declared in another statement.</span>
+<span class="tok-com"></span>
+<span class="tok-com"></span>
+<span class="tok-com">            This same Match operation happens when you assign values to variables. Consider this declaration of d:</span>
+<span class="tok-com"></span>
+<span class="tok-com">        */</span>
+
+        c<span class="tok-op">:</span> <span class="tok-kw">u8</span> <span class="tok-op">=</span> <span class="tok-num">5</span><span class="tok-op">;</span>
+        
+        d<span class="tok-op">:</span> <span class="tok-kw">s32</span> <span class="tok-op">=</span> c<span class="tok-op">;</span>
+
+        <span class="tok-com">/*</span>
+<span class="tok-com"></span>
+<span class="tok-com">            To typecheck the declaration of d, Match(s32, u8) is performed, just as with the + operation we discussed.</span>
+<span class="tok-com">            As you would hope, the results are the same: this is valid, but we need a cast. Thus the tree for this </span>
+<span class="tok-com">            declaration looks like:</span>
+<span class="tok-com"></span>
+<span class="tok-com">                    declare d [s32]</span>
+<span class="tok-com">                     /     \</span>
+<span class="tok-com">                    /       \</span>
+<span class="tok-com">                s32 [Type]   cast [s32]</span>
+<span class="tok-com">                            /    \</span>
+<span class="tok-com">                           /      \</span>
+<span class="tok-com">                      s32 [Type]   c [u8]</span>
+<span class="tok-com"></span>
+<span class="tok-com">            Writing out these implicit casts all the time can get verbose, so, let's elide them. We'll just</span>
+<span class="tok-com">            keep the syntax tree of the input file, and show the resulting types:</span>
+<span class="tok-com"></span>
+<span class="tok-com">                    declare d [s32]</span>
+<span class="tok-com">                     /     \</span>
+<span class="tok-com">                    /       \</span>
+<span class="tok-com">                s32 [Type]   c [u8]</span>
+<span class="tok-com"></span>
+<span class="tok-com">            You can look at the s32 and u8 in the leaves and do the cast in your mind!</span>
+<span class="tok-com">     */</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-op">{</span>
+     <span class="tok-com">/*</span>
+<span class="tok-com">            Typechecking works this way, one comparison at a time, flowing from leaves to roots. To illustrate this</span>
+<span class="tok-com">            process in a multi-step fashion, let's go to a two-level example of x * (y + z). When the compiler parses </span>
+<span class="tok-com">            your source code, it doesn't know anything about the types:</span>
+<span class="tok-com"></span>
+<span class="tok-com">                      *</span>
+<span class="tok-com">                     / \</span>
+<span class="tok-com">                    x   +</span>
+<span class="tok-com">                       / \</span>
+<span class="tok-com">                      y   z</span>
+<span class="tok-com"></span>
+<span class="tok-com">            The compiler then figures out the types of the leaves, by looking up the declarations of x, y, and z</span>
+<span class="tok-com">            according to the rules in 080_scopes.jai. (If it can't find declarations for all 3 of these variables,</span>
+<span class="tok-com">            the program is incorrect and an error will be reported). In this case, let's imagine that x, y, and z</span>
+<span class="tok-com">            were all declared with different types:</span>
+<span class="tok-com"></span>
+<span class="tok-com">                     *</span>
+<span class="tok-com">                    / \</span>
+<span class="tok-com">                   /   \</span>
+<span class="tok-com">                x [s32] +</span>
+<span class="tok-com">                       / \</span>
+<span class="tok-com">                      /   \</span>
+<span class="tok-com">                   y [u8]  z [s16]</span>
+<span class="tok-com"></span>
+<span class="tok-com">            What next? The compiler wants to know what type the * operation is, but it can't figure that out yet,</span>
+<span class="tok-com">            because it doesn't know the type of the + operation. But the types of the leaves of + are known, so</span>
+<span class="tok-com">            we figure that out next, by calling Match(u8, s16), which says the result is s16. We insert a cast</span>
+<span class="tok-com">            on y (which, again, for brevity we won't write). Now we know +: </span>
+<span class="tok-com"></span>
+<span class="tok-com"></span>
+<span class="tok-com">                     *</span>
+<span class="tok-com">                    / \</span>
+<span class="tok-com">                   /   \</span>
+<span class="tok-com">                x [s32] + [s16]</span>
+<span class="tok-com">                       / \</span>
+<span class="tok-com">                      /   \</span>
+<span class="tok-com">                   y [u8]  z [s16]</span>
+<span class="tok-com"></span>
+<span class="tok-com"></span>
+<span class="tok-com">            Since both leaves of * are now known, we can figure out the type of the * node by calling</span>
+<span class="tok-com">            Match(s32, s16), which gives us s32:</span>
+<span class="tok-com"></span>
+<span class="tok-com"></span>
+<span class="tok-com">                     * [s32]</span>
+<span class="tok-com">                    / \</span>
+<span class="tok-com">                   /   \</span>
+<span class="tok-com">                x [s32] + [s16]</span>
+<span class="tok-com">                       / \</span>
+<span class="tok-com">                      /   \</span>
+<span class="tok-com">                   y [u8]  z [s16]</span>
+<span class="tok-com"></span>
+<span class="tok-com"></span>
+<span class="tok-com">            at which point we are done with this whole tree.</span>
+<span class="tok-com"></span>
+<span class="tok-com">         */</span> 
+
+        x<span class="tok-op">:</span> <span class="tok-kw">s32</span> <span class="tok-op">=</span> <span class="tok-num">69105</span><span class="tok-op">;</span>
+        y<span class="tok-op">:</span> <span class="tok-kw">u8</span>  <span class="tok-op">=</span> <span class="tok-num">42</span><span class="tok-op">;</span>
+        z<span class="tok-op">:</span> <span class="tok-kw">s16</span> <span class="tok-op">=</span> <span class="tok-num">1337</span><span class="tok-op">;</span>
+
+        result <span class="tok-op">:=</span> x <span class="tok-op">*</span> <span class="tok-op">(</span>y <span class="tok-op">+</span> z<span class="tok-op">);</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"result is %, of type %.\n"</span><span class="tok-op">,</span> result<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>result<span class="tok-op">));</span>  <span class="tok-com">// The type will be s32.</span>
+
+        <span class="tok-com">// We can inspect the subtrees by just picking off pieces. Because types flow up,</span>
+        <span class="tok-com">// not down, breaking (y + z) out of the tree will produce the same result as it does</span>
+        <span class="tok-com">// when it's in the tree:</span>
+
+        add <span class="tok-op">:=</span> <span class="tok-op">(</span>y <span class="tok-op">+</span> z<span class="tok-op">);</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"add is %, of type %.\n"</span><span class="tok-op">,</span> add<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>add<span class="tok-op">));</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">procedure_calls</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// When you call a procedure, the compiler invokes Match on each argument,</span>
+    <span class="tok-com">// and the type of the procedure call AST node is just the return type of</span>
+    <span class="tok-com">// the procedure. (If the procedure returns more than 1 argument, the node's</span>
+    <span class="tok-com">// type is just the first argument type; if the procedure returns 0 arguments,</span>
+    <span class="tok-com">// the node's type is void):</span>
+
+    <span class="tok-def">repeat</span> <span class="tok-op">::</span> <span class="tok-op">(</span>count<span class="tok-op">:</span> <span class="tok-kw">s32</span><span class="tok-op">,</span> input<span class="tok-op">:</span> <span class="tok-op">[]</span> <span class="tok-kw">string</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>
+        <span class="tok-com">// Join 'input' into a string, 'count' times.</span>
+        <span class="tok-com">// This procedure is dumb, it's just an example of argument casting!</span>
+
+        elements<span class="tok-op">:</span> <span class="tok-op">[..]</span> <span class="tok-kw">string</span><span class="tok-op">;</span>
+        <span class="tok-kw">for</span> <span class="tok-num">1</span><span class="tok-op">..</span>count <span class="tok-op">{</span>
+            <span class="tok-kw">for</span> input array_add<span class="tok-op">(*</span>elements<span class="tok-op">,</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+
+        <span class="tok-kw">return</span> join<span class="tok-op">(..</span>elements<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-def">fruits</span> <span class="tok-op">::</span> <span class="tok-kw">string</span><span class="tok-op">.[</span><span class="tok-str">"Apple"</span><span class="tok-op">,</span> <span class="tok-str">"Banana"</span><span class="tok-op">,</span> <span class="tok-str">"Cranpeach"</span><span class="tok-op">];</span>
+
+    times<span class="tok-op">:</span> <span class="tok-kw">u8</span> <span class="tok-op">=</span> <span class="tok-num">5</span><span class="tok-op">;</span>
+
+    result <span class="tok-op">:=</span> repeat<span class="tok-op">(</span>times<span class="tok-op">,</span> fruits<span class="tok-op">);</span>
+
+    <span class="tok-kw">defer</span> free<span class="tok-op">(</span>result<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"result is '%'.\n"</span><span class="tok-op">,</span> result<span class="tok-op">);</span>
+
+    <span class="tok-com">// When we call repeat(), the compiler invokes Match twice, once for the 'count' argument,</span>
+    <span class="tok-com">// and once for the 'input' argument.</span>
+
+    <span class="tok-com">// For 'count', we know the parameter type is s32, and our input expression is the variable</span>
+    <span class="tok-com">// 'times', of type u8. So we do Match(s32, u8), which we know is s32, so we insert a cast</span>
+    <span class="tok-com">// on 'times' and everything is okay there.</span>
+
+    <span class="tok-com">// For 'input', the parameter type is [] string, and our input type is [3] string:</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"fruits is %, of type %.\n"</span><span class="tok-op">,</span> fruits<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>fruits<span class="tok-op">));</span>    <span class="tok-com">// The type is [3] string.</span>
+
+    <span class="tok-com">// Here, we insert a cast from [3] string to [] string, which involves making a [] string</span>
+    <span class="tok-com">// on the stack, setting its count to 3, and its data pointer to the base of 'fruits'.</span>
+
+    <span class="tok-com">// This action of argument matching works in exactly the same way as matching the</span>
+    <span class="tok-com">// type and value slots of a declaration. Matching proceeds in this fashion, just</span>
+    <span class="tok-com">// comparing two things at a time, with a wave of concrete types traveling across</span>
+    <span class="tok-com">// the tree of your program.</span>
+
+    <span class="tok-com">// Actually, we've been oversimplifying a little bit in order to keep the explanation simple.</span>
+    <span class="tok-com">// We've been saying Match(a, b) for all these cases, but there are actually two flavors of</span>
+    <span class="tok-com">// Match: sometimes one of the types is fixed (as when the type slot of a declaration is filled,</span>
+    <span class="tok-com">// or the type of a parameter is known), and sometimes both of the types can change</span>
+    <span class="tok-com">// (as in the + operation: neither leaf is definitive, either type could be the one we use).</span>
+
+
+    <span class="tok-com">// Sometimes you'll see a procedure declared with default values for its parameters,</span>
+    <span class="tok-com">// and nothing in the type slots, as here:</span>
+
+    <span class="tok-def">foo</span> <span class="tok-op">::</span> <span class="tok-op">(</span>name <span class="tok-op">:=</span> <span class="tok-str">"Hello"</span><span class="tok-op">,</span> value <span class="tok-op">:=</span> <span class="tok-num">3.0</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"name is '%' (type %), value is % (type %).\n"</span><span class="tok-op">,</span> name<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>name<span class="tok-op">),</span> value<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>value<span class="tok-op">));</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// In these cases, the types of the parameters 'name' and 'value' are determined entirely</span>
+    <span class="tok-com">// by the declarations in the parameter list; they do not depend on what you pass when</span>
+    <span class="tok-com">// calling 'foo'. It's just the same as if you had name := "Hello" as a statement</span>
+    <span class="tok-com">// inside a procedure. In the code above, whatever you pass for name and value,</span>
+    <span class="tok-com">// the types will always be 'string' and 'float32':</span>
+
+    foo<span class="tok-op">(</span><span class="tok-str">"Sailor"</span><span class="tok-op">,</span> <span class="tok-num">1</span><span class="tok-op">);</span>  <span class="tok-com">// The types printed are string, float32.</span>
+
+    <span class="tok-com">// On its own, this 1 would be of type s64, but the literal 1 is Matched to float32,</span>
+    <span class="tok-com">// which converts the 1 to a float32, as discussed in 085_default_types_for_literals.jai.</span>
+
+    <span class="tok-com">// In addition to being easy to understand (when you read the declaration of 'foo', you</span>
+    <span class="tok-com">// see what the types are, and you know they don't change no matter how it is called),</span>
+    <span class="tok-com">// this also constrains the type inference process to make compilation fast: the compiler</span>
+    <span class="tok-com">// doesn't have to wonder about what the types of 'name' and 'value' are at each</span>
+    <span class="tok-com">// calling site. It just knows.</span>
+
+    <span class="tok-com">// This parameter-matching process is simple, but it's important to understand</span>
+    <span class="tok-com">// as a baseline when we discuss generic/polymorphic/template procedures, coming up soon.</span>
+    <span class="tok-com">// (These are how you do actually make procedures that have different types at each</span>
+    <span class="tok-com">// call site).</span>
+
+    <span class="tok-com">//</span>
+    <span class="tok-com">// Another handy thing to know is that the type of a procedure -- its parameter types,</span>
+    <span class="tok-com">// return types, calling convention and other attributes all taken together --</span>
+    <span class="tok-com">// is not affected by the body of the procedure. You can think of any procedure</span>
+    <span class="tok-com">// as having a 'signature' (or 'header' if you think in C terms); nothing</span>
+    <span class="tok-com">// in the body of the procedure can ever change this signature. So you won't</span>
+    <span class="tok-com">// have weird effects like, you change one variable in the middle of a procedure,</span>
+    <span class="tok-com">// and somewhere 3 calls above that, you get a weird type mismatch that's hard</span>
+    <span class="tok-com">// to understand. (This used to happen to me when I used Standard ML of New Jersey).</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// This stability happens in part because we don't infer return types.</span>
+    <span class="tok-com">// Return types are declared directly in the procedure signature,</span>
+    <span class="tok-com">// never inferred from 'return' statements.</span>
+    <span class="tok-com">//</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">downward_flow</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// This simple upward flow through the tree is what happens almost all the time.</span>
+    <span class="tok-com">// But, we make some exceptions, where types are allowed to flow downward,</span>
+    <span class="tok-com">// for the convenience of the programmer. But because types flow downward only</span>
+    <span class="tok-com">// in these specific cases, they are still mostly grounded, so you don't get</span>
+    <span class="tok-com">// unconstrained combinatorics. Here we list these exceptions:</span>
+
+    <span class="tok-com">// The first exception, which we'll repeat, is integer literals. In the first pass</span>
+    <span class="tok-com">// across the roots of the tree, we assign them the type s64, but Match is allowed</span>
+    <span class="tok-com">// to change that type on literals that are immediately matched:</span>
+
+    a<span class="tok-op">:</span> <span class="tok-kw">u8</span> <span class="tok-op">=</span> <span class="tok-num">10</span><span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"type_of(a) is %\n"</span><span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>a<span class="tok-op">));</span>
+
+
+    <span class="tok-com">// With enum types, we allow you to Match an identifier, written just as .NAME with no</span>
+    <span class="tok-com">// type indicator, against another expression that determines the enum type.</span>
+    <span class="tok-com">// This is very convenient and we do it all the time:</span>
+
+    <span class="tok-typedef">Direction</span> <span class="tok-op">::</span> <span class="tok-kw">enum_flags</span> <span class="tok-kw">u8</span> <span class="tok-op">{</span>
+        <span class="tok-def">EAST</span>  <span class="tok-op">::</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+        <span class="tok-def">NORTH</span> <span class="tok-op">::</span> <span class="tok-num">2</span><span class="tok-op">;</span>
+        <span class="tok-def">WEST</span>  <span class="tok-op">::</span> <span class="tok-num">4</span><span class="tok-op">;</span>
+        <span class="tok-def">SOUTH</span> <span class="tok-op">::</span> <span class="tok-num">8</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    d<span class="tok-op">:</span> Direction<span class="tok-op">;</span>
+
+    d <span class="tok-op">=</span> Direction<span class="tok-op">.</span>NORTH<span class="tok-op">;</span>  <span class="tok-com">// Setting x using the full type, verbosely.</span>
+
+    d <span class="tok-op">=</span> <span class="tok-op">.</span>WEST<span class="tok-op">;</span>            <span class="tok-com">// Setting x without using the full type.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"d is %, of type %.\n"</span><span class="tok-op">,</span> d<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>d<span class="tok-op">));</span>
+
+    <span class="tok-com">// This works recursively down multiple levels of expressions, for example:</span>
+
+    d <span class="tok-op">=</span> <span class="tok-op">.</span>WEST <span class="tok-op">|</span> <span class="tok-op">.</span>EAST<span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"d is %\n"</span><span class="tok-op">,</span> d<span class="tok-op">);</span>
+    
+    <span class="tok-com">/*</span>
+<span class="tok-com"></span>
+<span class="tok-com">       We just got done describing how typechecking works from roots to leaves, but</span>
+<span class="tok-com">       the above .WEST | .EAST works because there's a post-pass that pushes types</span>
+<span class="tok-com">       in the other direction *only* in the case of a resolved enum type. </span>
+<span class="tok-com"></span>
+<span class="tok-com">       The roots-to-leaves activity still happens; we see the leaves .WEST and .EAST</span>
+<span class="tok-com">       and give each of these a special system-internal type that says "this is some</span>
+<span class="tok-com">       enum value, but we don't know which enum it belongs to."</span>
+<span class="tok-com"></span>
+<span class="tok-com">       Then we do the | operator, and since both the left and right branches are of</span>
+<span class="tok-com">       this Unknown Enum type, that becomes the type of the | operator as well.</span>
+<span class="tok-com"></span>
+<span class="tok-com">       Then we match this with the assignment to d, but we know the type of d,</span>
+<span class="tok-com">       it's Direction.</span>
+<span class="tok-com"></span>
+<span class="tok-com">       This means we know the type of the | binary operator, so we push the type</span>
+<span class="tok-com">       back through there recursively, and the types of .WEST and .EAST are changed</span>
+<span class="tok-com">       to Direction.</span>
+<span class="tok-com"></span>
+<span class="tok-com">       This is a special-case retro-flow activity that only applies to enum types.</span>
+<span class="tok-com">       It does not mean that the general type resolver is bidirectional. It's not!</span>
+<span class="tok-com"></span>
+<span class="tok-com">     */</span>
+
+    <span class="tok-com">/*</span>
+<span class="tok-com"></span>
+<span class="tok-com">       You might think, look dude, it's obvious that EAST and WEST are members of Direction,</span>
+<span class="tok-com">       so just use that to set the type without having to match anything! </span>
+<span class="tok-com">       But there could be many things in the program using those names. Here, let's do that:</span>
+<span class="tok-com"></span>
+<span class="tok-com">     */</span>
+
+    <span class="tok-typedef">Poetry_Words</span> <span class="tok-op">::</span> <span class="tok-kw">enum</span> <span class="tok-kw">u16</span> <span class="tok-op">{</span>
+        <span class="tok-def">EAST</span>   <span class="tok-op">::</span> <span class="tok-num">5</span><span class="tok-op">;</span>
+        <span class="tok-def">BEAST</span>  <span class="tok-op">::</span> <span class="tok-num">9</span><span class="tok-op">;</span>
+        <span class="tok-def">WEST</span>   <span class="tok-op">::</span> <span class="tok-num">111</span><span class="tok-op">;</span>
+        <span class="tok-def">BREAST</span> <span class="tok-op">::</span> <span class="tok-num">333</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">/*</span>
+<span class="tok-com"></span>
+<span class="tok-com">       Now if you assume something about .EAST, you're wrong. So there.</span>
+<span class="tok-com">       In a large program, you may not even know what names are defined by modules</span>
+<span class="tok-com">       you're using, so it would produce unexpected and weird results to guess.</span>
+<span class="tok-com"></span>
+<span class="tok-com">     */</span>
+
+    <span class="tok-com">// Let's put d through a bit more of an exercise:</span>
+    d <span class="tok-op">=</span> <span class="tok-op">.</span>EAST <span class="tok-op">|</span> <span class="tok-op">.</span>WEST <span class="tok-op">|</span> <span class="tok-op">.</span>NORTH <span class="tok-op">|</span> <span class="tok-op">.</span>SOUTH<span class="tok-op">;</span>
+    d <span class="tok-op">&amp;=</span> <span class="tok-op">~.</span>SOUTH<span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"d is %, of type %.\n"</span><span class="tok-op">,</span> d<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>d<span class="tok-op">));</span>
+
+
+    <span class="tok-com">// Cool. Let's move on.</span>
+    
+    <span class="tok-com">// There are constructs for anonymous array literals, written .[], and struct literals,</span>
+    <span class="tok-com">// written .{}, without any indication of the type of the array or struct. These</span>
+    <span class="tok-com">// literals get their type assigned when Match compares them to a more-concrete array</span>
+    <span class="tok-com">// or struct type:</span>
+
+    b<span class="tok-op">:</span> <span class="tok-op">[]</span> <span class="tok-kw">s32</span><span class="tok-op">;</span>
+    b <span class="tok-op">=</span> <span class="tok-op">.[</span><span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">2</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">,</span> <span class="tok-num">8</span><span class="tok-op">,</span> <span class="tok-num">13</span><span class="tok-op">,</span> <span class="tok-num">21</span><span class="tok-op">];</span>
+    print<span class="tok-op">(</span><span class="tok-str">"b is %, of type %.\n"</span><span class="tok-op">,</span> b<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>b<span class="tok-op">));</span>
+
+    <span class="tok-com">// The type of b in this case will be [] s32, as declared; this causes the element type</span>
+    <span class="tok-com">// of the array literal to be set to s32, and all elements of the array are typechecked</span>
+    <span class="tok-com">// against s32. That's how you get a type mismatch in cases like this:</span>
+
+    c<span class="tok-op">:</span> <span class="tok-op">[]</span> <span class="tok-kw">u8</span><span class="tok-op">;</span>
+    <span class="tok-com">// c = .[-1, -2, -3];  // Uncomment this to get a compile-time error!</span>
+
+    
+    <span class="tok-typedef">Vector3</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span> x<span class="tok-op">,</span> y<span class="tok-op">,</span> z<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span> <span class="tok-op">}</span>
+
+    v<span class="tok-op">:</span> Vector3<span class="tok-op">;</span>
+    v <span class="tok-op">=</span> <span class="tok-op">.{</span><span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">4</span><span class="tok-op">,</span> <span class="tok-num">9</span><span class="tok-op">};</span>
+    print<span class="tok-op">(</span><span class="tok-str">"v is %, of type %.\n"</span><span class="tok-op">,</span> v<span class="tok-op">,</span> <span class="tok-kw">type_of</span><span class="tok-op">(</span>v<span class="tok-op">));</span>
+
+    <span class="tok-com">// The type of v will be Vector3, and then the appropriate type comparisons will be applied to the elements inside {}.</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>That's all for now!</p></div>
+<div class="lit-code"><div class="lit-lines">lines 567–587</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">main</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Simple declarations:\n"</span><span class="tok-op">);</span>
+    simple_declarations<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Procedure calls:\n"</span><span class="tok-op">);</span>
+    procedure_calls<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Downward flow:\n"</span><span class="tok-op">);</span>
+    downward_flow<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span>
+<span class="tok-dir">#import</span> <span class="tok-str">"String"</span><span class="tok-op">;</span></code></pre></div></div>
+</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/090_how_typechecking_works/090_how_typechecking_works.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/085_default_types_for_literals.html"><span class="pn-label">Previous</span>← Default Types For Literals</a></div><div><a class="next" href="../how-to/093_operator_overloading.html"><span class="pn-label">Next</span>Operator Overloading →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

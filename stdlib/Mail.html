@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Mail · Jai</title>
+<meta name="description" content="Send plain-text or HTML e-mails, with optional CC, BCC, and attachments.">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="" href="../how-to/index.html">How-To</a><a class="active" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>Standard Library</h2><ul><li><a href="../stdlib/index.html">All modules</a></li></ul><h2>Categories</h2><ul><li><a href="../stdlib/index.html#cat-core-runtime">Core &amp; Runtime <span class="side-count">16</span></a></li><li><a href="../stdlib/index.html#cat-data-structures-algorithms">Data Structures &amp; Algorithms <span class="side-count">12</span></a></li><li><a href="../stdlib/index.html#cat-strings-text">Strings &amp; Text <span class="side-count">2</span></a></li><li><a href="../stdlib/index.html#cat-files-io-networking">Files, IO &amp; Networking <span class="side-count">10</span></a></li><li><a href="../stdlib/index.html#cat-math-geometry">Math &amp; Geometry <span class="side-count">5</span></a></li><li><a href="../stdlib/index.html#cat-graphics-gpu">Graphics &amp; GPU <span class="side-count">25</span></a></li><li><a href="../stdlib/index.html#cat-audio-media">Audio &amp; Media <span class="side-count">5</span></a></li><li><a href="../stdlib/index.html#cat-platform-apis">Platform APIs <span class="side-count">15</span></a></li><li><a href="../stdlib/index.html#cat-input-windowing">Input &amp; Windowing <span class="side-count">6</span></a></li><li><a href="../stdlib/index.html#cat-concurrency">Concurrency <span class="side-count">3</span></a></li><li><a href="../stdlib/index.html#cat-compression-hashing-encoding">Compression, Hashing &amp; Encoding <span class="side-count">7</span></a></li><li><a href="../stdlib/index.html#cat-tooling-metaprogramming">Tooling &amp; Metaprogramming <span class="side-count">26</span></a></li></ul><h2>Files, IO &amp; Networking</h2><ul><li><a href="../stdlib/Curl.html">Curl</a></li><li><a href="../stdlib/executable_formats.html">Executable Formats</a></li><li><a href="../stdlib/File.html">File</a></li><li><a href="../stdlib/File_Async.html">File Async</a></li><li><a href="../stdlib/File_Utilities.html">File Utilities</a></li><li><a href="../stdlib/File_Watcher.html">File Watcher</a></li><li><a class="active" href="../stdlib/Mail.html">Mail</a></li><li><a href="../stdlib/Socket.html">Socket</a></li><li><a href="../stdlib/Text_File_Handler.html">Text File Handler</a></li><li><a href="../stdlib/Zip_File_Directory.html">Zip File Directory</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../stdlib/index.html">Stdlib</a><span class="sep">/</span><span>Mail</span></nav>
+<p class="kicker">Module · Files, IO &amp; Networking</p>
+<h1 class="page-title">Mail</h1>
+<p class="page-intro">Send plain-text or HTML e-mails, with optional CC, BCC, and attachments.</p>
+<div class="chips"><span class="chip">module: Mail</span><span class="chip">1 file</span><span class="chip">290 lines</span><span class="chip cat">7 declarations</span></div>
+<div class="module-stats"><span><b>4</b> procedures</span><span><b>3</b> types</span><span><b>0</b> globals</span><span><b>0</b> constants</span></div>
+<h2 id="api">API</h2>
+<div class="api-toolbar"><input type="search" data-decl-filter placeholder="Filter Mail declarations by name or signature…" aria-label="Filter declarations"><span class="count-note" data-decl-count>7 API declarations</span></div>
+<div class="decl-group" data-kind="procedure">
+<h2 id="procedures">Procedures <span class="count-note">4</span></h2>
+<div class="decl" id="d-get_c_email-procedure" data-search="get_c_email procedure Mail get_c_email :: (address: string) -&gt; *u8, bool"><div class="decl-head"><span class="badge proc">procedure</span><span class="decl-name"><a href="#d-get_c_email-procedure">get_c_email</a></span></div><div class="decl-sig"><code><span class="tok-def">get_c_email</span> <span class="tok-op">::</span> <span class="tok-op">(</span>address<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-op">*</span><span class="tok-kw">u8</span><span class="tok-op">,</span> <span class="tok-kw">bool</span></code></div><div class="decl-meta"><a href="../stdlib/Mail/Mail.jai.html#L240">Mail.jai:240</a></div></div><div class="decl" id="d-mail_send-procedure" data-search="mail_send procedure Mail mail_send :: (smtp: Mail_Server, msg: Mail_Message) -&gt; bool This call is blocking. Call it from a separate thread if you don&#x27;t want to block."><div class="decl-head"><span class="badge proc">procedure</span><span class="decl-name"><a href="#d-mail_send-procedure">mail_send</a></span></div><div class="decl-sig"><code><span class="tok-def">mail_send</span> <span class="tok-op">::</span> <span class="tok-op">(</span>smtp<span class="tok-op">:</span> Mail_Server<span class="tok-op">,</span> msg<span class="tok-op">:</span> Mail_Message<span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">bool</span></code></div><div class="decl-doc prose"><p>This call is blocking. Call it from a separate thread if you don't want to block.</p></div><div class="decl-meta"><a href="../stdlib/Mail/Mail.jai.html#L26">Mail.jai:26</a></div></div><div class="decl" id="d-payload_source-procedure" data-search="payload_source procedure Mail payload_source :: (ptr : *s8, size : s64, nmemb : s64, userp : *void) -&gt; s64 #c_call"><div class="decl-head"><span class="badge proc">procedure</span><span class="decl-name"><a href="#d-payload_source-procedure">payload_source</a></span></div><div class="decl-sig"><code><span class="tok-def">payload_source</span> <span class="tok-op">::</span> <span class="tok-op">(</span>ptr <span class="tok-op">:</span> <span class="tok-op">*</span><span class="tok-kw">s8</span><span class="tok-op">,</span> size <span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">,</span> nmemb <span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">,</span> userp <span class="tok-op">:</span> <span class="tok-op">*</span><span class="tok-kw">void</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">s64</span> <span class="tok-dir">#c_call</span></code></div><div class="decl-meta"><a href="../stdlib/Mail/Mail.jai.html#L260">Mail.jai:260</a></div></div><div class="decl" id="d-scramble-procedure" data-search="scramble procedure Mail scramble :: (text: string, secret: string) -&gt; string This is a stupid xor cipher. To make it reversible and only produce printable characters only alphanumeric inputs are allowed."><div class="decl-head"><span class="badge proc">procedure</span><span class="decl-name"><a href="#d-scramble-procedure">scramble</a></span></div><div class="decl-sig"><code><span class="tok-def">scramble</span> <span class="tok-op">::</span> <span class="tok-op">(</span>text<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">,</span> secret<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">string</span></code></div><div class="decl-doc prose"><p>This is a stupid xor cipher. To make it reversible and only produce printable characters only alphanumeric inputs are allowed.</p></div><div class="decl-meta"><a href="../stdlib/Mail/Mail.jai.html#L198">Mail.jai:198</a></div></div>
+</div>
+<div class="decl-group" data-kind="type">
+<h2 id="types">Types <span class="count-note">3</span></h2>
+<div class="decl" id="d-mail_message-type" data-search="Mail_Message type Mail Mail_Message :: struct"><div class="decl-head"><span class="badge type">type</span><span class="decl-name"><a href="#d-mail_message-type">Mail_Message</a></span></div><div class="decl-sig"><code><span class="tok-typedef">Mail_Message</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span></code></div><ul class="decl-members"><li>from: string</li><li>reply_to: string</li><li>to: [] string</li><li>cc: [] string</li><li>bcc: [] string</li><li>subject: string</li><li>body : string</li><li>attachments: [] string</li><li>html : bool</li></ul><div class="decl-meta"><a href="../stdlib/Mail/Mail.jai.html#L11">Mail.jai:11</a></div></div><div class="decl" id="d-mail_server-type" data-search="Mail_Server type Mail Mail_Server :: struct Send plain-text or HTML e-mails, with optional CC, BCC, and attachments."><div class="decl-head"><span class="badge type">type</span><span class="decl-name"><a href="#d-mail_server-type">Mail_Server</a></span></div><div class="decl-sig"><code><span class="tok-typedef">Mail_Server</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span></code></div><div class="decl-doc prose"><p>Send plain-text or HTML e-mails, with optional CC, BCC, and attachments.</p></div><ul class="decl-members"><li>host : string</li><li>port : int</li><li>enable_ssl : bool</li><li>username : string</li><li>password : string</li></ul><div class="decl-meta"><a href="../stdlib/Mail/Mail.jai.html#L3">Mail.jai:3</a></div></div><div class="decl" id="d-upload_context-type" data-search="Upload_Context type Mail Upload_Context :: struct"><div class="decl-head"><span class="badge type">type</span><span class="decl-name"><a href="#d-upload_context-type">Upload_Context</a></span></div><div class="decl-sig"><code><span class="tok-typedef">Upload_Context</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span></code></div><ul class="decl-members"><li>payload : string</li></ul><div class="decl-meta"><a href="../stdlib/Mail/Mail.jai.html#L256">Mail.jai:256</a></div></div>
+</div>
+
+<h2 id="files">Files</h2>
+<div class="table-wrap"><table class="file-table"><thead><tr><th>File</th><th>Lines</th><th>Size</th></tr></thead><tbody><tr><td><a href="../stdlib/Mail/Mail.jai.html">Mail.jai</a></td><td class="num">290</td><td class="num">9.2 KB</td></tr></tbody></table></div>
+<h2 id="imports">Imports</h2>
+<div class="table-wrap"><table><thead><tr><th>Kind</th><th>Path</th><th>File</th></tr></thead><tbody><tr><td><code>#import</code></td><td><a href="../stdlib/Basic.html">Basic</a></td><td>Mail.jai:286</td></tr><tr><td><code>#import</code></td><td><a href="../stdlib/String.html">String</a></td><td>Mail.jai:287</td></tr><tr><td><code>#import</code></td><td><a href="../stdlib/Curl.html">Curl</a></td><td>Mail.jai:288</td></tr><tr><td><code>#import</code></td><td><a href="../stdlib/File.html">File</a></td><td>Mail.jai:289</td></tr><tr><td><code>#import</code></td><td><a href="../stdlib/Base64.html">Base64</a></td><td>Mail.jai:290</td></tr></tbody></table></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

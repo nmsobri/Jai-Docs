@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Using Advanced · Jai</title>
+<meta name="description" content="The vanilla version of &#x27;using&#x27; tends to work very cleanly in small programs; you just use data structures, pull the names in, and there are no problems. But as your program becomes bigger, the more…">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a class="active" href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>Using Advanced</span></nav>
+<p class="kicker">Chapter 044</p>
+<h1 class="page-title">Using Advanced</h1>
+<p class="page-intro">The vanilla version of 'using' tends to work very cleanly in small programs; you just use data structures, pull the names in, and there are no problems. But as your program becomes bigger, the more data structures you use, and the more fields those structures have; thus the likelihood of a name conflict increases. If you try to 'using' two data structures that have the same name for one of their members, this would create a redeclared identifier and your program would no longer compile:</p>
+<div class="chips"><span class="chip">main.jai</span><span class="chip">656 lines</span><a class="chip cat" href="../how-to/044_using_advanced/main.jai.html">Full source</a></div>
+<h2>Files in this chapter</h2>
+<div class="table-wrap"><table class="file-table"><thead><tr><th>File</th><th>Lines</th><th>Size</th></tr></thead><tbody><tr><td><a href="../how-to/044_using_advanced/linked_lists.jai.html">linked_lists.jai</a></td><td class="num">5</td><td class="num">104 B</td></tr><tr><td><a href="../how-to/044_using_advanced/main.jai.html">main.jai</a></td><td class="num">624</td><td class="num">21.0 KB</td></tr><tr><td><a href="../how-to/044_using_advanced/trees.jai.html">trees.jai</a></td><td class="num">27</td><td class="num">581 B</td></tr></tbody></table></div>
+<p class="muted small">The main narrative is <code>main.jai</code>. Other files are loaded or imported by it.</p>
+<div class="literate">
+<div class="lit-code"><div class="lit-lines">lines 14–343</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-typedef">Vector3_With_Length</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+    <span class="tok-com">// We store length on the vector to avoid recomputing it a bunch.</span>
+    <span class="tok-com">// This is probably not a good idea for most practical applications,</span>
+    <span class="tok-com">// but here, we just want a nice name like 'length' for our example.</span>
+    x<span class="tok-op">,</span> y<span class="tok-op">,</span> z<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+    length<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-typedef">Quaternion</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+    x<span class="tok-op">,</span> y<span class="tok-op">,</span> z<span class="tok-op">,</span> w<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+
+    w <span class="tok-op">=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-def">solving_conflicts_with_except</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// The following code is in #if false because it does not work.</span>
+    <span class="tok-com">// We want this demo to compile and run by default, but we want you to be</span>
+    <span class="tok-com">// able to see the problem. Just change the line to #if true {</span>
+    <span class="tok-com">// to see the problem.</span>
+
+    <span class="tok-com">// #if true {</span>
+
+    <span class="tok-dir">#if</span> <span class="tok-kw">false</span> <span class="tok-op">{</span>
+        <span class="tok-typedef">Monolith</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+            <span class="tok-com">// This represents some Entity in our world model.</span>
+            <span class="tok-com">// For convenience, we like to 'using' the position, so we can</span>
+            <span class="tok-com">// just say m.x and so forth:</span>
+
+            <span class="tok-kw">using</span> position<span class="tok-op">:</span> Vector3_With_Length<span class="tok-op">;</span>
+
+            <span class="tok-com">// Since this is a monolith left by aliens, we also want to</span>
+            <span class="tok-com">// store the dimensions:</span>
+
+            depth  <span class="tok-op">:=</span> <span class="tok-num">1.0</span><span class="tok-op">;</span>
+            width  <span class="tok-op">:=</span> <span class="tok-num">4.0</span><span class="tok-op">;</span>
+            length <span class="tok-op">:=</span> <span class="tok-num">9.0</span><span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// If you enable the code above, you'll get an error "Redeclaration of 'length'."</span>
+    <span class="tok-com">// To solve this, you'd either have to remove the 'using' or rename Monolith.length</span>
+    <span class="tok-com">// to something awkward like _length.</span>
+
+    <span class="tok-com">// Instead, we can use some advanced features on 'using'. The first of these is the 'except'</span>
+    <span class="tok-com">// modifier, which just says, hey, if you see any of the following names, skip them:</span>
+
+    <span class="tok-com">// This code compiles fine so we don't need to #if it:</span>
+    <span class="tok-op">{</span>
+        <span class="tok-typedef">Monolith</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+            <span class="tok-kw">using</span><span class="tok-op">,</span>except<span class="tok-op">(</span>length<span class="tok-op">)</span> position<span class="tok-op">:</span> Vector3_With_Length<span class="tok-op">;</span>
+
+            <span class="tok-com">// The dimensions:</span>
+            depth  <span class="tok-op">:=</span> <span class="tok-num">1.0</span><span class="tok-op">;</span>
+            width  <span class="tok-op">:=</span> <span class="tok-num">4.0</span><span class="tok-op">;</span>
+            length <span class="tok-op">:=</span> <span class="tok-num">9.0</span><span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+
+        m<span class="tok-op">:</span> Monolith<span class="tok-op">;</span>
+        m<span class="tok-op">.</span>position <span class="tok-op">=</span> make_v3<span class="tok-op">(</span><span class="tok-num">42</span><span class="tok-op">,</span> <span class="tok-op">-</span><span class="tok-num">69</span><span class="tok-op">,</span> <span class="tok-num">105</span><span class="tok-op">);</span>
+
+        <span class="tok-com">// The 'using' lets us say m.y, m.x instead of m.position.y, etc.</span>
+        angle_in_xy <span class="tok-op">:=</span> Math<span class="tok-op">.</span>atan2<span class="tok-op">(</span>m<span class="tok-op">.</span>y<span class="tok-op">,</span> m<span class="tok-op">.</span>x<span class="tok-op">)</span> <span class="tok-op">*</span> <span class="tok-num">360</span> <span class="tok-op">/</span> Math<span class="tok-op">.</span>TAU<span class="tok-op">;</span>
+        print<span class="tok-op">(</span><span class="tok-str">"angle_in_xy is: %\n"</span><span class="tok-op">,</span> angle_in_xy<span class="tok-op">);</span>
+
+
+        print<span class="tok-op">(</span><span class="tok-str">"Monolith position, referenced directly: %, %, %\n"</span><span class="tok-op">,</span> m<span class="tok-op">.</span>x<span class="tok-op">,</span> m<span class="tok-op">.</span>y<span class="tok-op">,</span> m<span class="tok-op">.</span>z<span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"Monolith position, as struct: %\n"</span><span class="tok-op">,</span> m<span class="tok-op">.</span>position<span class="tok-op">);</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"The Monolith is: %\n"</span><span class="tok-op">,</span> m<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-op">{</span>
+        <span class="tok-com">// You can put an arbitrary number of names in the 'except' list:</span>
+
+        <span class="tok-typedef">Thing</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+            <span class="tok-kw">using</span><span class="tok-op">,</span>except<span class="tok-op">(</span>x<span class="tok-op">,</span> y<span class="tok-op">,</span> z<span class="tok-op">)</span> orientation<span class="tok-op">:</span> Quaternion<span class="tok-op">;</span>  <span class="tok-com">// This will just link w!</span>
+        <span class="tok-op">}</span>
+
+        t<span class="tok-op">:</span> Thing<span class="tok-op">;</span>
+        print<span class="tok-op">(</span><span class="tok-str">"t.w is %\n"</span><span class="tok-op">,</span> t<span class="tok-op">.</span>w<span class="tok-op">);</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"t is %\n"</span><span class="tok-op">,</span> t<span class="tok-op">);</span>
+
+        <span class="tok-com">// Uncomment the following lines to see that they don't work, because</span>
+        <span class="tok-com">// we did not import the names for x, y, or z:</span>
+
+        <span class="tok-com">// print("t.x is %\n", t.x);</span>
+        <span class="tok-com">// print("t.y is %\n", t.y);</span>
+        <span class="tok-com">// print("t.z is %\n", t.z);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-op">{</span>
+        <span class="tok-com">// Internally, the list of names in this 'except' clause is actually stored</span>
+        <span class="tok-com">// as an array of strings. If you want to list the names in this way, you can</span>
+        <span class="tok-com">// do so. Why would you ever do such a thing? We'll get to that in a minute.</span>
+        <span class="tok-com">// For now, the example:</span>
+
+        <span class="tok-typedef">Thing</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+            <span class="tok-kw">using</span><span class="tok-op">,</span>except <span class="tok-op">.[</span><span class="tok-str">"x"</span><span class="tok-op">,</span> <span class="tok-str">"y"</span><span class="tok-op">,</span> <span class="tok-str">"z"</span><span class="tok-op">]</span> orientation<span class="tok-op">:</span> Quaternion<span class="tok-op">;</span>  <span class="tok-com">// We put the names as an array literal this time!</span>
+        <span class="tok-op">}</span>
+
+        t<span class="tok-op">:</span> Thing<span class="tok-op">;</span>
+        print<span class="tok-op">(</span><span class="tok-str">"t.w is %\n"</span><span class="tok-op">,</span> t<span class="tok-op">.</span>w<span class="tok-op">);</span>
+
+        <span class="tok-com">// This does not work, on purpose:</span>
+        <span class="tok-com">// print("t.x is %\n", t.x);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-op">{</span>
+        <span class="tok-com">// So, why would you ever do such a thing?</span>
+
+        <span class="tok-com">// You might want to list the 'except' names somewhere else in the program:</span>
+
+        <span class="tok-typedef">Thing</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+            <span class="tok-kw">using</span><span class="tok-op">,</span>except SKIP_THESE orientation<span class="tok-op">:</span> Quaternion<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+
+        t<span class="tok-op">:</span> Thing<span class="tok-op">;</span>
+        print<span class="tok-op">(</span><span class="tok-str">"t.w is %\n"</span><span class="tok-op">,</span> t<span class="tok-op">.</span>w<span class="tok-op">);</span>
+
+        <span class="tok-com">// This does not work, on purpose:</span>
+        <span class="tok-com">// print("t.x is %\n", t.x);</span>
+
+        <span class="tok-com">// This code could be inserted by a metaprogram or whatever,</span>
+        <span class="tok-com">// which is why it makes sense for it to be in a different place.</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-op">{</span>
+        <span class="tok-com">// We can go one step further and define this 'except' array dynamically.</span>
+        <span class="tok-com">// The argument to 'except' just needs to be an array literal. Well, we can</span>
+        <span class="tok-com">// generate an array literal at compile-time using #run:</span>
+        <span class="tok-com">// We are going through a lot of effort below to do something dumb, but,</span>
+        <span class="tok-com">// it's just to illustrate the idea! We are dynamically generating the</span>
+        <span class="tok-com">// string literal .["x", "y", "z"] as the output of very general code.</span>
+
+        <span class="tok-def">character_to_string</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-kw">u8</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>
+            s<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">;</span>
+            s<span class="tok-op">.</span>count <span class="tok-op">=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+            s<span class="tok-op">.</span>data <span class="tok-op">=</span> alloc<span class="tok-op">(</span><span class="tok-num">1</span><span class="tok-op">);</span>
+            s<span class="tok-op">[</span><span class="tok-num">0</span><span class="tok-op">]</span> <span class="tok-op">=</span> x<span class="tok-op">;</span>
+
+            <span class="tok-kw">return</span> s<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+
+        <span class="tok-def">SKIP_THESE_ALSO</span> <span class="tok-op">::</span> <span class="tok-dir">#run</span> <span class="tok-op">-&gt;</span> <span class="tok-op">[]</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>
+            c0 <span class="tok-op">:=</span> <span class="tok-dir">#char</span> <span class="tok-str">"a"</span><span class="tok-op">;</span>
+            c1 <span class="tok-op">:=</span> <span class="tok-dir">#char</span> <span class="tok-str">"z"</span><span class="tok-op">;</span>
+
+            result<span class="tok-op">:</span> <span class="tok-op">[..]</span> <span class="tok-kw">string</span><span class="tok-op">;</span>
+            <span class="tok-kw">for</span> c<span class="tok-op">:</span> c0<span class="tok-op">..</span>c1 <span class="tok-op">{</span>
+                <span class="tok-kw">if</span> c <span class="tok-op">&gt;=</span> <span class="tok-dir">#char</span> <span class="tok-str">"x"</span>  array_add<span class="tok-op">(*</span>result<span class="tok-op">,</span> character_to_string<span class="tok-op">(</span><span class="tok-kw">cast</span><span class="tok-op">(</span><span class="tok-kw">u8</span><span class="tok-op">)</span> c<span class="tok-op">));</span>
+            <span class="tok-op">}</span>
+
+            <span class="tok-com">// This gets printed at compile-time; you can look for it in the compiler output:</span>
+            print<span class="tok-op">(</span><span class="tok-str">"SKIP_THESE is returning: %\n"</span><span class="tok-op">,</span> result<span class="tok-op">);</span>
+
+            <span class="tok-kw">return</span> result<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+
+        <span class="tok-typedef">Thing</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+            <span class="tok-kw">using</span><span class="tok-op">,</span>except SKIP_THESE_ALSO orientation<span class="tok-op">:</span> Quaternion<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+
+        t<span class="tok-op">:</span> Thing<span class="tok-op">;</span>
+        print<span class="tok-op">(</span><span class="tok-str">"t.w is %\n"</span><span class="tok-op">,</span> t<span class="tok-op">.</span>w<span class="tok-op">);</span>
+
+        <span class="tok-com">// This does not work, on purpose:</span>
+        <span class="tok-com">// print("t.x is %\n", t.x);</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">solving_conflicts_with_only</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// In addition to 'except', we have another modifier, 'only'.</span>
+    <span class="tok-com">// It does what it sounds like: It will make the 'using' only import</span>
+    <span class="tok-com">// names that are in the name list, ignoring everything else.</span>
+
+    <span class="tok-com">// Here's a repeat of one of our earlier examples:</span>
+    <span class="tok-op">{</span>
+        <span class="tok-typedef">Thing</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+            <span class="tok-kw">using</span><span class="tok-op">,</span>only<span class="tok-op">(</span>w<span class="tok-op">,</span> y<span class="tok-op">)</span> orientation<span class="tok-op">:</span> Quaternion<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+
+        t<span class="tok-op">:</span> Thing<span class="tok-op">;</span>
+        print<span class="tok-op">(</span><span class="tok-str">"t.w is %\n"</span><span class="tok-op">,</span> t<span class="tok-op">.</span>w<span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"t.y is %\n"</span><span class="tok-op">,</span> t<span class="tok-op">.</span>y<span class="tok-op">);</span>
+
+        <span class="tok-com">// This does not work, on purpose:</span>
+        <span class="tok-com">// print("t.x is %\n", t.x);</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-op">{</span>
+        <span class="tok-com">// As with 'except', these names are an array of strings, and you can</span>
+        <span class="tok-com">// use array literals that are either statically listed in your program</span>
+        <span class="tok-com">// or that you generate at compile-time.</span>
+
+        <span class="tok-com">// Let's do a compile-time example that's slightly more sophisticated:</span>
+        <span class="tok-com">// We'll make a function that returns an array of all the names that</span>
+        <span class="tok-com">// conflict between two data types.</span>
+
+        <span class="tok-def">conflicting_names</span> <span class="tok-op">::</span> <span class="tok-op">(</span>a<span class="tok-op">:</span> <span class="tok-op">*</span>Type_Info_Struct<span class="tok-op">,</span> b<span class="tok-op">:</span> <span class="tok-op">*</span>Type_Info_Struct<span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-op">[]</span> <span class="tok-kw">string</span> <span class="tok-op">{</span>
+            <span class="tok-com">// For each member in a, see if there is a member of the same name in b.</span>
+            <span class="tok-com">// If there are, put that name into the results list.</span>
+
+            results<span class="tok-op">:</span> <span class="tok-op">[..]</span> <span class="tok-kw">string</span><span class="tok-op">;</span>
+
+            <span class="tok-kw">for</span> ma<span class="tok-op">:</span> a<span class="tok-op">.</span>members <span class="tok-op">{</span>
+                <span class="tok-kw">for</span> mb<span class="tok-op">:</span> b<span class="tok-op">.</span>members <span class="tok-op">{</span>
+                    <span class="tok-kw">if</span> ma<span class="tok-op">.</span>name <span class="tok-op">==</span> mb<span class="tok-op">.</span>name <span class="tok-op">{</span>
+                        array_add<span class="tok-op">(*</span>results<span class="tok-op">,</span> ma<span class="tok-op">.</span>name<span class="tok-op">);</span>
+                        <span class="tok-kw">continue</span> ma<span class="tok-op">;</span>  <span class="tok-com">// Go on to the next member of a.</span>
+                    <span class="tok-op">}</span>
+                <span class="tok-op">}</span>
+            <span class="tok-op">}</span>
+
+            <span class="tok-kw">return</span> results<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+
+
+        <span class="tok-com">// Let's define some data types on which we can run conflicting_names().</span>
+
+        <span class="tok-typedef">Person</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+            name<span class="tok-op">:</span>         <span class="tok-kw">string</span><span class="tok-op">;</span>
+            address<span class="tok-op">:</span>      <span class="tok-kw">string</span><span class="tok-op">;</span>
+            phone_number<span class="tok-op">:</span> <span class="tok-op">[</span><span class="tok-num">9</span><span class="tok-op">]</span> <span class="tok-kw">u8</span><span class="tok-op">;</span>
+            year_born<span class="tok-op">:</span>    <span class="tok-kw">int</span><span class="tok-op">;</span>
+            month_born<span class="tok-op">:</span>   <span class="tok-kw">int</span><span class="tok-op">;</span>
+            day_born<span class="tok-op">:</span>     <span class="tok-kw">int</span><span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+
+        <span class="tok-typedef">Business</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+            name<span class="tok-op">:</span>           <span class="tok-kw">string</span><span class="tok-op">;</span>
+
+            annual_revenue<span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">;</span>
+            stock_symbol<span class="tok-op">:</span>   <span class="tok-kw">string</span><span class="tok-op">;</span>
+
+            phone_number<span class="tok-op">:</span>   <span class="tok-op">[</span><span class="tok-num">9</span><span class="tok-op">]</span> <span class="tok-kw">u8</span><span class="tok-op">;</span>
+            address<span class="tok-op">:</span>        <span class="tok-kw">string</span><span class="tok-op">;</span>
+
+            number_of_employees<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+
+        conflicting <span class="tok-op">:=</span> conflicting_names<span class="tok-op">(</span><span class="tok-kw">type_info</span><span class="tok-op">(</span>Person<span class="tok-op">),</span> <span class="tok-kw">type_info</span><span class="tok-op">(</span>Business<span class="tok-op">));</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"conflicting between Person and Business: %\n"</span><span class="tok-op">,</span> conflicting<span class="tok-op">);</span>
+
+        <span class="tok-com">// (To keep the example simple, we have ignored</span>
+        <span class="tok-com">// whether these types have 'usings' in them themselves, though</span>
+        <span class="tok-com">// that is not much harder).</span>
+
+        <span class="tok-op">{</span>
+            <span class="tok-com">// Now we know that our conflicting_names() works, so we can employ</span>
+            <span class="tok-com">// it in a #using.</span>
+
+            <span class="tok-typedef">Business_Owner_Info</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+                <span class="tok-kw">using</span> person<span class="tok-op">:</span> Person<span class="tok-op">;</span>
+                <span class="tok-kw">using</span><span class="tok-op">,</span>except <span class="tok-dir">#run</span> conflicting_names<span class="tok-op">(</span><span class="tok-kw">type_info</span><span class="tok-op">(</span>Person<span class="tok-op">),</span> <span class="tok-kw">type_info</span><span class="tok-op">(</span>Business<span class="tok-op">))</span> business<span class="tok-op">:</span> Business<span class="tok-op">;</span>
+            <span class="tok-op">}</span>
+
+            info<span class="tok-op">:</span> Business_Owner_Info<span class="tok-op">;</span>
+
+            print<span class="tok-op">(</span><span class="tok-str">"info: %\n"</span><span class="tok-op">,</span> info<span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+
+        <span class="tok-op">{</span>
+            <span class="tok-com">// Let's make it slightly more convenient to call by</span>
+            <span class="tok-com">// providing this overload. We'll explain why this works later on;</span>
+            <span class="tok-com">// for now, you can just see that it lets us write Person and Business</span>
+            <span class="tok-com">// directly, instead of type_info(Person) and type_info(Business):</span>
+
+            <span class="tok-def">conflicting_names</span> <span class="tok-op">::</span> <span class="tok-op">(</span>ta<span class="tok-op">:</span> <span class="tok-kw">Type</span><span class="tok-op">,</span> tb<span class="tok-op">:</span> <span class="tok-kw">Type</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> <span class="tok-op">[]</span> <span class="tok-kw">string</span> <span class="tok-dir">#expand</span> <span class="tok-op">{</span>
+                <span class="tok-kw">return</span> conflicting_names<span class="tok-op">(</span><span class="tok-kw">type_info</span><span class="tok-op">(</span>ta<span class="tok-op">),</span> <span class="tok-kw">type_info</span><span class="tok-op">(</span>tb<span class="tok-op">));</span>
+            <span class="tok-op">}</span>
+
+            <span class="tok-typedef">Business_Owner_Info</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+                <span class="tok-kw">using</span> person<span class="tok-op">:</span> Person<span class="tok-op">;</span>
+                <span class="tok-kw">using</span><span class="tok-op">,</span>except <span class="tok-dir">#run</span> conflicting_names<span class="tok-op">(</span>Person<span class="tok-op">,</span> Business<span class="tok-op">)</span> business<span class="tok-op">:</span> Business<span class="tok-op">;</span> <span class="tok-com">// Cleaner!</span>
+            <span class="tok-op">}</span>
+
+            info<span class="tok-op">:</span> Business_Owner_Info<span class="tok-op">;</span>
+
+            print<span class="tok-op">(</span><span class="tok-str">"info: %\n"</span><span class="tok-op">,</span> info<span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+
+        <span class="tok-com">/* Incomplete: We should be able to do this version, but can't yet:</span>
+<span class="tok-com">        {</span>
+<span class="tok-com">            Conflicting :: (ta: Type, tb: Type) -&gt; [] string #expand {</span>
+<span class="tok-com">                return #run conflicting_names(type_info(ta), type_info(tb));</span>
+<span class="tok-com">            }</span>
+<span class="tok-com"></span>
+<span class="tok-com">            Business_Owner_Info :: struct {</span>
+<span class="tok-com">                using person: Person;</span>
+<span class="tok-com">                using,except Conflicting(Person, Business) business: Business; // Cleaner!</span>
+<span class="tok-com">            }</span>
+<span class="tok-com"></span>
+<span class="tok-com">            info: Business_Owner_Info;</span>
+<span class="tok-com"></span>
+<span class="tok-com">            print("info: %\n", info);</span>
+<span class="tok-com">        }</span>
+<span class="tok-com">        */</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-def">inside_procedures</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// As you know, 'using' isn't just for data structures; you can use it on</span>
+    <span class="tok-com">// procedure parameters or inside the bodies of procedures. These features</span>
+    <span class="tok-com">// work in all forms of 'using':</span>
+
+    <span class="tok-def">f</span> <span class="tok-op">::</span> <span class="tok-op">(</span><span class="tok-kw">using</span> v<span class="tok-op">:</span> Vector3_With_Length<span class="tok-op">,</span> <span class="tok-kw">using</span><span class="tok-op">,</span>except<span class="tok-op">(</span>x<span class="tok-op">,</span>y<span class="tok-op">,</span>z<span class="tok-op">)</span> q<span class="tok-op">:</span> Quaternion<span class="tok-op">)</span> <span class="tok-op">{</span>
+        print<span class="tok-op">(</span><span class="tok-str">"x is %; w is %\n"</span><span class="tok-op">,</span> x<span class="tok-op">,</span> w<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    v <span class="tok-op">:=</span> make_v3<span class="tok-op">(</span><span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">,</span> <span class="tok-num">9</span><span class="tok-op">);</span>
+    q<span class="tok-op">:</span> Quaternion<span class="tok-op">;</span>
+
+    f<span class="tok-op">(</span>v<span class="tok-op">,</span> q<span class="tok-op">);</span>
+
+
+    <span class="tok-def">g</span> <span class="tok-op">::</span> <span class="tok-op">(</span><span class="tok-kw">using</span> v<span class="tok-op">:</span> Vector3_With_Length<span class="tok-op">)</span> <span class="tok-op">{</span>
+        q<span class="tok-op">:</span> Quaternion<span class="tok-op">;</span>
+
+        <span class="tok-kw">using</span><span class="tok-op">,</span>only<span class="tok-op">(</span>w<span class="tok-op">)</span> q<span class="tok-op">;</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"x is %; w is %\n"</span><span class="tok-op">,</span> x<span class="tok-op">,</span> w<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+
+    g<span class="tok-op">(</span>v<span class="tok-op">);</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>Another time that name conflicts can easily occur is when #importing modules.</p>
+<p>@Incomplete: We can turn this back to a single-file module when #import,string is more streamlined. Right now the problem is we have to put a fricking string literal every single time we import anything.</p>
+<p>linked_lists.jai defines a type called "Node":</p></div>
+<div class="lit-code"><div class="lit-lines">lines 351–352</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-dir">#import</span><span class="tok-op">,</span>file <span class="tok-str">"linked_lists.jai"</span><span class="tok-op">;</span></code></pre></div></div>
+<div class="lit-prose"><p>Here we are going to #import "trees.jai" in a few different ways; change the value of IMPORT_METHOD to control how it goes.</p></div>
+<div class="lit-code"><div class="lit-lines">lines 356–554</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">IMPORT_METHOD</span> <span class="tok-op">::</span> <span class="tok-num">2</span><span class="tok-op">;</span>
+
+<span class="tok-dir">#if</span> IMPORT_METHOD <span class="tok-op">==</span> <span class="tok-num">0</span> <span class="tok-op">{</span>
+    <span class="tok-com">// If we just import trees.jai, it will cause a redeclared identifier,</span>
+    <span class="tok-com">// because it also defines a type called "Node" (change IMPORT_METHOD</span>
+    <span class="tok-com">// to 0 to see this compilation failure.)</span>
+
+    <span class="tok-dir">#import</span><span class="tok-op">,</span>file <span class="tok-str">"trees.jai"</span><span class="tok-op">;</span>
+
+    <span class="tok-def">importing_modules</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+        <span class="tok-com">// We won't ever get to the point where we can run anything, so this is empty.</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span> <span class="tok-kw">else</span> <span class="tok-dir">#if</span> IMPORT_METHOD <span class="tok-op">==</span> <span class="tok-num">1</span> <span class="tok-op">{</span>
+    <span class="tok-com">// A classic way to avoid name conflicts is to avoid 'using' all the names</span>
+    <span class="tok-com">// (which happens by default in a bare #import). By binding a name to the #import,</span>
+    <span class="tok-com">// we can avoid using all the names, and then rebind the names you want to use</span>
+    <span class="tok-com">// manually. This works, but can become tedious if you want to use a lot of names!</span>
+
+    <span class="tok-def">Trees</span> <span class="tok-op">::</span> <span class="tok-dir">#import</span><span class="tok-op">,</span>file <span class="tok-str">"trees.jai"</span><span class="tok-op">;</span>
+    <span class="tok-def">Tree_Node</span>  <span class="tok-op">::</span> Trees<span class="tok-op">.</span>Node<span class="tok-op">;</span>
+    <span class="tok-def">find_tree</span>  <span class="tok-op">::</span> Trees<span class="tok-op">.</span>find<span class="tok-op">;</span>
+    <span class="tok-def">print_tree</span> <span class="tok-op">::</span> Trees<span class="tok-op">.</span>print_tree<span class="tok-op">;</span>
+
+    <span class="tok-def">importing_modules</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+        node<span class="tok-op">:</span> Node<span class="tok-op">;</span>
+        tree_node<span class="tok-op">:</span> Tree_Node<span class="tok-op">;</span>
+        print<span class="tok-op">(</span><span class="tok-str">"node: %\n"</span><span class="tok-op">,</span> node<span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"tree_node: %\n"</span><span class="tok-op">,</span> tree_node<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span> <span class="tok-kw">else</span> <span class="tok-dir">#if</span> IMPORT_METHOD <span class="tok-op">==</span> <span class="tok-num">2</span> <span class="tok-op">{</span>
+    <span class="tok-com">// We can use 'using,except' or 'using,only' on a named import to avoid the need</span>
+    <span class="tok-com">// to bind individual names for everything we want to use.</span>
+    <span class="tok-com">// We can still bind Tree_Node, which is the thing that would otherwise conflict.</span>
+
+    <span class="tok-kw">using</span><span class="tok-op">,</span>except<span class="tok-op">(</span>Node<span class="tok-op">)</span> <span class="tok-def">Trees</span> <span class="tok-op">::</span> <span class="tok-dir">#import</span><span class="tok-op">,</span>file <span class="tok-str">"trees.jai"</span><span class="tok-op">;</span>
+    <span class="tok-def">Tree_Node</span> <span class="tok-op">::</span> Trees<span class="tok-op">.</span>Node<span class="tok-op">;</span>
+
+    <span class="tok-com">// We got find_tree and print_tree automatically, so we don't need to manually bind them.</span>
+
+    <span class="tok-def">importing_modules</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+        node<span class="tok-op">:</span> Node<span class="tok-op">;</span>
+        tree_node<span class="tok-op">:</span> Tree_Node<span class="tok-op">;</span>
+        print<span class="tok-op">(</span><span class="tok-str">"node: %\n"</span><span class="tok-op">,</span> node<span class="tok-op">);</span>
+        print<span class="tok-op">(</span><span class="tok-str">"tree_node: %\n"</span><span class="tok-op">,</span> tree_node<span class="tok-op">);</span>
+
+        print_tree<span class="tok-op">(*</span>tree_node<span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span>
+
+
+<span class="tok-def">using_map</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-com">// Because this programming language uses compile-time execution so heavily,</span>
+    <span class="tok-com">// and because it's nutty and fun to do things this way, we provide a more-general</span>
+    <span class="tok-com">// way of controlling imported names that is very general and versatile:</span>
+    <span class="tok-com">// you define a function that maps old names to new names, and that function</span>
+    <span class="tok-com">// gets called at compile-time when names are imported:</span>
+
+
+    <span class="tok-typedef">Procs</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        Clear         <span class="tok-op">:</span> <span class="tok-op">*</span><span class="tok-kw">void</span><span class="tok-op">;</span>
+        PushMatrix    <span class="tok-op">:</span> <span class="tok-op">*</span><span class="tok-kw">void</span><span class="tok-op">;</span>
+        PopMatrix     <span class="tok-op">:</span> <span class="tok-op">*</span><span class="tok-kw">void</span><span class="tok-op">;</span>
+        TexSubImage2D <span class="tok-op">:</span> <span class="tok-op">*</span><span class="tok-kw">void</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-def">prefix_with_gl</span> <span class="tok-op">::</span> <span class="tok-op">(</span>names<span class="tok-op">:</span> <span class="tok-op">[]</span> <span class="tok-kw">string</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-kw">for</span> <span class="tok-op">*</span> names <span class="tok-op">{</span>
+            new_name <span class="tok-op">:=</span> tprint<span class="tok-op">(</span><span class="tok-str">"gl%"</span><span class="tok-op">,</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-kw">it</span><span class="tok-op">);</span>
+            <span class="tok-op">&lt;&lt;</span> <span class="tok-kw">it</span> <span class="tok-op">=</span> new_name<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-kw">using</span><span class="tok-op">,</span>map<span class="tok-op">(</span>prefix_with_gl<span class="tok-op">)</span> procs<span class="tok-op">:</span> Procs<span class="tok-op">;</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"glClear is: %\n"</span><span class="tok-op">,</span> glClear<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"glPushMatrix is: %\n"</span><span class="tok-op">,</span> glPushMatrix<span class="tok-op">);</span>
+
+
+    <span class="tok-com">// Here we have taken a set of variables inside a struct</span>
+    <span class="tok-com">// and added the 'gl' prefix onto each. If you are making some</span>
+    <span class="tok-com">// bindings for a C-style library that has very defensive naming</span>
+    <span class="tok-com">// with prefixes all over the place (which is necessary in C</span>
+    <span class="tok-com">// because of the lack of namespace control), it may be better</span>
+    <span class="tok-com">// to define the names without prefixes, since the user can import it and add the</span>
+    <span class="tok-com">// prefixes if they want them, someone else can run without prefixes,</span>
+    <span class="tok-com">// a third person can import it as 'gl' and do gl.Clear, and so forth.</span>
+
+
+    <span class="tok-com">// Because the 'map' argument is an arbitrary procedure, clearly</span>
+    <span class="tok-com">// you can do all kinds of crazy things with it. You can pick individual</span>
+    <span class="tok-com">// names to remap while leaving others alone; if you want to prevent</span>
+    <span class="tok-com">// an identifier from being imported, just set that one to the empty string.</span>
+
+    <span class="tok-com">// Here's such an example:</span>
+
+    <span class="tok-typedef">Business</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        name<span class="tok-op">:</span>           <span class="tok-kw">string</span><span class="tok-op">;</span>
+
+        annual_revenue<span class="tok-op">:</span> <span class="tok-kw">s64</span><span class="tok-op">;</span>
+        stock_symbol<span class="tok-op">:</span>   <span class="tok-kw">string</span><span class="tok-op">;</span>
+
+        phone_number<span class="tok-op">:</span>   <span class="tok-op">[</span><span class="tok-num">9</span><span class="tok-op">]</span> <span class="tok-kw">u8</span><span class="tok-op">;</span>
+        address<span class="tok-op">:</span>        <span class="tok-kw">string</span><span class="tok-op">;</span>
+
+        number_of_employees<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-def">silly</span> <span class="tok-op">::</span> <span class="tok-op">(</span>names<span class="tok-op">:</span> <span class="tok-op">[]</span> <span class="tok-kw">string</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-def">String</span> <span class="tok-op">::</span> <span class="tok-dir">#import</span> <span class="tok-str">"String"</span><span class="tok-op">;</span>
+        <span class="tok-kw">for</span> <span class="tok-op">*</span> names <span class="tok-op">{</span>
+            old <span class="tok-op">:=</span> <span class="tok-kw">it</span><span class="tok-op">.*;</span>
+            <span class="tok-kw">if</span> String<span class="tok-op">.</span>contains<span class="tok-op">(</span>old<span class="tok-op">,</span> <span class="tok-str">"revenue"</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+                <span class="tok-kw">it</span><span class="tok-op">.*</span> <span class="tok-op">=</span> <span class="tok-str">""</span><span class="tok-op">;</span>  <span class="tok-com">// Reject this import because we don't believe in money in the bounteous Communist future.</span>
+                <span class="tok-kw">continue</span><span class="tok-op">;</span>
+            <span class="tok-op">}</span>
+
+            <span class="tok-kw">if</span> old <span class="tok-op">==</span> <span class="tok-str">"number_of_employees"</span> <span class="tok-op">{</span>
+                <span class="tok-kw">it</span><span class="tok-op">.*</span> <span class="tok-op">=</span> <span class="tok-str">"wage_slaves"</span><span class="tok-op">;</span>
+                <span class="tok-kw">continue</span><span class="tok-op">;</span>
+            <span class="tok-op">}</span>
+
+            <span class="tok-com">// Copy each name so we can change underscore to X.</span>
+            <span class="tok-com">// (If you want to be fast, you wouldn't copy anything you don't need to modify.)</span>
+            new <span class="tok-op">:=</span> copy_string<span class="tok-op">(</span>old<span class="tok-op">,,</span> allocator<span class="tok-op">=</span>temp<span class="tok-op">);</span>
+            <span class="tok-kw">for</span> <span class="tok-num">0</span><span class="tok-op">..</span>new<span class="tok-op">.</span>count<span class="tok-op">-</span><span class="tok-num">1</span> <span class="tok-op">{</span>
+                <span class="tok-kw">if</span> new<span class="tok-op">[</span><span class="tok-kw">it</span><span class="tok-op">]</span> <span class="tok-op">==</span> <span class="tok-dir">#char</span> <span class="tok-str">"_"</span>  new<span class="tok-op">[</span><span class="tok-kw">it</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-dir">#char</span> <span class="tok-str">"X"</span><span class="tok-op">;</span>
+            <span class="tok-op">}</span>
+
+            <span class="tok-kw">it</span><span class="tok-op">.*</span> <span class="tok-op">=</span> new<span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-kw">using</span><span class="tok-op">,</span>map<span class="tok-op">(</span>silly<span class="tok-op">)</span> business<span class="tok-op">:</span> Business<span class="tok-op">;</span>
+
+    <span class="tok-com">// Now we can use the following fields:</span>
+
+    name <span class="tok-op">=</span> <span class="tok-str">"Omni Consumer Products"</span><span class="tok-op">;</span>
+
+    <span class="tok-com">// We didn't import 'annual_revenue' into this scope, so we must explicitly dereference.</span>
+    business<span class="tok-op">.</span>annual_revenue <span class="tok-op">=</span> <span class="tok-num">69_105</span><span class="tok-op">;</span>
+    <span class="tok-com">// Uncomment this to see it fail:</span>
+    <span class="tok-com">// annual_revenue = 69_105;</span>
+
+    stockXsymbol <span class="tok-op">=</span> <span class="tok-str">"$OCP"</span><span class="tok-op">;</span>
+
+    phoneXnumber<span class="tok-op">[</span><span class="tok-num">3</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-num">69</span><span class="tok-op">;</span>
+    address <span class="tok-op">=</span> <span class="tok-str">"6980 Mulholland Dr."</span><span class="tok-op">;</span>
+    wage_slaves <span class="tok-op">=</span> <span class="tok-num">1_000_000_000</span><span class="tok-op">;</span>
+
+    <span class="tok-com">// Let's show that all these assignments worked:</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Our Business is: %\n"</span><span class="tok-op">,</span> business<span class="tok-op">);</span>
+
+
+    <span class="tok-com">//</span>
+    <span class="tok-com">// Let's talk about some implementation details of the name-remapping procedure.</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// You can see in these examples that we are overwriting the individual strings</span>
+    <span class="tok-com">// in the 'names' argument. If you're new to the language this might seem weird</span>
+    <span class="tok-com">// or illegal, but it isn't. Keep in mind that [] T is basically just a struct</span>
+    <span class="tok-com">// with two members, and the array elements are held on the other side of a pointer.</span>
+    <span class="tok-com">// So we can destructively modify them without violating any invariants about</span>
+    <span class="tok-com">// parameters being immutable.</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// This may not in general be good practice, but in this case I decided to go this way</span>
+    <span class="tok-com">// because it does not require the procedure to allocate additional memory for</span>
+    <span class="tok-com">// the array element storage. (We could have made it so that you return an array</span>
+    <span class="tok-com">// of equal length to the input array, but you would have to dynamically allocate</span>
+    <span class="tok-com">// that, and that is a little more resource-intensive, but maybe not by much.)</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// Speaking of dynamic allocation, you may ask, what does the lifetime need to be</span>
+    <span class="tok-com">// of the strings that we put into 'names'? Well, they need to live at least past</span>
+    <span class="tok-com">// the return from the function, but you will want to free them later on (if</span>
+    <span class="tok-com">// necessary) since the compiler makes its own copies internally. In the examples</span>
+    <span class="tok-com">// above, sometimes I just used string literals, and sometimes I use Temporary_Storage.</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// One more thing that is very important: You'll note that I am overwriting the</span>
+    <span class="tok-com">// 'string'-typed members of 'names', but I am not destructively modifying</span>
+    <span class="tok-com">// the contents of any string passed to me by the compiler. Instead, I am just</span>
+    <span class="tok-com">// dropping new strings into the array on top of the old ones. If you destructively</span>
+    <span class="tok-com">// modify what the compiler gives you, you will encounter unpredictable results.</span>
+    <span class="tok-com">// Your program is invalid if it does such a thing. (In future versions of the</span>
+    <span class="tok-com">// compiler, the strings you get may be read-only, but right now this is</span>
+    <span class="tok-com">// inconvenient structurally and performance-wise, so they are writable.)</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// (And as regards this last point, maybe overwriting the strings in the array</span>
+    <span class="tok-com">// just muddles the issue about what's legal, and we should just return strings</span>
+    <span class="tok-com">// after all.)</span>
+    <span class="tok-com">//</span>
+
+    <span class="tok-com">//</span>
+    <span class="tok-com">// If your map function returns names that are not legal identifiers in this language,</span>
+    <span class="tok-com">// for now we just let that happen, and you just won't be able to use those names.</span>
+    <span class="tok-com">// (We could check for such errors, but this takes a little time, so for now we are</span>
+    <span class="tok-com">// opting not to do it.)</span>
+    <span class="tok-com">//</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>There's one final note to mention here, for experts, or people aspiring to be experts. It's about deduplication.</p>
+<p>When you #import a module from multiple files, just like this:</p>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code>   <span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span></code></pre></div>
+<p>As we discuss in the #import how_to, it gets automatically deduplicated, so that we only spend CPU time importing the module once, and we don't generate name conflicts.</p>
+<p>When you employ a bare 'using' on a named import, the same deduplication happens; so you can do the following thing multiple times, and nothing bad happens:</p>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code>   <span class="tok-kw">using</span> <span class="tok-def">Basic</span> <span class="tok-op">::</span> <span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span></code></pre></div>
+<p>However, once the 'using' has modifiers, we simply don't deduplicate, so doing the same thing more than once will probably be bad. (Though multiple usings that don't conflict will be fine.) This is simpler than making up some weird rules about when two usings match or don't match, for the purposes of deduplication. So if you do this, you can only do it once per target namespace:</p>
+<div class="md-code"><div class="md-code-lang">jai</div><pre><code>   <span class="tok-kw">using</span><span class="tok-op">,</span>except<span class="tok-op">(</span>Cowabunga<span class="tok-op">)</span> <span class="tok-def">Basic</span> <span class="tok-op">::</span> <span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span></code></pre></div>
+<p>Another note is that the names in 'only' and 'except' do not actually need to exist in the code being used.</p></div>
+<div class="lit-code"><div class="lit-lines">lines 582–621</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">main</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"--- Solving Conflicts with Except ---\n"</span><span class="tok-op">);</span>
+    solving_conflicts_with_except<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"--- Solving Conflicts with Only ---\n"</span><span class="tok-op">);</span>
+    solving_conflicts_with_only<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"--- Inside Procedures ---\n"</span><span class="tok-op">);</span>
+    inside_procedures<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"--- Importing Modules ---\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"IMPORT_METHOD is %.\n"</span><span class="tok-op">,</span> IMPORT_METHOD<span class="tok-op">);</span>
+    importing_modules<span class="tok-op">();</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"--- Map ---\n"</span><span class="tok-op">);</span>
+    using_map<span class="tok-op">();</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">Math</span> <span class="tok-op">::</span> <span class="tok-dir">#import</span> <span class="tok-str">"Math"</span><span class="tok-op">;</span>
+<span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span>
+
+
+<span class="tok-def">make_v3</span> <span class="tok-op">::</span> <span class="tok-op">(</span>x<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">,</span> y<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">,</span> z<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">)</span> <span class="tok-op">-&gt;</span> Vector3_With_Length <span class="tok-op">{</span>
+    result<span class="tok-op">:</span> Vector3_With_Length<span class="tok-op">;</span>
+
+    result<span class="tok-op">.</span>x <span class="tok-op">=</span> x<span class="tok-op">;</span>
+    result<span class="tok-op">.</span>y <span class="tok-op">=</span> y<span class="tok-op">;</span>
+    result<span class="tok-op">.</span>z <span class="tok-op">=</span> z<span class="tok-op">;</span>
+    result<span class="tok-op">.</span>length <span class="tok-op">=</span> Math<span class="tok-op">.</span>sqrt<span class="tok-op">(</span>x<span class="tok-op">*</span>x <span class="tok-op">+</span> y<span class="tok-op">*</span>y <span class="tok-op">+</span> z<span class="tok-op">*</span>z<span class="tok-op">);</span>
+
+    <span class="tok-kw">return</span> result<span class="tok-op">;</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>Imagine SKIP_THESE is declared somewhere else, possibly in another file:</p></div>
+<div class="lit-code"><div class="lit-lines">lines 623–625</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">SKIP_THESE</span> <span class="tok-op">::</span> <span class="tok-kw">string</span><span class="tok-op">.[</span><span class="tok-str">"x"</span><span class="tok-op">,</span> <span class="tok-str">"y"</span><span class="tok-op">,</span> <span class="tok-str">"z"</span><span class="tok-op">];</span></code></pre></div></div>
+</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/044_using_advanced/main.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/042_using.html"><span class="pn-label">Previous</span>← Using</a></div><div><a class="next" href="../how-to/050_this.html"><span class="pn-label">Next</span>This →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151a" media="(prefers-color-scheme: dark)">
+<title>Structs · Jai</title>
+<meta name="description" content="XXX Incomplete: Talk about structs having a namespace.">
+<script>
+(function () {
+  var theme = null;
+  try {
+    var saved = localStorage.getItem("jai-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (e) {}
+  if (!theme) {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html" aria-label="Jai documentation home">
+    <span class="brand-mark">jai</span>
+    <span class="brand-sub">language &amp; library</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav"><a class="active" href="../how-to/index.html">How-To</a><a class="" href="../stdlib/index.html">Stdlib</a><a class="" href="../examples/index.html">Examples</a><a class="" href="../reference/index.html">Reference</a><a class="" href="../search.html">Search</a></nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar"><h2>How-To Book</h2><ul><li><a href="../how-to/index.html">All chapters</a></li></ul><h2>Start Here</h2><ul><li><a href="../how-to/001_first.html"><span class="side-num">001</span>Your First Program</a></li><li><a href="../how-to/002_number_types.html"><span class="side-num">002</span>Number Types</a></li><li><a href="../how-to/003_booleans.html"><span class="side-num">003</span>Booleans</a></li><li><a href="../how-to/004_arrays.html"><span class="side-num">004</span>Arrays</a></li><li><a href="../how-to/005_strings.html"><span class="side-num">005</span>Strings</a></li><li><a class="active" href="../how-to/006_structs.html"><span class="side-num">006</span>Structs</a></li><li><a href="../how-to/007_struct_literals.html"><span class="side-num">007</span>Struct Literals</a></li><li><a href="../how-to/008_types.html"><span class="side-num">008</span>Types</a></li><li><a href="../how-to/010_calling_procedures.html"><span class="side-num">010</span>Calling Procedures</a></li><li><a href="../how-to/011_context.html"><span class="side-num">011</span>Context</a></li><li><a href="../how-to/012_temporary_storage.html"><span class="side-num">012</span>Temporary Storage</a></li><li><a href="../how-to/013_enums.html"><span class="side-num">013</span>Enums</a></li><li><a href="../how-to/014_enum_unary_dot.html"><span class="side-num">014</span>Enum Unary Dot</a></li><li><a href="../how-to/015_array_literals.html"><span class="side-num">015</span>Array Literals</a></li><li><a href="../how-to/018_print_functions.html"><span class="side-num">018</span>Print Functions</a></li><li><a href="../how-to/019_looping.html"><span class="side-num">019</span>Looping</a></li><li><a href="../how-to/020_type_info.html"><span class="side-num">020</span>Type Info</a></li><li><a href="../how-to/022_if.html"><span class="side-num">022</span>If</a></li><li><a href="../how-to/025_ifx.html"><span class="side-num">025</span>Ifx</a></li><li><a href="../how-to/027_if_case.html"><span class="side-num">027</span>If Case</a></li><li><a href="../how-to/030_any.html"><span class="side-num">030</span>Any</a></li></ul><h2>Types &amp; Language</h2><ul><li><a href="../how-to/040_import_and_load.html"><span class="side-num">040</span>Import and Load</a></li><li><a href="../how-to/042_using.html"><span class="side-num">042</span>Using</a></li><li><a href="../how-to/044_using_advanced.html"><span class="side-num">044</span>Using Advanced</a></li><li><a href="../how-to/050_this.html"><span class="side-num">050</span>This</a></li><li><a href="../how-to/080_scopes.html"><span class="side-num">080</span>Scopes</a></li><li><a href="../how-to/085_default_types_for_literals.html"><span class="side-num">085</span>Default Types For Literals</a></li><li><a href="../how-to/090_how_typechecking_works.html"><span class="side-num">090</span>How Typechecking Works</a></li><li><a href="../how-to/093_operator_overloading.html"><span class="side-num">093</span>Operator Overloading</a></li><li><a href="../how-to/094_array_operators.html"><span class="side-num">094</span>Array Operators</a></li><li><a href="../how-to/095_static_if.html"><span class="side-num">095</span>Static If</a></li><li><a href="../how-to/100_polymorphic_procedures.html"><span class="side-num">100</span>Polymorphic Procedures</a></li><li><a href="../how-to/110_polymorphic_arguments.html"><span class="side-num">110</span>Polymorphic Arguments</a></li><li><a href="../how-to/115_auto_bakes.html"><span class="side-num">115</span>Auto Bakes</a></li><li><a href="../how-to/120_polymorphic_structs.html"><span class="side-num">120</span>Polymorphic Structs</a></li><li><a href="../how-to/151_file_and_global_scopes.html"><span class="side-num">151</span>File and Global Scopes</a></li><li><a href="../how-to/160_type_restrictions.html"><span class="side-num">160</span>Type Restrictions</a></li><li><a href="../how-to/170_modify.html"><span class="side-num">170</span>#modify</a></li><li><a href="../how-to/180_type_variants.html"><span class="side-num">180</span>Type Variants</a></li></ul><h2>Memory, Procedures &amp; Data</h2><ul><li><a href="../how-to/200_memory_management.html"><span class="side-num">200</span>Memory Management</a></li><li><a href="../how-to/225_comma_comma.html"><span class="side-num">225</span>The ,, Operator</a></li><li><a href="../how-to/250_how_parameters_are_passed.html"><span class="side-num">250</span>How Parameters Are Passed</a></li><li><a href="../how-to/350_logging.html"><span class="side-num">350</span>Logging</a></li></ul><h2>Building &amp; Metaprogramming</h2><ul><li><a href="../how-to/380_module_parameters.html"><span class="side-num">380</span>Module Parameters</a></li><li><a href="../how-to/400_workspaces.html"><span class="side-num">400</span>Workspaces</a></li><li><a href="../how-to/420_command_line.html"><span class="side-num">420</span>Command Line</a></li><li><a href="../how-to/450_basic_metaprogram.html"><span class="side-num">450</span>Basic Metaprogram</a></li><li><a href="../how-to/460_code_browsing_and_generation.html"><span class="side-num">460</span>Code Browsing and Generation</a></li><li><a href="../how-to/470_running_hooks_in_the_target_workspace.html"><span class="side-num">470</span>Running Hooks in the Target Workspace</a></li><li><a href="../how-to/480_custom_checks.html"><span class="side-num">480</span>Custom Checks</a></li><li><a href="../how-to/490_browsing_by_module.html"><span class="side-num">490</span>Browsing by Module</a></li><li><a href="../how-to/495_default_metaprogram.html"><span class="side-num">495</span>Default Metaprogram</a></li><li><a href="../how-to/497_caller_code.html"><span class="side-num">497</span>Caller Code</a></li><li><a href="../how-to/500_use_of_compile_time_execution.html"><span class="side-num">500</span>Use of Compile-Time Execution</a></li><li><a href="../how-to/550_is_constant.html"><span class="side-num">550</span>is_constant</a></li><li><a href="../how-to/551_things_that_are_constant.html"><span class="side-num">551</span>Things That Are Constant</a></li><li><a href="../how-to/560_no_reset.html"><span class="side-num">560</span>#no_reset</a></li></ul><h2>Advanced Topics</h2><ul><li><a href="../how-to/600_insert.html"><span class="side-num">600</span>#insert</a></li><li><a href="../how-to/630_compiler_get_nodes.html"><span class="side-num">630</span>Compiler Get Nodes</a></li><li><a href="../how-to/700_stack_trace.html"><span class="side-num">700</span>Stack Trace</a></li><li><a href="../how-to/730_for_expansions.html"><span class="side-num">730</span>for_expansions</a></li><li><a href="../how-to/800_allocators.html"><span class="side-num">800</span>Allocators</a></li><li><a href="../how-to/900_inline_assembly.html"><span class="side-num">900</span>Inline Assembly</a></li><li><a href="../how-to/935_type_info_reduction.html"><span class="side-num">935</span>Type Info Reduction</a></li><li><a href="../how-to/999_temperance.html"><span class="side-num">999</span>Temperance</a></li></ul></aside>
+  <main class="content" id="main"><div class="content-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../how-to/index.html">How-To</a><span class="sep">/</span><span>Structs</span></nav>
+<p class="kicker">Chapter 006</p>
+<h1 class="page-title">Structs</h1>
+<p class="page-intro">XXX Incomplete: Talk about structs having a namespace.</p>
+<div class="chips"><span class="chip">006_structs.jai</span><span class="chip">440 lines</span><a class="chip cat" href="../how-to/006_structs/006_structs.jai.html">Full source</a></div>
+<div class="literate">
+<div class="lit-code"><div class="lit-lines">lines 1–2</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-dir">#import</span> <span class="tok-str">"Basic"</span><span class="tok-op">;</span></code></pre></div></div>
+<div class="lit-prose"><p>This language also has structs, which are collections of other data types packed together. These are mostly the same as structs in C, if you are familiar with those.</p>
+<p>The reason you'd collect values together in a struct is for purposes of organization. Structs help you think about what your program is trying to accomplish, by grouping smaller variables together in a way that engages the human mind's ability to "chunk" concepts together. In this way they help you see a program in your mind.</p>
+<p>As an example, suppose you want to store information about people you know. You might put that information together into a struct:</p></div>
+<div class="lit-code"><div class="lit-lines">lines 21–36</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-typedef">Person</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+    name<span class="tok-op">:</span>         <span class="tok-kw">string</span><span class="tok-op">;</span>
+    address<span class="tok-op">:</span>      Address<span class="tok-op">;</span>
+    phone_number<span class="tok-op">:</span> Phone_Number<span class="tok-op">;</span>
+    year_born<span class="tok-op">:</span>    <span class="tok-kw">int</span><span class="tok-op">;</span>
+    month_born<span class="tok-op">:</span>   <span class="tok-kw">int</span><span class="tok-op">;</span>
+    day_born<span class="tok-op">:</span>     <span class="tok-kw">int</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-typedef">Address</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+    street_number<span class="tok-op">:</span> <span class="tok-kw">int</span><span class="tok-op">;</span>
+    street_name<span class="tok-op">:</span>   <span class="tok-kw">string</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-def">Phone_Number</span> <span class="tok-op">::</span> <span class="tok-op">[</span><span class="tok-num">9</span><span class="tok-op">]</span> <span class="tok-kw">u8</span><span class="tok-op">;</span></code></pre></div></div>
+<div class="lit-prose"><p>and so forth. Then, you can just think of your program as something that manipulates these batches of information about people, without having to think about all the individual pieces of information like address and phone_number as having separate and very divergent existences.</p>
+<p>You can write procedures that take a Person as an argument, instead of a bunch of loose fields. You can assign a variable of type Person to another variable of type Person.</p>
+<p>In addition to this mental organization, structs also perform physical organization: they control how the memory, that stores all the struct's fields, is laid out. We'll talk about this in more detail later on, but it's worth mentioning here.</p>
+<p>Some might say that it's confusing for structs to be performing these two different tasks that ought to be orthogonal. As an example, people from 'functional language' schools of thought might say that "implementation should be totally decoupled from semantics": that the way data is stored doesn't really matter, and the compiler should take care of that, and you should concern yourself with the mental part, and ignore the physical part, because that means you as the programmer don't have to think about as many things, which means you are doing less work.</p>
+<p>That sounds good, but things rarely work that way in reality, unless you are talking about programming languages for beginners, or for people who are not themselves professional programmers, and just want to do some programming incidentally so that they can get some other work done, like scientific research, or customizing the behavior of some overly-complex piece of software.</p>
+<p>In reality, compilers just aren't very smart, and any decisions they make regarding data layout are not going to be as good as the choices that would be made by a skilled programmer who is experienced at laying out data. So there is nearly no benefit to rearranging the way things are stored in a struct; so it actually makes programs simpler when the compiler doesn't do this. Because if structs can be rearranged, there are two concepts in play: the mental order of the struct, and the physical order of the struct, and to understand what is actually happening on the computer, you need to know both of these. Furthermore, there are added complications that can happen, for example, maybe the compiler makes different choices about how to lay out a struct between one run and the next, and this surprises you when your program gets appreciably slower for no reason you can see (and no reason under your control to fix).</p>
+<p>On the other hand, if the conceptual and physical orders are the same, you only need to know one thing, and it will never change.</p>
+<p>Furthermore, when programs are efficient, the conceptual order and the physical order tend to be the same naturally. There are lots of strange ideas about how to program, for example "Object Oriented Programming", where it is often taught to beginners that you should choose data structures that reflect a physical object's behavior in the real world. (This is a misunderstanding of OOP propagated by teachers who are insufficiently experienced at programming, but nevertheless, it is what actually happens in many schools). If you do this, programs often become complicated quickly, because the operations you want to perform on the objects' data do not seem to align very well with the operations that you would abstractly think of as occurring in the Real World. (This is hard to explain without a concrete example, and this explanation is already pretty long, so we'll leave this statement somewhat vague for now.)</p>
+<p>When programs are efficient, both in terms of speed and in terms of structural simplicity, data structures are actually designed around the job that the computer is physically trying to do. Because what matters to you as the programmer is not what an average person off the street thinks should be happening with some conceptual object, but rather, what you know a computer needs to do in order to successfully perform complex algorithms. As programmers get more experienced, they learn to think about programs such that the collections of data in the code -- the things you would build structs around -- are naturally the things that the program wants to manipulate most directly. Because that's your job, to make sure the program correctly manipulates the data.</p>
+<p>Specifying the physical layout of the data, and it being the same as the conceptual layout of the data, is exactly what the programmer wants at this stage of experience.</p>
+<p>The following is a struct for an axis-aligned rectangle:</p></div>
+<div class="lit-code"><div class="lit-lines">lines 110–118</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-typedef">Rectangle</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>  <span class="tok-com">// It is my personal style to capitalize the names of my structs, but it's not required.</span>
+    x0<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>   <span class="tok-com">// X coordinate of lower-left corner.</span>
+    y0<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>   <span class="tok-com">// Y coordinate of lower-left corner.</span>
+    x1<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>   <span class="tok-com">// X coordinate of upper-right corner.</span>
+    y1<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>   <span class="tok-com">// Y coordinate of upper-right corner.</span>
+
+    color_name<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">;</span>   <span class="tok-com">// Maybe the name of a color we use to draw this, or ... something.</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><p>You may often want code to look at these values at the same time, for drawing rectangles, testing the mouse pointer against their coordinates, saving and loading rectangles, and so forth.</p></div>
+<div class="lit-code"><div class="lit-lines">lines 123–429</div><div class="md-code"><div class="md-code-lang">jai</div><pre><code><span class="tok-def">main</span> <span class="tok-op">::</span> <span class="tok-op">()</span> <span class="tok-op">{</span>
+    r<span class="tok-op">:</span> Rectangle<span class="tok-op">;</span>   <span class="tok-com">// This declares a Rectangle on the stack. All its members are initialized to their default values.</span>
+
+    <span class="tok-com">// We can print the entire struct very easily; the print function will show us all its members:</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"Initially, r is: %\n"</span><span class="tok-op">,</span> r<span class="tok-op">);</span>
+
+    <span class="tok-com">// Let's set some of the members.</span>
+
+    r<span class="tok-op">.</span>x0 <span class="tok-op">=</span> <span class="tok-num">10</span><span class="tok-op">;</span>
+    r<span class="tok-op">.</span>y0 <span class="tok-op">=</span> <span class="tok-num">5</span><span class="tok-op">;</span>
+    r<span class="tok-op">.</span>x1 <span class="tok-op">=</span> <span class="tok-num">50</span><span class="tok-op">;</span>
+    r<span class="tok-op">.</span>y1 <span class="tok-op">=</span> <span class="tok-num">55</span><span class="tok-op">;</span>
+
+    r<span class="tok-op">.</span>color_name <span class="tok-op">=</span> <span class="tok-str">"chartreuse"</span><span class="tok-op">;</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"Later, r is: %\n"</span><span class="tok-op">,</span> r<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+    <span class="tok-com">// Structs are stored in memory in the order in which their members are declared,</span>
+    <span class="tok-com">// with no surprises. Thus if you write a struct to a file, or copy it to somewhere</span>
+    <span class="tok-com">// else in memory, you have a good idea what is happening.</span>
+
+    <span class="tok-com">// This is different from the idea in some other programming languages, where data structures</span>
+    <span class="tok-com">// are specified semantically, but not in terms of implementation: the compiler could move</span>
+    <span class="tok-com">// members around, or something like that. In this language, that's prohibited. The order</span>
+    <span class="tok-com">// in which you declare members of the struct, along with their types, uniquely determines</span>
+    <span class="tok-com">// the placement of each member. This placement does not depend on the target platform</span>
+    <span class="tok-com">// or any other implementation detail that would change behind your back. Thus it's very</span>
+    <span class="tok-com">// simple and will not make you worry.</span>
+    
+    <span class="tok-com">// Later we will talk about advanced struct stuff like controlling alignment and initialization,</span>
+    <span class="tok-com">// but for now, you can see how things are stored in memory relative to the address where</span>
+    <span class="tok-com">// the struct begins:</span>
+
+    <span class="tok-com">// The unary * operator means you're taking the address of a value: the memory location where</span>
+    <span class="tok-com">// that value is stored.</span>
+    
+    <span class="tok-com">// Since r is a struct, *r means the memory address at which the struct r is stored.</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"The base of r is %.\n"</span><span class="tok-op">,</span> <span class="tok-op">*</span>r<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"The address of r.x0 is %. (The same as r!)\n"</span><span class="tok-op">,</span> <span class="tok-op">*</span>r<span class="tok-op">.</span>x0<span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"The address of r.x1 is %.\n"</span><span class="tok-op">,</span> <span class="tok-op">*</span>r<span class="tok-op">.</span>x1<span class="tok-op">);</span>
+
+    <span class="tok-com">//</span>
+    <span class="tok-com">// This is the opposite of what *r means in C and C++.</span>
+    <span class="tok-com">// We're doing this intentionally, because C's decision is weird:</span>
+    <span class="tok-com">// * means opposite things depending on whether you are declaring a type</span>
+    <span class="tok-com">// or evaluating a value. There's a reason why they did this, but that reason</span>
+    <span class="tok-com">// has not stood the test of time, and programmers don't really understand it.</span>
+    <span class="tok-com">// They just memorize how to do things and move on.</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// In this language, * before a type T means "the type that is a pointer to type T",</span>
+    <span class="tok-com">// and * before a value V means "the value that is a pointer to value V". It's much simpler.</span>
+    <span class="tok-com">//</span>
+
+    <span class="tok-com">// Speaking of pointers,</span>
+    <span class="tok-com">// bad teaching has made a lot of people scared of pointers, or convinced them</span>
+    <span class="tok-com">// that pointers are very mysterious.</span>
+
+    <span class="tok-com">// But in modern computers, a pointer is just an integer. It is the location in memory</span>
+    <span class="tok-com">// where the struct's data is stored. (In very rare computer architectures where a pointer</span>
+    <span class="tok-com">// is more complicated than one integer, it can still be mapped to integers</span>
+    <span class="tok-com">// straightforwardly, so don't worry about it.)</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// You can assign a struct to another struct.</span>
+    
+    s <span class="tok-op">:=</span> r<span class="tok-op">;</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"s is %\n"</span><span class="tok-op">,</span> s<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+    <span class="tok-com">// It works just by copying the data from one struct to another.</span>
+    <span class="tok-com">// It doesn't do any kind of deep copy, because the compiler doesn't assume </span>
+    <span class="tok-com">// it knows what your pointers mean -- whether their contents should be copied or not.</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// A struct assignment here is just like a struct assignment would be in C.</span>
+    <span class="tok-com">// (Not C++, where all kinds of crazy constructors can run and do anything).</span>
+    <span class="tok-com">// This keeps things simple and fast. The compiler will just generate a memory copy.</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// This relieves you of the duty of thinking hard to build data structures out of all these</span>
+    <span class="tok-com">// complicated arrangements of different kinds of pointers. Things are flat by default.</span>
+    <span class="tok-com">// For bigger data structures, when you want behavior that is more constructor-destructor-like,</span>
+    <span class="tok-com">// you can make functions that do those things. But if something is not heavyweight enough</span>
+    <span class="tok-com">// to require a constructor, just don't have one. (This is the opposite of C++'s philosophy</span>
+    <span class="tok-com">// of Writing A Bunch Of Tedious Boilerplate For Every Dumb Thing, a.k.a. the "rule of three"</span>
+    <span class="tok-com">// or "rule of five" or "rule of seven" or whatever odd number it is this week.</span>
+    <span class="tok-com">// That anyone could say "rule of seven" seriously is just INSANE.)</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// Speaking of "rule of seven", the reason C++ got into that whole mess was because they</span>
+    <span class="tok-com">// decided that the default is that every single "object" is heavyweight with tons</span>
+    <span class="tok-com">// of abstractions that automatically get invoked all the time. The burden was placed</span>
+    <span class="tok-com">// on compiler writers to magically make this fast. But compilers aren't magic, so the</span>
+    <span class="tok-com">// resulting code was actually very slow. So eventually C++ had to add all kinds of</span>
+    <span class="tok-com">// stuff like "move semantics", which is what C gave you by default, but in C++ is a new</span>
+    <span class="tok-com">// super complicated thing that you have to write a bunch of code for.</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// Here, you have "move semantics" by default, everywhere.</span>
+    <span class="tok-com">//</span>
+
+    <span class="tok-com">//</span>
+    <span class="tok-com">// If you have worked in languages that have a lot of types that are implicitly references,</span>
+    <span class="tok-com">// be informed that that's not happening here either. It is a simple memory-to-memory copy.</span>
+    <span class="tok-com">//</span>
+
+
+    <span class="tok-com">// You can call a procedure with a struct as argument, again, like anything else:</span>
+
+    <span class="tok-def">rotate_rectangle</span> <span class="tok-op">::</span> <span class="tok-op">(</span>r<span class="tok-op">:</span> Rectangle<span class="tok-op">)</span> <span class="tok-op">-&gt;</span> s<span class="tok-op">:</span> Rectangle <span class="tok-op">{</span>
+        s<span class="tok-op">:</span> Rectangle<span class="tok-op">;</span>
+        s<span class="tok-op">.</span>color_name <span class="tok-op">=</span> r<span class="tok-op">.</span>color_name<span class="tok-op">;</span>  <span class="tok-com">// Don't change the color!</span>
+
+        <span class="tok-com">// Rotate the rectangle by 90 degrees counterclockwise around the origin.</span>
+        <span class="tok-com">// note that after you do this, these points no longer represent the</span>
+        <span class="tok-com">// lower-left and upper-right corners, so maybe this function</span>
+        <span class="tok-com">// is a bad idea, but it's just an example.</span>
+        
+        s<span class="tok-op">.</span>x0 <span class="tok-op">=</span> <span class="tok-op">-</span>r<span class="tok-op">.</span>y0<span class="tok-op">;</span>
+        s<span class="tok-op">.</span>x1 <span class="tok-op">=</span> <span class="tok-op">-</span>r<span class="tok-op">.</span>y1<span class="tok-op">;</span>
+        s<span class="tok-op">.</span>y0 <span class="tok-op">=</span>  r<span class="tok-op">.</span>x0<span class="tok-op">;</span>
+        s<span class="tok-op">.</span>y1 <span class="tok-op">=</span>  r<span class="tok-op">.</span>x1<span class="tok-op">;</span>
+        
+        <span class="tok-kw">return</span> s<span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    other_r <span class="tok-op">:=</span> rotate_rectangle<span class="tok-op">(</span>r<span class="tok-op">);</span>
+    
+
+    <span class="tok-com">// Structs can be defined locally to a procedure, like right here:</span>
+
+    <span class="tok-typedef">Vector3</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        x<span class="tok-op">,</span> y<span class="tok-op">,</span> z<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>  <span class="tok-com">// Compound declaration: all of x, y, and z are floats.</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-com">// Structs can contain other structs:</span>
+
+    <span class="tok-typedef">Line_Segment</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        start<span class="tok-op">:</span> Vector3<span class="tok-op">;</span>
+        end<span class="tok-op">:</span>   Vector3<span class="tok-op">;</span>
+        color<span class="tok-op">:</span> <span class="tok-kw">string</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+
+    segment<span class="tok-op">:</span> Line_Segment<span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"segment is: %\n"</span><span class="tok-op">,</span> segment<span class="tok-op">);</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+
+    <span class="tok-com">// You can set default values for struct members, just using the same</span>
+    <span class="tok-com">// declaration syntax you would use for declaring local variables:</span>
+
+    <span class="tok-typedef">Ice_Cream_Info</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        temperature <span class="tok-op">:=</span> <span class="tok-op">-</span><span class="tok-num">10.0</span><span class="tok-op">;</span>
+        flavor      <span class="tok-op">:=</span> <span class="tok-str">"vanilla"</span><span class="tok-op">;</span>
+        num_scoops  <span class="tok-op">:=</span> <span class="tok-num">2</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    
+    serving1<span class="tok-op">:</span> Ice_Cream_Info<span class="tok-op">;</span>   <span class="tok-com">// serving1 will get the defaults.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"serving1 is: %\n"</span><span class="tok-op">,</span> serving1<span class="tok-op">);</span>
+
+    serving2<span class="tok-op">:</span> Ice_Cream_Info<span class="tok-op">;</span>   <span class="tok-com">// serving2 will get the defaults, but then we will change some!</span>
+    serving2<span class="tok-op">.</span>temperature <span class="tok-op">=</span> <span class="tok-op">-</span><span class="tok-num">17.8</span><span class="tok-op">;</span>
+    serving2<span class="tok-op">.</span>flavor      <span class="tok-op">=</span> <span class="tok-str">"peppermint"</span><span class="tok-op">;</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"serving2 is: %\n"</span><span class="tok-op">,</span> serving2<span class="tok-op">);</span>
+    
+
+    <span class="tok-com">// You can even set default values of sub-structs inside a struct, using an = operation.</span>
+
+    <span class="tok-typedef">Ice_Cream_Store_Display</span> <span class="tok-op">::</span> <span class="tok-kw">struct</span> <span class="tok-op">{</span>
+        brightness<span class="tok-op">:</span> <span class="tok-kw">float</span><span class="tok-op">;</span>
+
+        info<span class="tok-op">:</span> Ice_Cream_Info<span class="tok-op">;</span>       <span class="tok-com">// Use the default ice cream info...</span>
+        info<span class="tok-op">.</span>flavor <span class="tok-op">=</span> <span class="tok-str">"chocolate"</span><span class="tok-op">;</span>  <span class="tok-com">// But set the flavor to chocolate! But leave the rest of the defaults.</span>
+
+        position<span class="tok-op">:</span> Vector3<span class="tok-op">;</span>
+        position<span class="tok-op">.</span>z <span class="tok-op">=</span> <span class="tok-num">1.5</span><span class="tok-op">;</span>           <span class="tok-com">// Raise up the display in Z.</span>
+
+        brightness <span class="tok-op">=</span> <span class="tok-num">101.2</span><span class="tok-op">;</span>         <span class="tok-com">// Kind of goofy to declare brightness up top then set it down here, but there you go.</span>
+    <span class="tok-op">}</span>
+
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+    display<span class="tok-op">:</span> Ice_Cream_Store_Display<span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"display is: %\n"</span><span class="tok-op">,</span> display<span class="tok-op">);</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+
+
+    <span class="tok-com">// Maybe 'using' should be in its own file, but:</span>
+    <span class="tok-com">// You can use the keyword 'using' to locally manipulate the variables</span>
+    <span class="tok-com">// in a struct. For example, if I want to start messing around with</span>
+    <span class="tok-com">// 'display' in a short-hand manner, I can do the following:</span>
+
+    <span class="tok-com">// First, let's open up a new scope to keep the names from the 'using' contained,</span>
+    <span class="tok-com">// so they don't mess with our main routine here:</span>
+
+    <span class="tok-op">{</span>
+        <span class="tok-kw">using</span> display<span class="tok-op">;</span>   <span class="tok-com">// Now all display's members are local names for us.</span>
+
+        brightness <span class="tok-op">=</span> <span class="tok-num">375.4</span><span class="tok-op">;</span>           <span class="tok-com">// The same as saying display.brightness = 375.4;</span>
+
+        info<span class="tok-op">.</span>flavor <span class="tok-op">=</span> <span class="tok-str">"strawberry"</span><span class="tok-op">;</span>   <span class="tok-com">// The same as saying display.info.flavor = etc.</span>
+
+        position<span class="tok-op">.</span>x <span class="tok-op">=</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"After first using, display is: %\n"</span><span class="tok-op">,</span> display<span class="tok-op">);</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+        
+        
+        <span class="tok-com">// Let's say I want to manipulate x, y, and z in super-shorthand...</span>
+        <span class="tok-com">// I can say using display.position, or since position is already a local name,</span>
+        <span class="tok-com">// I can say:</span>
+
+        <span class="tok-kw">using</span> position<span class="tok-op">;</span>
+
+        x <span class="tok-op">+=</span> <span class="tok-num">1</span><span class="tok-op">;</span>   <span class="tok-com">// This is display.position.x!</span>
+        y <span class="tok-op">=</span> <span class="tok-op">-</span><span class="tok-num">3</span><span class="tok-op">;</span>
+        z <span class="tok-op">*=</span> <span class="tok-num">4</span><span class="tok-op">;</span>
+
+        print<span class="tok-op">(</span><span class="tok-str">"After second using, display is: %\n"</span><span class="tok-op">,</span> display<span class="tok-op">);</span>
+
+        <span class="tok-com">// I don't encourage heavy use of this unless it really shortens a program, though.</span>
+        <span class="tok-com">// The ability to do this seems neat, but often it adds a great deal of legibility</span>
+        <span class="tok-com">// to your program to just dereference things fully.</span>
+
+        <span class="tok-com">// If you try to use 'using' to import multiple variables that have the same name,</span>
+        <span class="tok-com">// this will be a compile-time error. We'll talk about how to avoid that later,</span>
+        <span class="tok-com">// in the special chapter on 'using'.</span>
+    <span class="tok-op">}</span>
+
+    
+    print<span class="tok-op">(</span><span class="tok-str">"\n\n"</span><span class="tok-op">);</span>
+
+
+    <span class="tok-com">// The size of a struct, measured in bytes of memory, includes enough storage for all</span>
+    <span class="tok-com">// its elements, including potential padding between elements. Different platforms</span>
+    <span class="tok-com">// may have different alignment requirements. So your struct could end up being different</span>
+    <span class="tok-com">// sizes on different target machines, *but*, you are able to query everything about the struct</span>
+    <span class="tok-com">// and know these facts at compile time.</span>
+    <span class="tok-com">// </span>
+    <span class="tok-com">// Furthermore, you can control padding and alignment manually with compiler directives,</span>
+    <span class="tok-com">// which we'll talk about much later in a different file.</span>
+
+    <span class="tok-com">// You can use size_of to get the size.</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"size_of(Rectangle) = %\n"</span><span class="tok-op">,</span> <span class="tok-kw">size_of</span><span class="tok-op">(</span>Rectangle<span class="tok-op">));</span>
+
+
+    <span class="tok-com">// size_of accepts a Type as its argument. This may seem inconvenient if you are</span>
+    <span class="tok-com">// coming from C, where you could also pass a value.</span>
+    <span class="tok-com">//</span>
+    <span class="tok-com">// But, this is intentional, to protect against an easily-makeable mistake.</span>
+    <span class="tok-com">// Types are "first-class" in this language and we use them directly all the time.</span>
+    <span class="tok-com">// So, you might have some variable of type Type, and this can introduce</span>
+    <span class="tok-com">// ambiguities; exactly how is left as an exercise for the advanced reader.</span>
+    <span class="tok-com">// (If having a variable of type Type seems confusing, see the how_to file</span>
+    <span class="tok-com">// a little later on where we talk about this!)</span>
+
+    <span class="tok-com">// If this explanation doesn't make sense to you, don't worry about it, it's</span>
+    <span class="tok-com">// not important unless you want to know why you can't say size_of(r)!</span>
+    <span class="tok-com">// Just say size_of(type_of(r)) instead.</span>
+    
+    print<span class="tok-op">(</span><span class="tok-str">"size_of(type_of(r)) = %\n"</span><span class="tok-op">,</span> <span class="tok-kw">size_of</span><span class="tok-op">(</span><span class="tok-kw">type_of</span><span class="tok-op">(</span>r<span class="tok-op">)));</span>
+
+
+    <span class="tok-com">// You can copy structs around in memory, manually, if you want.</span>
+    <span class="tok-com">// Here we'll copy a struct into an array, and then back into another struct.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+    t<span class="tok-op">:</span> Rectangle<span class="tok-op">;</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Before copy, t is: %\n"</span><span class="tok-op">,</span> t<span class="tok-op">);</span>
+
+    temporary<span class="tok-op">:</span> <span class="tok-op">[</span><span class="tok-kw">size_of</span><span class="tok-op">(</span>Rectangle<span class="tok-op">)]</span> <span class="tok-kw">u8</span><span class="tok-op">;</span>
+    memcpy<span class="tok-op">(</span>temporary<span class="tok-op">.</span>data<span class="tok-op">,</span> <span class="tok-op">*</span>r<span class="tok-op">,</span> <span class="tok-kw">size_of</span><span class="tok-op">(</span>Rectangle<span class="tok-op">));</span>   <span class="tok-com">// Copy r's data into temporary.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    print<span class="tok-op">(</span><span class="tok-str">"Contents of 'temporary', in bytes: "</span><span class="tok-op">);</span>
+    <span class="tok-kw">for</span> temporary print<span class="tok-op">(</span><span class="tok-str">"% "</span><span class="tok-op">,</span> formatInt<span class="tok-op">(</span><span class="tok-kw">it</span><span class="tok-op">,</span> base<span class="tok-op">=</span><span class="tok-num">16</span><span class="tok-op">,</span> minimum_digits<span class="tok-op">=</span><span class="tok-num">2</span><span class="tok-op">));</span>  <span class="tok-com">// Integer formatting is kind of verbose right now.</span>
+    print<span class="tok-op">(</span><span class="tok-str">"\n"</span><span class="tok-op">);</span>
+    
+    memcpy<span class="tok-op">(*</span>t<span class="tok-op">,</span> temporary<span class="tok-op">.</span>data<span class="tok-op">,</span> <span class="tok-kw">size_of</span><span class="tok-op">(</span>Rectangle<span class="tok-op">));</span>   <span class="tok-com">// Copy temporary's data into t.</span>
+
+    print<span class="tok-op">(</span><span class="tok-str">"After copy, t is: %\n"</span><span class="tok-op">,</span> t<span class="tok-op">);</span>
+
+
+    <span class="tok-com">// You know what? Things don't need to be structs in order for you to copy them</span>
+    <span class="tok-com">// in memory like this. It's just a common thing to do with structs. For example,</span>
+    <span class="tok-com">// when you remove an element from an [..] array, the element in the last slot is</span>
+    <span class="tok-com">// copied into the element in the empty slot.</span>
+
+    <span class="tok-com">// I guess this example could be more focused. We kind of left the topic of structs.</span>
+    <span class="tok-com">// Oh well.</span>
+<span class="tok-op">}</span></code></pre></div></div>
+<div class="lit-prose"><div class="md-code"><div class="md-code-lang">jai</div><pre><code>You can write structs directly in your program <span class="tok-kw">code</span> as <span class="tok-str">"struct literals"</span><span class="tok-op">.</span>
+We'll cover those in the next section<span class="tok-op">.</span></code></pre></div>
+<p>Let's do something about anonymous structs in a later chapter.</p>
+<p>A way to get more magic here: Build sequentially from sphere, to ice cream scoop, to multi-scoop display? Also, format the print output more nicely.</p></div>
+</div>
+<div class="section-rule"></div>
+<p><a class="btn ghost" href="../how-to/006_structs/006_structs.jai.html">Read the full source →</a></p>
+<div class="prevnext"><div><a href="../how-to/005_strings.html"><span class="pn-label">Previous</span>← Strings</a></div><div><a class="next" href="../how-to/007_struct_literals.html"><span class="pn-label">Next</span>Struct Literals →</a></div></div>
+  </div></main>
+</div>
+<footer class="site-footer">
+  Generated from the Jai distribution · <code>how_to/</code> · <code>modules/</code> · <code>examples/</code> · <code>CHANGELOG.txt</code>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
